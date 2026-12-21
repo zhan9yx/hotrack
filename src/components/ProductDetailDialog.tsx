@@ -101,7 +101,7 @@ export function ProductDetailDialog({
 
   const handleCopyKeyword = async (kw: string) => {
     const ok = await copyToClipboard(kw);
-    onNotify(ok ? `已复制找货词“${kw}”，打开 1688 粘贴即可搜索` : '复制失败，请手动选中文字复制');
+    onNotify(ok ? `已复制找货词“${kw}”，打开 1688 粘贴即可搜索` : '复制失败，请手动选中复制');
   };
 
   const handleSpeak = () => {
@@ -111,7 +111,7 @@ export function ProductDetailDialog({
       setSpeaking(false);
       return;
     }
-    const script = `${product.name}。${product.reason}。1688参考进价${product.costMin}到${product.costMax}元，建议卖${product.suggestedPrice}元。验货要点：${product.inspectionTip}。新手提醒：${product.pitfallTip}`;
+    const script = `${product.name}。${product.reason}。1688参考进价${product.costMin}到${product.costMax}元，建议卖${product.suggestedPrice}元。验货要点：${product.inspectionTip}。避坑提醒：${product.pitfallTip}`;
     if (speakChinese(script, () => setSpeaking(false))) {
       setSpeaking(true);
     }
@@ -156,36 +156,47 @@ export function ProductDetailDialog({
           </div>
 
           <div className="dialog-body">
-            <p className="card-meta-line tabular">
-              <strong>{CATEGORY_LABELS[product.category]}</strong>
-              {' · '}
-              {PLATFORM_LABELS[product.platform]}
-              {' · '}
-              热度 {product.heatScore}（{STAGE_LABELS[product.trendStage]}）
-              {' · '}
-              信号源：{product.sourceChannels.join('、')}
-            </p>
-
-            <div>
-              <h2 className="section-heading">为什么现在值得卖</h2>
-              <p>{product.reason}</p>
+            <div className="detail-hero-grid">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="detail-photo"
+                width={800}
+                height={600}
+              />
+              <div>
+                <p className="card-meta-line tabular" style={{ marginBlockEnd: '0.6rem' }}>
+                  <strong>{CATEGORY_LABELS[product.category]}</strong>
+                  {' · '}
+                  {PLATFORM_LABELS[product.platform]}
+                  {' · '}
+                  热度 {product.heatScore}（{STAGE_LABELS[product.trendStage]}）
+                </p>
+                <p>{product.reason}</p>
+                {product.overseasBuzz && (
+                  <p className="field-hint" style={{ marginBlockStart: '0.6rem' }}>
+                    <strong>海外与社区风向：</strong>
+                    {product.overseasBuzz}
+                  </p>
+                )}
+              </div>
             </div>
 
-            <dl className="card-metrics tabular">
-              <div className="metric-cell">
+            <dl className="detail-metrics tabular">
+              <div>
                 <dt>1688 参考进价</dt>
                 <dd>
                   ¥{product.costMin}–{product.costMax}
                 </dd>
               </div>
-              <div className="metric-cell">
-                <dt>建议售价 / 毛利</dt>
+              <div>
+                <dt>建议售价与毛利</dt>
                 <dd className="profit-val">
                   ¥{product.suggestedPrice}（毛利约 {product.marginPercent}%）
                 </dd>
               </div>
-              <div className="metric-cell">
-                <dt>克重 / 代发</dt>
+              <div>
+                <dt>单件克重与代发</dt>
                 <dd>
                   约 {product.weightGrams} 克 · {product.dropshipFriendly ? '支持一件代发' : '建议小批拿货'}
                 </dd>
@@ -193,7 +204,7 @@ export function ProductDetailDialog({
             </dl>
 
             <div>
-              <h2 className="section-heading">去哪找货（点一下直达，或复制去搜）</h2>
+              <h2 className="section-heading">去哪找货（点一下直达，或复制关键词）</h2>
               <ul className="sourcing-links-list" role="list">
                 {product.sourcingKeywords.map((kw) => (
                   <li key={kw} className="sourcing-row">
@@ -238,8 +249,8 @@ export function ProductDetailDialog({
                   </li>
                 ))}
               </ul>
-              <p className="field-hint">
-                <strong>验货要点：</strong>
+              <p className="field-hint" style={{ marginBlockStart: '0.65rem' }}>
+                <strong>挑货验货要点：</strong>
                 {product.inspectionTip}
               </p>
             </div>
@@ -260,14 +271,14 @@ export function ProductDetailDialog({
               </button>
               <button
                 type="button"
-                className="btn-pine"
+                className="btn-dark"
                 onClick={() => {
                   dialogRef.current?.close();
                   onJumpToCalculator(product);
                 }}
               >
                 <Calculator size={18} aria-hidden="true" />
-                去算实际净利润
+                去精准算利润
               </button>
               <button
                 type="button"

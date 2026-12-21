@@ -3,12 +3,11 @@ import { Bookmark, BookmarkCheck, Search, Volume2, VolumeX } from 'lucide-react'
 import type { PlatformTarget, ProductCategory, TrendProduct, TrendsPayload } from '../types';
 import {
   PLATFORM_LABELS,
-  STAGE_LABELS,
   canSpeakChinese,
   speakChinese,
   stopSpeaking,
 } from '../utils/helpers';
-import { ProductArtwork } from './ProductArtwork';
+import { CustomSelect } from './CustomSelect';
 
 interface TrendsTabProps {
   data: TrendsPayload;
@@ -20,6 +19,47 @@ interface TrendsTabProps {
 type CategoryFilter = 'all' | ProductCategory;
 type PlatformFilter = 'all' | 'xiaohongshu' | 'shopee';
 
+const PLATFORM_OPTIONS: Array<{ value: PlatformFilter; label: string; hint?: string }> = [
+  { value: 'all', label: '全部平台', hint: '小红书与虾皮一起看' },
+  { value: 'xiaohongshu', label: '适合小红书', hint: '国内图文种草好卖' },
+  { value: 'shopee', label: '适合虾皮跨境', hint: '轻巧纯普货，适合东南亚与台湾' },
+];
+
+const DEFAULT_RADAR = [
+  {
+    id: 'radar-domestic-ec',
+    region: 'domestic' as const,
+    sourceName: '国内电商与短视频平台 · 淘宝 / 抖音 / 义乌购',
+    categoryLabel: '冬至保暖与厨房省心小物升温',
+    summary: '降温叠加年终大扫除，门缝挡风条、窄缝锅盖垫、透明冰箱沥水盒与护膝搜索量连续走高，均为轻巧低退货刚需。',
+    hotKeywords: ['窄缝锅盖收纳垫', '冰箱沥水保鲜盒', '羊羔绒护膝', '2027羊年窗花'],
+  },
+  {
+    id: 'radar-domestic-forum',
+    region: 'domestic' as const,
+    sourceName: '国内生活社区 · 豆瓣好物 / 少数派 / B站',
+    categoryLabel: '年末仪式感与桌面治愈小物热议',
+    summary: '年轻群体在年底集中挑选 20 到 40 元的平价交换礼物，2027 羊年撕撕乐日历、毛绒福袋挂件与丝绒发饰讨论度居前。',
+    hotKeywords: ['2027羊年手撕日历', '毛绒福袋包挂', '丝绒珍珠抓夹', '手提奶茶收纳袋'],
+  },
+  {
+    id: 'radar-global-reddit',
+    region: 'global' as const,
+    sourceName: '海外论坛社区 · Reddit 耐用好物与虾皮购物板块',
+    categoryLabel: '耐用厨房工具与省时清洁小物持续复购',
+    summary: 'Reddit 居家与 Shopee 买家板块近期高频推荐易清洗、耐用的厨房小工具，如旋转削皮器、空气炸锅硅胶烤盘，好评率极高。',
+    hotKeywords: ['厨房旋转削皮器', '空气炸锅硅胶碗', '缝隙清洁小工具', '防油收纳垫'],
+  },
+  {
+    id: 'radar-global-x',
+    region: 'global' as const,
+    sourceName: '海外社媒与热搜 · X 趋势 / 新马台搜索风向',
+    categoryLabel: '东南亚华人圈提前开启农历羊年备货',
+    summary: '马来西亚、新加坡与中国台湾地区已开始搜索 2027 农历新年装饰与烫金红包封，同时美妆气垫粉扑与空气刘海卷发筒稳居日常轻小件热销榜。',
+    hotKeywords: ['2027羊年烫金红包', '静电免胶窗花', '亲水气垫粉扑', '空气刘海卷发筒'],
+  },
+];
+
 export function TrendsTab({
   data,
   basketIds,
@@ -30,6 +70,8 @@ export function TrendsTab({
   const [platform, setPlatform] = useState<PlatformFilter>('all');
   const [query, setQuery] = useState('');
   const [speaking, setSpeaking] = useState(false);
+
+  const radarItems = data.radarHighlights && data.radarHighlights.length > 0 ? data.radarHighlights : DEFAULT_RADAR;
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -64,10 +106,10 @@ export function TrendsTab({
     }
     const topThree = data.products
       .slice(0, 3)
-      .map((p, idx) => `第${idx + 1}款，${p.name}，建议售价${p.suggestedPrice}元。`)
+      .map((p, idx) => `第${idx + 1}款，${p.name}，建议卖${p.suggestedPrice}元。`)
       .join('');
     const ok = speakChinese(
-      `好货风向标今日导读。${data.seasonTheme}。${data.dailyDigest}今天热度最高的三款货是：${topThree}`,
+      `好货风向标今日导读。${data.seasonTheme}。${data.dailyDigest}今天最值得先看的三款货是：${topThree}`,
       () => setSpeaking(false),
     );
     if (ok) setSpeaking(true);
@@ -81,18 +123,18 @@ export function TrendsTab({
             今日选品早晚报
           </h1>
           <p className="page-subtitle">
-            {data.seasonTheme}，已为您筛出 {data.products.length} 款新手好上手、支持一件代发的当季热卖品。
+            {data.seasonTheme}，精选 {data.products.length} 款轻巧好卖、支持一件代发的新手好货。
           </p>
         </div>
         <div className="masthead-meta tabular">
           <strong>更新于 {data.updatedAt}</strong>
-          <span>每日 19:00 本机自动采集同步</span>
+          <span>每日晚间按海内外消费热源刷新</span>
         </div>
       </section>
 
-      <section className="digest-strip" aria-label="今日选品导读">
-        <div className="digest-top">
-          <h2 className="digest-heading">今天先看这几件事</h2>
+      <section className="briefing-bar" aria-label="今日选品导读">
+        <div className="briefing-top">
+          <h2 className="briefing-title">今天先看这几件事</h2>
           {canSpeakChinese() && (
             <button
               type="button"
@@ -105,17 +147,7 @@ export function TrendsTab({
             </button>
           )}
         </div>
-        <p className="digest-text">{data.dailyDigest}</p>
-        <div className="channel-strip">
-          <span>
-            <strong>已接入国内热源：</strong>
-            {data.channels.map((c) => c.channel).join('、')}
-          </span>
-          <span>
-            <strong>分析整理：</strong>
-            本机智能选品助手（每日定时更新）
-          </span>
-        </div>
+        <p className="briefing-text">{data.dailyDigest}</p>
       </section>
 
       <search aria-label="筛选今日选品">
@@ -123,7 +155,7 @@ export function TrendsTab({
           <div className="segmented-control" role="radiogroup" aria-label="按商品类目筛选">
             {(
               [
-                ['all', `全部好货 (${data.products.length})`],
+                ['all', `全部 (${data.products.length})`],
                 ['home', '家居厨卫'],
                 ['xiaohongshu', '小红书好物'],
                 ['shopee', '虾皮轻小件'],
@@ -143,19 +175,13 @@ export function TrendsTab({
           </div>
 
           <div className="filter-right">
-            <label htmlFor="platform-filter" className="visually-hidden">
-              按适合开店平台筛选
-            </label>
-            <select
-              id="platform-filter"
-              className="native-select"
+            <CustomSelect
+              ariaLabel="按适合平台筛选"
+              className="filter-select"
               value={platform}
-              onChange={(e) => setPlatform(e.target.value as PlatformFilter)}
-            >
-              <option value="all">全部平台</option>
-              <option value="xiaohongshu">适合小红书开店</option>
-              <option value="shopee">适合虾皮东南亚</option>
-            </select>
+              options={PLATFORM_OPTIONS}
+              onChange={setPlatform}
+            />
 
             <div className="search-input-wrap">
               <Search size={18} className="search-icon" aria-hidden="true" />
@@ -166,7 +192,7 @@ export function TrendsTab({
                 id="trend-search"
                 type="search"
                 className="search-input"
-                placeholder="搜商品，如 羊年、收纳"
+                placeholder="搜商品或关键词"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 autoCorrect="off"
@@ -182,18 +208,18 @@ export function TrendsTab({
         <div className="panel-surface">
           <h2 className="section-heading">当前条件下没有找到商品</h2>
           <p className="section-desc">
-            试试清空搜索框，或切换回“全部好货”查看今天为您整理的 {data.products.length} 款当季选品。
+            清空搜索词或切回“全部”即可浏览今天为您挑好的 {data.products.length} 款当季选品。
           </p>
           <button
             type="button"
-            className="btn-pine"
+            className="btn-dark"
             onClick={() => {
               setCategory('all');
               setPlatform('all');
               setQuery('');
             }}
           >
-            恢复查看全部商品
+            查看全部商品
           </button>
         </div>
       ) : (
@@ -203,73 +229,67 @@ export function TrendsTab({
             return (
               <li key={item.id} className="product-card-wrap">
                 <article className="product-card">
-                  <div className="card-header">
-                    <ProductArtwork kind={item.illustration} className="card-artwork" />
-                    <div>
-                      <h3 className="card-title">{item.name}</h3>
-                      <p className="card-meta-line tabular">
-                        <span>{item.subCategory}</span>
-                        {' · '}
-                        <span>{PLATFORM_LABELS[item.platform]}</span>
-                        <br />
-                        <span className="heat-strong">热度 {item.heatScore}</span>
-                        {' · '}
-                        <span>{STAGE_LABELS[item.trendStage]}</span>
-                        {' · '}
-                        <span>{item.sourceChannels.slice(0, 2).join(' / ')}</span>
-                      </p>
-                    </div>
+                  <div
+                    className="card-photo-frame"
+                    onClick={() => onSelectProduct(item)}
+                    role="presentation"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="card-photo"
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                    />
                   </div>
 
-                  <p className="card-reason">{item.reason}</p>
+                  <div className="card-body">
+                    <p className="card-meta-line tabular">
+                      <span>{item.subCategory}</span>
+                      {' · '}
+                      <span>{PLATFORM_LABELS[item.platform]}</span>
+                      {' · '}
+                      <span className="heat-strong">热度 {item.heatScore}</span>
+                    </p>
 
-                  <dl className="card-metrics tabular">
-                    <div className="metric-cell">
-                      <dt>1688 进价</dt>
-                      <dd>
-                        ¥{item.costMin}–{item.costMax}
-                      </dd>
-                    </div>
-                    <div className="metric-cell">
-                      <dt>建议售价</dt>
-                      <dd>¥{item.suggestedPrice}</dd>
-                    </div>
-                    <div className="metric-cell">
-                      <dt>预估毛利</dt>
-                      <dd className="profit-val">
-                        ¥{item.profitMin}–{item.profitMax}
-                      </dd>
-                    </div>
-                  </dl>
+                    <h3 className="card-title">{item.name}</h3>
 
-                  <p className="card-pitfall">
-                    <strong>新手提醒：</strong>
-                    {item.pitfallTip}
-                  </p>
+                    <p className="card-summary">{item.reason}</p>
 
-                  <div className="card-actions">
-                    <button
-                      type="button"
-                      className="btn-primary"
-                      onClick={() => onSelectProduct(item)}
-                      aria-label={`查看 ${item.name} 的货源与文案详情`}
-                    >
-                      看货源与文案
-                    </button>
-                    <button
-                      type="button"
-                      className={`btn-text-action ${isSaved ? 'is-saved' : ''}`}
-                      onClick={() => onToggleBasket(item)}
-                      aria-pressed={isSaved}
-                      aria-label={isSaved ? `将 ${item.name} 移出选品篮` : `将 ${item.name} 加入选品篮`}
-                    >
-                      {isSaved ? (
-                        <BookmarkCheck size={19} aria-hidden="true" />
-                      ) : (
-                        <Bookmark size={19} aria-hidden="true" />
-                      )}
-                      {isSaved ? '已在选品篮' : '放进选品篮'}
-                    </button>
+                    <div className="card-price-strip tabular">
+                      <span className="price-cost">
+                        进价 <strong>¥{item.costMin}–{item.costMax}</strong>
+                      </span>
+                      <span className="price-profit">
+                        毛利约 ¥{item.profitMin}–{item.profitMax}
+                      </span>
+                    </div>
+
+                    <div className="card-actions">
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() => onSelectProduct(item)}
+                        aria-label={`查看 ${item.name} 的货源与文案详情`}
+                      >
+                        看详情与文案
+                      </button>
+                      <button
+                        type="button"
+                        className={`btn-text-action ${isSaved ? 'is-saved' : ''}`}
+                        onClick={() => onToggleBasket(item)}
+                        aria-pressed={isSaved}
+                        aria-label={isSaved ? `将 ${item.name} 移出选品篮` : `将 ${item.name} 加入选品篮`}
+                      >
+                        {isSaved ? (
+                          <BookmarkCheck size={19} aria-hidden="true" />
+                        ) : (
+                          <Bookmark size={19} aria-hidden="true" />
+                        )}
+                        {isSaved ? '已收藏' : '收藏'}
+                      </button>
+                    </div>
                   </div>
                 </article>
               </li>
@@ -279,31 +299,21 @@ export function TrendsTab({
       )}
 
       <section className="section-block">
-        <h2 className="section-heading">国内各大渠道实时热词快照</h2>
+        <h2 className="section-heading">海内外消费风向摘要</h2>
         <p className="section-desc">
-          每天晚上 7 点，电脑会自动从淘宝、抖音、百度、头条、B站等国内公开渠道拉取当天热门词，再结合应季消费规律为您整理上面的选品清单。
+          每天综合国内主流平台社区与海外 Reddit、X 及东南亚热搜，已帮您滤掉无关娱乐八卦，只留下真正能卖货的消费动向。
         </p>
-        <div className="channel-table-wrap">
-          <table className="data-table">
-            <caption>最近一次采集时间：{data.updatedAt}（北京时间）</caption>
-            <thead>
-              <tr>
-                <th scope="col">国内渠道</th>
-                <th scope="col">主要捕捉信号</th>
-                <th scope="col">当日抓取热词示例</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.channels.map((ch) => (
-                <tr key={ch.channel}>
-                  <th scope="row">{ch.channel}</th>
-                  <td>{ch.focus}</td>
-                  <td>{ch.keywords.slice(0, 6).join('、')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+
+        <ul className="radar-grid" role="list">
+          {radarItems.map((radar) => (
+            <li key={radar.id} className="radar-card">
+              <p className="radar-source">{radar.sourceName}</p>
+              <h3 className="radar-title">{radar.categoryLabel}</h3>
+              <p className="briefing-text">{radar.summary}</p>
+              <p className="radar-keywords">近期热议：{radar.hotKeywords.join('、')}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

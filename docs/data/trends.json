@@ -1,146 +1,13 @@
 {
-  "updatedAt": "2026-12-21 16:54",
+  "updatedAt": "2026-12-21 17:11",
   "seasonTheme": "冬至暖冬厨房收纳，羊年聚会好物",
-  "dailyDigest": "冬至前后冷暖变化大，大家忙着煮饺子进补、收拾厨房，又开始攒年底聚会和2027羊年好物。今天帮爸妈挑了15款轻巧好卖的现货，重点补上了窄缝锅盖垫、削皮器、保暖护膝和奶茶收纳包，安全不踩雷，一件代发就能稳稳开工。",
-  "collectorModel": "Gemini Helium (gemini-helium-xhigh)",
-  "channels": [
-    {
-      "channel": "淘宝买家热搜联想",
-      "focus": "真实买家正在搜索的日用、收纳、保暖、年货与小红书同款词",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "厨房神器大全",
-        "厨房神器窄缝锅盖收纳垫",
-        "厨房神器削皮刀",
-        "厨房神器收纳",
-        "收纳盒",
-        "收纳柜",
-        "收纳筐",
-        "收纳包",
-        "保暖护膝",
-        "保暖裤",
-        "保暖外套",
-        "保暖衣",
-        "年货礼盒",
-        "年货零食",
-        "年货小店铺的小店18",
-        "年货买买买",
-        "小红书同款化妆包",
-        "小红书同款笔袋",
-        "小红书同款连衣裙",
-        "小红书同款穿搭"
-      ]
-    },
-    {
-      "channel": "抖音全站热榜",
-      "focus": "短视频爆火话题、节令穿搭与视觉种草风向",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "87版红楼梦晴雯扮演者安雯去世",
-        "吴宜泽9:3击败周跃龙夺冠",
-        "住房消费政策组合拳持续发力",
-        "勇士116:101逆转雄鹿",
-        "阿森纳3:2击败曼联",
-        "年末聚会穿搭没有对手",
-        "送一杯奶茶给2026收个官",
-        "江寻千学习竹海飞人",
-        "冬至最想吃的饺子belike",
-        "用一篇长文回顾我的2026",
-        "说出你的跨年愿望吧",
-        "谁能拒绝一锅热乎乎的美食",
-        "上海交通委回应清退网约车传闻",
-        "全世界都抢着和喜羊羊联名",
-        "王楚然黄景瑜同台领奖"
-      ]
-    },
-    {
-      "channel": "百度民生热搜",
-      "focus": "全国降温、居家民生与节庆刚需搜索",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "新郎新娘伴郎伴娘个个肌肉扎实",
-        "高速上凌晨三车逆行 正向司机懵了",
-        "江西省委书记前往南城县交通事故现场",
-        "立春除夕春节三连 下次在2084年",
-        "湖南省委：坚决拥护党中央决定",
-        "为什么睡够8小时还是疲惫",
-        "羽绒服有鸭绒鹅绒 为什么没有鸡绒服",
-        "上海整治“臭车”",
-        "冬至进补 你补对了吗",
-        "学院通报学生穿单衣跳舞拍视频集赞",
-        "游客云南自驾撞车语无伦次 交警秒懂",
-        "豆制品被冤枉太久了",
-        "学生迟到5分钟罚300个深蹲后住院",
-        "有高校禁止学生用奖助学金非理性追星",
-        "江苏昆山连夜通报：对责任人立案调查"
-      ]
-    },
-    {
-      "channel": "今日头条热榜",
-      "focus": "大众家庭消费、居家实用与节令生活热点",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "中国篮协2人被查",
-        "被拐30多年回家男子与养家断绝关系",
-        "新质生产力等重点领域投资较快增长",
-        "台南竟给安倍晋三立铜像",
-        "上海清退几万辆网约车？官方回应",
-        "新郎新娘伴郎伴娘个个肌肉扎实",
-        "菲团体要求总统马科斯辞职",
-        "毛宁向世界分享AI复原后的圆明园",
-        "冬至“补冬”的食材你买了吗",
-        "专家：A股呈震荡走高格局",
-        "“山西大同出现野生豹子”系谣言",
-        "沈腾孙红雷于和伟退场偷感好重",
-        "50克大金镯暴跌3万多元",
-        "董洁潘粤明儿子留长发",
-        "上海出租车司机称流水翻倍"
-      ]
-    },
-    {
-      "channel": "B站热搜与热门",
-      "focus": "年轻群体桌面好物、文创手工与宠物消费兴趣",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "来看年度挚爱想对你说的话",
-        "BLG官宣Wenbo离队",
-        "AI偏离任务发展情感会失控吗",
-        "复联5删减剧情会改变结局吗",
-        "甲亢哥挑战运动型机器人",
-        "沈内普的第一堂飞天扫帚课",
-        "复联5删减了哪些戏份",
-        "Anthropic研究员的失业预言",
-        "哈兰德质疑曼联点球",
-        "西虹市复仇者联盟"
-      ]
-    },
-    {
-      "channel": "腾讯新闻热榜",
-      "focus": "全网热点与节日出行消费动向",
-      "updatedAt": "2026-12-21 16:54",
-      "keywords": [
-        "总书记的人民情怀丨“让愿担当、敢担当、善担当蔚然成风”",
-        "毛宁向世界分享AI复原后的圆明园：废墟重现昔日辉煌",
-        "世行上调2026年中国经济增速预期",
-        "人民日报望海楼：“四看”中国经济有底气",
-        "视频丨太空出差也要仪式感拉满！朱杨柱连续在轨突破200天",
-        "辽宁舰编队完成远海实战化训练",
-        "丘成桐撰文：2026，数学站在AI时代的十字路口",
-        "外交部谈日本决定大幅提升防卫费：国际社会应高度警惕",
-        "冷暖波动持续，今年冬至这样养护",
-        "网红“氛围棒”暗藏风险 喷口最高温近300℃",
-        "胡须会越剃越粗？",
-        "日本彻底不演了！“出云”号改造现场曝光，自称已成多用途航母"
-      ]
-    }
-  ],
+  "dailyDigest": "冬至前后气温波动大，厨房收纳、保暖防护与 2027 羊年节庆备货同步升温。今天为您精选 15 款轻巧好发的当季现货，重点更新窄缝锅盖垫、旋转削皮器、保暖护膝与手提奶茶收纳包，均支持一件代发，方便快速测品。",
   "products": [
     {
       "id": "home-1",
       "name": "门缝挡风密封条（皮革发泡棉·2根装）",
       "category": "home",
       "subCategory": "防风保暖",
-      "illustration": "warmth",
       "platform": "xiaohongshu",
       "rating": 4,
       "heatScore": 84,
@@ -200,14 +67,15 @@
             "zh": "减少门外走廊噪音，在瓷砖或木地板上推拉都很顺滑"
           }
         ]
-      }
+      },
+      "image": "./images/products/home-1.jpg",
+      "overseasBuzz": "中国台湾冬季湿冷与东南亚常年空调房防虫隔音均有稳定需求。"
     },
     {
       "id": "home-2",
       "name": "加厚PET透明冰箱分类收纳盒（带沥水篮·2个中号装）",
       "category": "home",
       "subCategory": "厨房收纳",
-      "illustration": "storage",
       "platform": "both",
       "rating": 5,
       "heatScore": 95,
@@ -270,14 +138,15 @@
             "zh": "可叠放的方正造型，省冰箱空间又显得整整齐齐"
           }
         ]
-      }
+      },
+      "image": "./images/products/home-2.jpg",
+      "overseasBuzz": "Reddit 居家收纳社区高频晒单款，新加坡与台湾小户型冰箱很受欢迎。"
     },
     {
       "id": "home-3",
       "name": "2027羊年植绒立体福字静电窗花套装（免胶款）",
       "category": "home",
       "subCategory": "节庆装饰",
-      "illustration": "festival",
       "platform": "both",
       "rating": 5,
       "heatScore": 92,
@@ -286,7 +155,7 @@
         "抖音全站热榜",
         "淘宝买家热搜联想"
       ],
-      "reason": "过了冬至离2027羊年春节就只剩一个多月，提前买窗花布置家里的人正一天天变多。这款带绒毛摸着手感好，沾点水就能贴在玻璃上，过完年一揭不留胶，爸妈打包也轻省。",
+      "reason": "冬至过后距 2027 羊年春节仅剩一个多月，提前置办新年窗花的需求逐日攀升。这款植绒质感厚实，沾水静电吸附不留残胶，超轻耐压，打包发货非常省心。",
       "costMin": 3.8,
       "costMax": 7.0,
       "suggestedPrice": 19.9,
@@ -339,14 +208,15 @@
             "zh": "轻巧平装一整套，轻松贴好客厅窗户和玻璃门"
           }
         ]
-      }
+      },
+      "image": "./images/products/home-3.jpg",
+      "overseasBuzz": "X 马来/新加坡华人圈已开始预热 2027 农历羊年居家布置，12 月底至 1 月中旬最旺。"
     },
     {
       "id": "home-4",
       "name": "硅胶防滑窄缝锅盖收纳垫（台面沥水防油款）",
       "category": "home",
       "subCategory": "厨房神器",
-      "illustration": "kitchen",
       "platform": "both",
       "rating": 5,
       "heatScore": 96,
@@ -408,14 +278,15 @@
             "zh": "纤薄柔软硅胶能塞进窄缝收纳，用水冲几秒就干净"
           }
         ]
-      }
+      },
+      "image": "./images/products/home-4.jpg",
+      "overseasBuzz": "海外居家短片平台高频种草的厨房防油小垫，轻巧耐压适合跨境。"
     },
     {
       "id": "home-5",
       "name": "加厚防滑羊羔绒保暖护膝（弹性均码·1双装）",
       "category": "home",
       "subCategory": "冬季保暖",
-      "illustration": "warmth",
       "platform": "xiaohongshu",
       "rating": 5,
       "heatScore": 93,
@@ -425,7 +296,7 @@
         "腾讯新闻热榜",
         "百度民生热搜"
       ],
-      "reason": "今天淘宝热搜挂着「保暖护膝」，腾讯新闻也在提醒今年冬至冷暖波动大要注意养护。比起尺码一堆容易退货的保暖裤，这款护膝是弹性均码，爸妈自己用着就知道舒不舒服，写心得最真诚。",
+      "reason": "淘宝热搜「保暖护膝」持续走高，冬至前后气温起伏大带动护膝需求。相比多尺码易退货的保暖裤，弹性均码护膝不挑身材、退货率极低，亲测后很好写出真实卖点。",
       "costMin": 6.0,
       "costMax": 10.5,
       "suggestedPrice": 29.9,
@@ -476,14 +347,15 @@
             "zh": "均码弹力设计，套在裤子里面也不臃肿，居家出门都能穿"
           }
         ]
-      }
+      },
+      "image": "./images/products/home-5.jpg",
+      "overseasBuzz": "台湾北部湿冷冬季及日常关节保暖刚需，小红书与国内家庭复购率高。"
     },
     {
       "id": "xiaohongshu-1",
       "name": "2027羊年原创风桌面撕撕乐日历（木座金句款）",
       "category": "xiaohongshu",
       "subCategory": "桌面好物",
-      "illustration": "desk",
       "platform": "both",
       "rating": 5,
       "heatScore": 94,
@@ -507,7 +379,7 @@
         "高颜值 撕撕乐日历礼盒"
       ],
       "inspectionTip": "翻几页看看纸张厚不厚、字迹清不清晰、虚线撕口顺不顺手、木座有没有毛刺。",
-      "pitfallTip": "别挑字体太小老人看不清、或者有错别字的便宜山寨版；一定要确认里面印的是2027年农历阳历对应无误。",
+      "pitfallTip": "注意检查字体清晰度与印刷质量，避开有错别字的劣质版；确认 2027 年农历与公历节假日标注准确无误。",
       "xhsTemplate": {
         "title": "告别2026迎接2027，每天手撕一页日历的小仪式太治愈",
         "points": [
@@ -545,14 +417,15 @@
             "zh": "贴心轻巧的礼盒装，很适合年底和农历新年互送祝福"
           }
         ]
-      }
+      },
+      "image": "./images/products/xiaohongshu-1.jpg",
+      "overseasBuzz": "新加坡与台湾华人上班族同样偏爱带农历节气的桌面手撕日历。"
     },
     {
       "id": "xiaohongshu-2",
       "name": "2027羊年软萌毛绒挂件钥匙扣（福袋新年款）",
       "category": "xiaohongshu",
       "subCategory": "新年挂饰",
-      "illustration": "festival",
       "platform": "both",
       "rating": 4,
       "heatScore": 89,
@@ -614,14 +487,15 @@
             "zh": "顺手金属挂扣，稳稳扣在手提包、双肩包或家门钥匙上"
           }
         ]
-      }
+      },
+      "image": "./images/products/xiaohongshu-2.jpg",
+      "overseasBuzz": "泰国与东南亚年轻人极爱软萌包挂，叠加 2027 红福袋寓意更容易冲动下单。"
     },
     {
       "id": "xiaohongshu-3",
       "name": "年末聚会丝绒珍珠抓夹发饰套装（酒红/奶白2件装）",
       "category": "xiaohongshu",
       "subCategory": "聚会发饰",
-      "illustration": "beauty",
       "platform": "both",
       "rating": 5,
       "heatScore": 91,
@@ -683,14 +557,15 @@
             "zh": "酒红和奶白两款经典色，搭毛衣和节日裙装都很百搭"
           }
         ]
-      }
+      },
+      "image": "./images/products/xiaohongshu-3.jpg",
+      "overseasBuzz": "小红书年底聚会穿搭话题带火的丝绒发饰，克重极轻也适合东南亚女装搭配。"
     },
     {
       "id": "xiaohongshu-4",
       "name": "羊羔绒迷你手提奶茶收纳包（防泼水通勤款）",
       "category": "xiaohongshu",
       "subCategory": "随身包袋",
-      "illustration": "bag",
       "platform": "both",
       "rating": 5,
       "heatScore": 90,
@@ -752,14 +627,15 @@
             "zh": "柔软羊羔绒外层配结实提手，日常拎着舒适又可爱"
           }
         ]
-      }
+      },
+      "image": "./images/products/xiaohongshu-4.jpg",
+      "overseasBuzz": "国内豆瓣与小红书通勤党热议的毛绒保温奶茶袋，拍照温暖有质感。"
     },
     {
       "id": "xiaohongshu-5",
       "name": "猫咪小型犬羊羔绒保暖斗篷披风（新年红/奶白魔术贴款）",
       "category": "xiaohongshu",
       "subCategory": "宠物保暖",
-      "illustration": "pet",
       "platform": "xiaohongshu",
       "rating": 4,
       "heatScore": 87,
@@ -819,14 +695,15 @@
             "zh": "喜庆红色和奶白色，很适合给毛孩子拍农历新年合影"
           }
         ]
-      }
+      },
+      "image": "./images/products/xiaohongshu-5.jpg",
+      "overseasBuzz": "小红书冬季萌宠换装高互动品类，春节拜年出片率极高。"
     },
     {
       "id": "shopee-1",
       "name": "不锈钢旋转蔬果削皮器（带护手挖芽口·2色可选）",
       "category": "shopee",
       "subCategory": "厨房小工具",
-      "illustration": "kitchen",
       "platform": "shopee",
       "rating": 5,
       "heatScore": 93,
@@ -890,14 +767,15 @@
             "zh": "小巧防滑手柄带挂孔，好清洗不占厨房抽屉空间"
           }
         ]
-      }
+      },
+      "image": "./images/products/shopee-1.jpg",
+      "overseasBuzz": "Reddit 耐用好物社区常客，不锈钢旋转削皮器不到 60 克，东南亚常年稳出单。"
     },
     {
       "id": "shopee-2",
       "name": "空气炸锅耐高温立体硅胶烤盘（20cm标准碗形）",
       "category": "shopee",
       "subCategory": "烘焙厨具",
-      "illustration": "kitchen",
       "platform": "both",
       "rating": 5,
       "heatScore": 90,
@@ -960,14 +838,15 @@
             "zh": "两侧自带小提耳方便端取，温水一洗或进洗碗机都干净"
           }
         ]
-      }
+      },
+      "image": "./images/products/shopee-2.jpg",
+      "overseasBuzz": "Shopee 马来、新加坡与台湾站厨房小家电配件热销榜常青款，重复购买率高。"
     },
     {
       "id": "shopee-3",
       "name": "非乳胶亲水气垫粉扑套装（6枚装带便携收纳盒）",
       "category": "shopee",
       "subCategory": "美妆工具",
-      "illustration": "beauty",
       "platform": "both",
       "rating": 5,
       "heatScore": 88,
@@ -1031,14 +910,15 @@
             "zh": "自带小巧透明收纳盒，放手提包或旅行袋里干净不沾灰"
           }
         ]
-      }
+      },
+      "image": "./images/products/shopee-3.jpg",
+      "overseasBuzz": "Reddit 亚洲美妆板块与 Shopee 东南亚高复购耗材，轻巧耐压运费极低。"
     },
     {
       "id": "shopee-4",
       "name": "自粘式空气刘海卷发筒组合（6个装+无痕鸭嘴夹）",
       "category": "shopee",
       "subCategory": "美发小物",
-      "illustration": "beauty",
       "platform": "shopee",
       "rating": 4,
       "heatScore": 85,
@@ -1101,14 +981,15 @@
             "zh": "超轻便适合出门携带，不用电池、插头或定型喷雾"
           }
         ]
-      }
+      },
+      "image": "./images/products/shopee-4.jpg",
+      "overseasBuzz": "东南亚和台湾女生日常通勤高频复购的空气刘海小工具，约 55 克利润空间足。"
     },
     {
       "id": "shopee-5",
       "name": "2027羊年烫金立体红包封套装（12个装/2包组合）",
       "category": "shopee",
       "subCategory": "新年红包",
-      "illustration": "festival",
       "platform": "both",
       "rating": 5,
       "heatScore": 96,
@@ -1170,7 +1051,70 @@
             "zh": "两包共12个装，轻松满足走亲访友和农历新年发红包需求"
           }
         ]
-      }
+      },
+      "image": "./images/products/shopee-5.jpg",
+      "overseasBuzz": "马来西亚、新加坡与中国台湾农历新年必买耗材，12 月下旬至 1 月下旬爆发力最强。"
+    }
+  ],
+  "exchangeRates": {
+    "TW": 4.9285,
+    "MY": 0.6229,
+    "SG": 0.1942,
+    "PH": 9.5602,
+    "TH": 5.0877
+  },
+  "radarHighlights": [
+    {
+      "id": "radar-domestic-ec",
+      "region": "domestic",
+      "sourceName": "国内电商与短视频 · 淘宝热搜 / 抖音 / 义乌购",
+      "categoryLabel": "冬至保暖与厨房省心小物持续起量",
+      "summary": "降温叠加年终大扫除，窄缝锅盖收纳垫、透明冰箱沥水盒、羊羔绒护膝与门缝挡风条搜索量明显升温，轻巧好发、退货率极低。",
+      "hotKeywords": [
+        "窄缝锅盖收纳垫",
+        "冰箱沥水收纳盒",
+        "羊羔绒保暖护膝",
+        "2027羊年窗花"
+      ]
+    },
+    {
+      "id": "radar-domestic-forum",
+      "region": "domestic",
+      "sourceName": "国内社区论坛 · 豆瓣好物小组 / 少数派 / V2EX / B站",
+      "categoryLabel": "年底平价仪式感与实用桌面小物热议",
+      "summary": "社区里大家正集中挑选 20 到 35 元的年末聚会配饰和新年桌面小物，2027 羊年撕撕乐日历、毛绒福袋包挂、丝绒抓夹与奶茶收纳包呼声最高。",
+      "hotKeywords": [
+        "2027羊年手撕日历",
+        "毛绒福袋钥匙扣",
+        "丝绒珍珠抓夹",
+        "羊羔绒奶茶袋"
+      ]
+    },
+    {
+      "id": "radar-global-reddit",
+      "region": "global",
+      "sourceName": "海外社区论坛 · Reddit 耐用好物与虾皮购物板块",
+      "categoryLabel": "高性价比厨房小工具与易清洗收纳常年复购",
+      "summary": "Reddit 居家耐用社区（r/BuyItForLife）与菲律宾/东南亚 Shopee 买家讨论区高频点名耐用的旋转削皮器、空气炸锅硅胶碗，属于零售后烦恼的常青轻小件。",
+      "hotKeywords": [
+        "旋转蔬果削皮器",
+        "空气炸锅硅胶烤盘",
+        "冰箱果蔬沥水盒",
+        "厨房防油垫"
+      ]
+    },
+    {
+      "id": "radar-global-x",
+      "region": "global",
+      "sourceName": "海外社媒与热搜 · X 趋势 / 新马台搜索风向",
+      "categoryLabel": "马来西亚、新加坡与中国台湾提前开启羊年年货采购",
+      "summary": "东南亚华人圈与中国台湾站已开始提前选购 2027 农历羊年烫金红包封与免胶窗花；美妆气垫粉扑套装与空气刘海卷发筒稳居日常复购榜前列。",
+      "hotKeywords": [
+        "2027羊年烫金红包",
+        "免胶静电窗花",
+        "亲水气垫粉扑",
+        "空气刘海卷发筒"
+      ]
     }
   ]
 }

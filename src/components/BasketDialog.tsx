@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Calculator, Copy, FileText, Trash2, X } from 'lucide-react';
 import type { BasketItem, BasketStatus } from '../types';
 import { BASKET_STATUS_LABELS, CATEGORY_LABELS, copyToClipboard } from '../utils/helpers';
+import { CustomSelect } from './CustomSelect';
 
 interface BasketDialogProps {
   open: boolean;
@@ -13,6 +14,11 @@ interface BasketDialogProps {
   onOpenCopywriting: (productId: string) => void;
   onNotify: (msg: string) => void;
 }
+
+const STATUS_OPTIONS = (Object.keys(BASKET_STATUS_LABELS) as BasketStatus[]).map((st) => ({
+  value: st,
+  label: BASKET_STATUS_LABELS[st],
+}));
 
 export function BasketDialog({
   open,
@@ -75,14 +81,14 @@ export function BasketDialog({
   const handleExportSummary = async () => {
     if (items.length === 0) return;
     const lines = [
-      '【爸妈的选品篮清单】',
+      '【好货风向标 · 选品篮清单】',
       ...items.map(
         (it, idx) =>
           `${idx + 1}. ${it.productName}（进度：${BASKET_STATUS_LABELS[it.status]}）\n   进价 ¥${it.costPrice}，打算卖 ¥${it.sellPrice}，约 ${it.weightGrams} 克${it.note ? `\n   备注：${it.note}` : ''}`,
       ),
     ];
     const ok = await copyToClipboard(lines.join('\n'));
-    onNotify(ok ? '已复制整份选品清单，可直接粘贴到微信发给孩子一起商量！' : '复制失败，请稍后重试');
+    onNotify(ok ? '已复制整份选品清单，可直接粘贴到微信或备忘录' : '复制失败，请稍后重试');
   };
 
   return (
@@ -112,48 +118,42 @@ export function BasketDialog({
         {items.length === 0 ? (
           <div>
             <p>您还没有收藏商品。</p>
-            <p className="field-hint">
-              在“今日选品”里看到顺眼的好货，点一下“放进选品篮”，就能在这里记进价、跟进进度，还能一键发微信和孩子商量。
+            <p className="field-hint" style={{ marginBlockStart: '0.5rem' }}>
+              在“今日选品”中收藏感兴趣的商品后，可在这里记录厂家报价、跟踪上架进度，或一键导出清单用于微信沟通与备忘。
             </p>
           </div>
         ) : (
           <>
-            <button type="button" className="btn-pine" onClick={handleExportSummary}>
+            <button type="button" className="btn-primary" onClick={handleExportSummary}>
               <Copy size={18} aria-hidden="true" />
-              复制整份清单（发微信给孩子看）
+              复制选品清单（便于微信沟通 / 备忘）
             </button>
 
             <ul className="sourcing-links-list" role="list">
               {items.map((item) => (
                 <li key={item.productId} className="basket-item-row">
-                  <div>
-                    <h2 className="card-title">{item.productName}</h2>
-                    <p className="field-hint tabular">
-                      {CATEGORY_LABELS[item.category]} · 参考进价 ¥{item.costPrice} · 打算卖 ¥
-                      {item.sellPrice}
-                    </p>
+                  <div className="basket-item-head">
+                    {item.image && (
+                      <img src={item.image} alt="" className="basket-thumb" width={64} height={48} />
+                    )}
+                    <div>
+                      <h2 className="card-title">{item.productName}</h2>
+                      <p className="field-hint tabular">
+                        {CATEGORY_LABELS[item.category]} · 进价 ¥{item.costPrice} · 售价 ¥
+                        {item.sellPrice}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="field-group">
-                    <label htmlFor={`status-${item.productId}`}>当前进度</label>
-                    <select
-                      id={`status-${item.productId}`}
-                      className="native-select"
-                      value={item.status}
-                      onChange={(e) =>
-                        onUpdateItem(item.productId, { status: e.target.value as BasketStatus })
-                      }
-                    >
-                      {(Object.keys(BASKET_STATUS_LABELS) as BasketStatus[]).map((st) => (
-                        <option key={st} value={st}>
-                          {BASKET_STATUS_LABELS[st]}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  <CustomSelect
+                    label="当前进度"
+                    value={item.status}
+                    options={STATUS_OPTIONS}
+                    onChange={(nextStatus) => onUpdateItem(item.productId, { status: nextStatus })}
+                  />
 
                   <div className="field-group">
-                    <label htmlFor={`note-${item.productId}`}>我的小笔记（例如供应商报价）</label>
+                    <label htmlFor={`note-${item.productId}`}>我的小笔记（例如厂家报价）</label>
                     <input
                       id={`note-${item.productId}`}
                       type="text"

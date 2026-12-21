@@ -6,19 +6,7 @@ export type TrendStage = 'rising' | 'hot' | 'early';
 
 export type BasketStatus = 'watching' | 'sourced' | 'calculated' | 'listed';
 
-export type IllustrationKey =
-  | 'kitchen'
-  | 'storage'
-  | 'warmth'
-  | 'festival'
-  | 'craft'
-  | 'desk'
-  | 'pet'
-  | 'baby'
-  | 'beauty'
-  | 'gadget'
-  | 'bag'
-  | 'home_general';
+export type ShopeeMarketCode = 'TW' | 'MY' | 'SG' | 'PH' | 'TH';
 
 export interface BilingualPoint {
   en: string;
@@ -33,6 +21,7 @@ export interface XhsTemplate {
 
 export interface ShopeeTemplate {
   targetMarkets: string[];
+  titleTw?: string;
   titleEn: string;
   titleZhExplain: string;
   bullets: BilingualPoint[];
@@ -41,14 +30,15 @@ export interface ShopeeTemplate {
 export interface TrendProduct {
   id: string;
   name: string;
+  image: string;
   category: ProductCategory;
   subCategory: string;
-  illustration: IllustrationKey;
   platform: PlatformTarget;
   rating: number;
   heatScore: number;
   trendStage: TrendStage;
   sourceChannels: string[];
+  overseasBuzz?: string;
   reason: string;
   costMin: number;
   costMax: number;
@@ -65,25 +55,49 @@ export interface TrendProduct {
   shopeeTemplate: ShopeeTemplate;
 }
 
-export interface RawChannelSignal {
-  channel: string;
-  focus: string;
-  updatedAt: string;
-  keywords: string[];
+export interface ChannelRadarItem {
+  id: string;
+  region: 'domestic' | 'global';
+  sourceName: string;
+  categoryLabel: string;
+  summary: string;
+  hotKeywords: string[];
+}
+
+export interface DailyMicroLesson {
+  id: string;
+  title: string;
+  stage: string;
+  readTime: string;
+  points: string[];
+  todayAction: string;
+}
+
+export interface AcademyResource {
+  id: string;
+  name: string;
+  type: '微信公众号' | '官方学习网站' | '免费工具' | '防骗官方号';
+  platform: '小红书' | '虾皮跨境' | '源头找货' | '防骗安全';
+  howToFind: string;
+  url?: string;
+  whyGood: string;
+  firstWatch: string;
 }
 
 export interface TrendsPayload {
   updatedAt: string;
   seasonTheme: string;
   dailyDigest: string;
-  collectorModel: string;
-  channels: RawChannelSignal[];
+  exchangeRates?: Record<ShopeeMarketCode, number>;
+  radarHighlights?: ChannelRadarItem[];
+  dailyMicroLessons?: DailyMicroLesson[];
   products: TrendProduct[];
 }
 
 export interface BasketItem {
   productId: string;
   productName: string;
+  image?: string;
   category: ProductCategory;
   costPrice: number;
   sellPrice: number;
@@ -121,6 +135,7 @@ export interface ServiceScript {
   platform: 'xiaohongshu' | 'shopee';
   scene: string;
   zhText: string;
+  twText?: string;
   enText?: string;
 }
 
