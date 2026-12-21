@@ -1,0 +1,6 @@
+{
+  "name": "hotrack",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --registry=https://registry.npmmirror.com"
+}

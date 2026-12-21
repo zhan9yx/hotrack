@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+scripts/raw_signals.json
+public/data/trends.prev.json
+*.log
