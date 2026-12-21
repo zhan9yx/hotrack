@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21 17:11",
-  "seasonTheme": "冬至厨房收纳焕新，羊年年货备货期",
-  "dailyDigest": "冬至前后降温叠加大扫除与 2027 羊年备货，今日选品扩充至 24 款轻巧现货（家居/小红书/虾皮各 8 款）。新增免打孔厨房壁挂架、缝隙刷、云朵化妆包、多格笔袋、手动开罐器与干态魔力擦等高需求普货，均附精简可点信源。",
+  "updatedAt": "2026-12-21 19:01",
+  "seasonTheme": "冬至收纳备餐与轻小礼",
+  "dailyDigest": "今天冬至，国内热搜集中在包饺子、收纳筐、保暖护膝与复古胶卷周边，海外则在聊租房小厨房改造、细软发护理与圣诞小礼。新换四款全为轻小普货且无液无电，挑准两件组合装更好摊薄单笔运费。",
   "exchangeRates": {
     "TW": 4.9285,
     "MY": 0.6229,
@@ -14,13 +14,13 @@
       "id": "radar-domestic-ec",
       "region": "domestic",
       "sourceName": "国内电商与短视频",
-      "categoryLabel": "冬至保暖与厨房省心小物持续起量",
-      "summary": "降温叠加年终大扫除，窄缝锅盖收纳垫、免打孔壁挂架、羊羔绒护膝与防水保温饭盒袋搜索明显升温，均属轻巧低退货率好发款。",
+      "categoryLabel": "收纳与礼赠升温",
+      "summary": "淘宝热搜里窄缝锅盖垫、削皮刀、收纳筐和保暖护膝持续靠前，化妆包与笔袋同款热度不减。抖音年末聚会穿搭与奶茶话题走高，适合往轻量配饰和通勤小包上靠。",
       "hotKeywords": [
-        "窄缝锅盖收纳垫",
-        "免打孔厨房架",
-        "羊羔绒保暖护膝",
-        "2027羊年窗花"
+        "窄缝收纳垫",
+        "收纳筐",
+        "保暖护膝",
+        "聚会穿搭"
       ],
       "sourceLinks": [
         {
@@ -30,78 +30,70 @@
         {
           "label": "抖音热榜",
           "url": "https://www.douyin.com/hot"
-        },
-        {
-          "label": "义乌购榜单",
-          "url": "https://www.yiwugo.com/"
         }
       ]
     },
     {
-      "id": "radar-domestic-forum",
+      "id": "radar-domestic-life",
       "region": "domestic",
-      "sourceName": "国内社区论坛",
-      "categoryLabel": "小红书同款包袋与入冬桌面小物热议",
-      "summary": "社区与热搜正集中挑选 20 到 35 元的年末聚会配饰、化妆包与透明笔袋，叠加毛绒腕托与 2027 羊年撕撕乐日历呼声最高。",
+      "sourceName": "生活热榜与社区",
+      "categoryLabel": "冬至备餐与复古",
+      "summary": "百度与头条双双聚焦冬至吃饺子话题，手动压模夹等轻量厨具迎来应季节点。少数派热议复古胶卷周边和入冬宅家小物，卡包挂件等轻薄文创礼赠更有话题感。",
       "hotKeywords": [
-        "小红书同款化妆包",
-        "多格透明笔袋",
-        "毛绒鼠标腕托",
-        "羊年手撕日历"
+        "冬至饺子",
+        "复古胶卷",
+        "宅家好物",
+        "年货备货"
       ],
       "sourceLinks": [
         {
+          "label": "百度热榜",
+          "url": "https://top.baidu.com/board?tab=livelihood"
+        },
+        {
+          "label": "头条热榜",
+          "url": "https://www.toutiao.com/"
+        },
+        {
           "label": "少数派",
           "url": "https://sspai.com/"
-        },
-        {
-          "label": "豆瓣小组",
-          "url": "https://www.douban.com/group/"
-        },
-        {
-          "label": "B站热门",
-          "url": "https://www.bilibili.com/v/popular/all"
         }
       ]
     },
     {
       "id": "radar-global-reddit",
       "region": "global",
-      "sourceName": "海外耐用与收纳社区",
-      "categoryLabel": "免打孔收纳、手动开罐器与干态魔力擦高频求助",
-      "summary": "Reddit 耐用好物（r/BuyItForLife）、收纳与清洁社区点名耐用开罐器、租房免打孔壁挂架、抽屉分隔片与干态去污海绵，零液体零电池适合出海。",
+      "sourceName": "海外口碑社区",
+      "categoryLabel": "小厨房与轻护理",
+      "summary": "Reddit 收纳与耐用品讨论集中在租房小厨房、冰箱保鲜分区和低预算抽屉整理。美妆版块热议细软发与低孔隙发质打理，跨境卖家可绕开液体类，切入超细纤维干发帽等干态配件。",
       "hotKeywords": [
-        "手动开罐器",
-        "免打孔厨房架",
-        "抽屉分隔收纳",
-        "纳米魔力擦"
+        "小厨房收纳",
+        "冰箱分区",
+        "抽屉整理",
+        "细软发配件"
       ],
       "sourceLinks": [
         {
-          "label": "Reddit好物",
+          "label": "Reddit耐用",
           "url": "https://www.reddit.com/r/BuyItForLife/"
         },
         {
           "label": "Reddit收纳",
           "url": "https://www.reddit.com/r/organization/"
-        },
-        {
-          "label": "Reddit清洁",
-          "url": "https://www.reddit.com/r/CleaningTips/"
         }
       ]
     },
     {
-      "id": "radar-global-x",
+      "id": "radar-global-sea",
       "region": "global",
-      "sourceName": "海外社媒与热搜",
-      "categoryLabel": "新马台提前备货 2027 羊年年货与美妆耗材",
-      "summary": "马来西亚、新加坡与中国台湾已启动 2027 羊年烫金红包封与免胶窗花采购；亲水气垫粉扑、卷发筒与硅胶烤盘稳居日常复购前列。",
+      "sourceName": "东南亚社媒趋势",
+      "categoryLabel": "圣诞礼赠与聚会",
+      "summary": "新加坡 X 热点聚焦圣诞氛围，马来西亚 X 则围绕线下见面活动讨论。两地都处于年底互赠轻礼和聚会出行时段，低客单、轻薄扁平的小包发饰与红包封容易出单。",
       "hotKeywords": [
-        "2027羊年红包",
-        "免胶静电窗花",
-        "亲水气垫粉扑",
-        "空气刘海卷发筒"
+        "圣诞小礼",
+        "线下见面",
+        "轻薄配饰",
+        "新年红包"
       ],
       "sourceLinks": [
         {
@@ -109,17 +101,25 @@
           "url": "https://trends24.in/malaysia/"
         },
         {
-          "label": "台湾搜索",
-          "url": "https://trends.google.com/trending?geo=TW"
-        },
-        {
-          "label": "Reddit虾皮",
-          "url": "https://www.reddit.com/r/ShopeePH/"
+          "label": "新加坡X趋势",
+          "url": "https://trends24.in/singapore/"
         }
       ]
     }
   ],
   "dailyMicroLessons": [
+    {
+      "id": "micro-20261221",
+      "title": "组合装定价三步，摊薄固定运费",
+      "stage": "准备上架",
+      "readTime": "2 分钟",
+      "points": [
+        "单件低价货容易被固定运费吃掉毛利，两件同发只多一份货钱，头程和打包袋基本不涨价。",
+        "算组合价时先按单件成本乘二，再加上预估重量的国际藏价与平台扣点，留足每单8元以上净赚。",
+        "优先选能嵌套或折叠的轻小件做双件装，避免体积翻倍被按抛重计费。"
+      ],
+      "todayAction": "挑店里1款进价低于6元的轻小件，用利润计算器对比单卖与2件装的每单净赚。"
+    },
     {
       "id": "micro-20261221-delta",
       "title": "冬至备货看三点：轻小、免打孔、无液体",
@@ -167,100 +167,100 @@
         "布艺化妆包、笔袋和保温袋发货前压平排空气，兼顾美观与低运费。"
       ],
       "todayAction": "挑 1 件手头样品连同外包装袋实称一次，将毛重记在备忘录里。"
-    },
-    {
-      "id": "micro-05-window-photos",
-      "title": "在家拍实拍图，窗边自然光就够用",
-      "stage": "正在出单",
-      "readTime": "3 分钟",
-      "points": [
-        "上午十点到下午三点，把商品摆在靠窗浅灰或米白桌面上，不用重度修图就很通透。",
-        "拍照前擦净手机镜头，多拍一张手持比例图或放入水杯/餐盒的对比图，降低色差和尺寸误解。",
-        "卖点文案直接写清日常场景，如「免打孔贴墙省台面」「干态海绵蘸水除水渍」，比形容词更容易成交。"
-      ],
-      "todayAction": "选 1 件已收到的小样，在白天窗边补拍 3 张清晰细节照存进相册。"
     }
   ],
   "products": [
     {
       "id": "home-1",
-      "name": "门缝挡风密封条（皮革发泡棉·2根装）",
+      "name": "可折叠镂空桌面橱柜收纳筐（PP卡扣·2个装）",
+      "image": "./images/products/home-1.jpg",
       "category": "home",
-      "subCategory": "防风保暖",
-      "platform": "xiaohongshu",
-      "rating": 4,
-      "heatScore": 84,
-      "trendStage": "hot",
+      "subCategory": "厨房与桌面收纳",
+      "platform": "both",
+      "rating": 5,
+      "heatScore": 91,
+      "trendStage": "rising",
       "sourceChannels": [
-        "腾讯新闻热榜",
-        "百度民生热搜"
+        "淘宝热搜",
+        "Reddit收纳"
       ],
-      "reason": "眼下冷暖波动大，屋里门缝灌凉风最容易冻脚，晚上睡觉也不踏实。这款直接往门底一插就挡风隔音，不用打胶不伤门，家里人自己就能装，冬天一直有稳当销量。",
-      "costMin": 4.5,
-      "costMax": 7.5,
-      "suggestedPrice": 22.9,
-      "profitMin": 12.0,
-      "profitMax": 16.0,
-      "marginPercent": 61,
-      "weightGrams": 180,
+      "sourceLinks": [
+        {
+          "label": "淘宝热搜",
+          "url": "https://www.taobao.com/"
+        },
+        {
+          "label": "Reddit收纳",
+          "url": "https://www.reddit.com/r/organization/"
+        }
+      ],
+      "overseasBuzz": "Reddit 收纳版面近期都在聊低预算租房小厨房改造，窄口可叠放的塑料筐比厚重木盒更省空间。",
+      "reason": "淘宝收纳筐需求回升，叠加海外租房党热议小橱柜分区。2只装折叠后是一张薄片，打包不占体积，国际运费好控。PP材质不怕潮，厨房调料和浴室洗漱品都能装。",
+      "costMin": 6.0,
+      "costMax": 9.5,
+      "suggestedPrice": 29.9,
+      "profitMin": 13.5,
+      "profitMax": 17.5,
+      "marginPercent": 52,
+      "weightGrams": 210,
       "dropshipFriendly": true,
       "sourcingKeywords": [
-        "门缝挡风密封条 免粘贴",
-        "皮革发泡棉 门底挡风条",
-        "防风隔音 门底密封条两根装"
+        "可折叠桌面收纳筐",
+        "窄口橱柜储物篮PP",
+        "叠放塑料收纳框2个装"
       ],
-      "inspectionTip": "收货先掰一掰里面的发泡棉，回弹快、外皮不掉渣、缝线整齐才算耐用。",
-      "pitfallTip": "别挑必须粘双面胶的旧款，买家怕撕下来留胶；也提醒买家量好门厚，一般3.5到5厘米都能卡稳。",
+      "inspectionTip": "拿样先反复折合卡扣五次，看侧边会不会发白开裂，再摸边缘有没有毛刺划手。",
+      "pitfallTip": "只选可平折发货的款式，避开不可折叠的硬筐，否则抛重算运费很容易倒贴。",
       "xhsTemplate": {
-        "title": "寒潮来了才懂门缝挡风条有多香，一插屋里暖好多",
+        "title": "租房小橱柜塞满杂物？这两个折叠筐归位快",
         "points": [
-          "免胶水直接往门底一滑就行，搬家还能带走",
-          "双面加厚皮革包发泡棉，挡风隔音还不划地板",
-          "两根装正好兼顾卧室门和大门，花小钱过暖冬"
+          "平时不装东西压平就能塞进柜缝，换季搬家也不占地方。",
+          "窄口镂空设计，酱料瓶和杂粮袋一眼就能拿出来，台面清爽多了。",
+          "PP材质直接用水冲就行，两个一组放厨房或浴室柜都合适。"
         ],
         "hashtags": [
-          "#居家保暖",
-          "#门缝挡风条",
-          "#冬日幸福感",
-          "#防风隔音",
-          "#租房好物"
+          "#厨房收纳",
+          "#租房收纳",
+          "#折叠收纳筐",
+          "#小空间整理",
+          "#台面整理"
         ]
       },
       "shopeeTemplate": {
         "targetMarkets": [
-          "中国台湾"
+          "中国台湾",
+          "马来西亚",
+          "新加坡"
         ],
-        "titleTw": "免膠門縫擋風密封條 皮革發泡棉隔音防塵條 2入組",
-        "titleEn": "2pcs Door Draft Stopper Foam Weather Strip Soundproof Wind Blocker",
-        "titleZhExplain": "整句意思：2根装门缝挡风发泡棉隔音密封条；逐词解释：2pcs=2根装，Door=门，Draft=冷风穿堂风，Stopper=阻挡器，Foam=发泡棉，Weather=防风防雨，Strip=长条密封条，Soundproof=隔音，Wind=风，Blocker=挡风条",
+        "titleTw": "可折疊鏤空收納筐 2入組 窄口PP廚房櫥櫃桌面整理籃 浴室置物籃 跨境出貨",
+        "titleEn": "2Pcs Foldable Plastic Storage Basket Narrow Stackable Kitchen Pantry Organizer Bin",
+        "titleZhExplain": "整句意思：2个装可折叠窄口塑料收纳筐，厨房储物柜桌面可叠放整理盒；逐词解释：2Pcs(2个装) Foldable(可折叠) Plastic(塑料) Storage Basket(收纳筐) Narrow(窄口) Stackable(可叠放) Kitchen Pantry(厨房储物柜) Organizer Bin(整理筐)。",
         "bullets": [
           {
-            "en": "No glue needed, slides easily under most standard doors in seconds",
-            "zh": "不用胶水，几秒钟就能轻松滑进大多数标准门底"
+            "en": "Folds flat when empty to save drawer space and keep parcels light.",
+            "zh": "不用时可压平放进抽屉，省空间也轻巧好寄送。"
           },
           {
-            "en": "Soft foam core wrapped in wipeable leather cover blocks cold air and dust",
-            "zh": "柔软发泡棉内芯配可擦洗皮革外皮，挡住冷风和灰尘"
+            "en": "Hollow sides allow airflow and quick rinsing with tap water.",
+            "zh": "侧边镂空透气，弄脏后用水冲一下就能晾干。"
           },
           {
-            "en": "Reduces hallway noise and slides smoothly on tile or wood floors",
-            "zh": "减少门外走廊噪音，在瓷砖或木地板上推拉都很顺滑"
+            "en": "No tools needed, snaps together in seconds for pantry or desk items.",
+            "zh": "免工具卡扣一按就稳，厨房调料和桌面小物都能放。"
           }
         ]
       },
-      "image": "./images/products/home-1.jpg",
-      "overseasBuzz": "中国台湾冬季湿冷与东南亚常年空调房防虫隔音均有稳定需求。",
-      "sourceLinks": [
-        {
-          "label": "百度民生",
-          "url": "https://top.baidu.com/board?tab=livelihood"
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "拆开时压得薄薄一叠，卡扣按下去有清脆一声。摸了一圈边缘没有毛刺，装两瓶酱油拎起来也稳。平时不用折扁塞进柜缝就行。",
+          "pain": "小厨房柜子深处老是翻不到调料，一抽出来旁边全倒了。换成这种窄口筐分类摆，伸手就能抽出要拿的那一排。台面瞬间空出半边。",
+          "caveat": "空心PP筐承重有限，别装满重铁锅或玻璃整箱饮料，日常放瓶罐更稳。"
         },
-        {
-          "label": "义乌购榜单",
-          "url": "https://www.yiwugo.com/"
-        }
-      ],
-      "imageSourceUrl": "https://detail.1688.com/offer/677853795787.html"
+        "twNote": "海外跨境出貨約5至10天送達，請留意EZ WAY實名認證。此款為2入組，適合流理台與櫥櫃收輕量瓶罐，重物請勿堆疊。",
+        "seaNote": "Lightweight 2-pack PP baskets fold flat for easy storage. Great for pantry snacks or bottles; avoid overloading with heavy cast-iron items.",
+        "seaNoteZh": "2个装轻巧PP折叠筐，收零食和瓶罐好用，别塞太重的铁器。"
+      },
+      "imageSourceUrl": "https://detail.1688.com/offer/964174128316.html"
     },
     {
       "id": "home-2",
@@ -269,7 +269,7 @@
       "subCategory": "厨房收纳",
       "platform": "both",
       "rating": 5,
-      "heatScore": 95,
+      "heatScore": 96,
       "trendStage": "hot",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -293,7 +293,7 @@
       "inspectionTip": "挑盒子壁厚实、没有刺鼻塑料味、盖子扣合严实且角落打磨光滑的货源。",
       "pitfallTip": "千万别选薄脆便宜款，快递一压就裂；发货前让厂家多垫气泡膜，减少破损补寄。",
       "xhsTemplate": {
-        "title": "冬至囤了一冰箱菜，全靠这个透明沥水盒救命",
+        "title": "冬至囤了一冰箱菜，用了这个透明沥水盒好找多了",
         "points": [
           "加厚透明盒身，找葱姜蒜不用再翻箱倒柜",
           "自带可拆卸沥水篮，洗完的菜放里面不容易烂叶",
@@ -301,7 +301,7 @@
         ],
         "hashtags": [
           "#冰箱收纳",
-          "#厨房神器",
+          "#厨房整理",
           "#冬至备菜",
           "#收纳盒推荐",
           "#居家好物"
@@ -343,7 +343,17 @@
           "url": "https://www.reddit.com/r/organization/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/714797294118.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/714797294118.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "盒壁挺厚实，拿在手里不容易捏扁，边角摸着也光滑。内里配了可拆沥水篮，洗好的青菜控干水直接扣盖。",
+          "pain": "先前囤完菜全堆塑料袋里，每次拿根葱都得把半层冰箱翻一遍。换成透明盒叠着放，剩多少食材扫一眼就清楚。",
+          "caveat": "PET材质只适合冷藏备菜和温水手洗，不能进微波炉、洗碗机或直接装沸水。"
+        },
+        "twNote": "海外跨境出貨約5至10天，到貨需EZ WAY易利委實名認證。加厚PET材質僅供冷藏與溫水手洗，勿進微波爐或洗碗機，品質實拍請見內文。",
+        "seaNote": "2 medium thick clear PET bins (360g total) with removable drain baskets for fridge prep. Cross-border shipping. Hand wash with lukewarm water only; not microwave safe.",
+        "seaNoteZh": "2个中号加厚PET透明沥水冰箱盒共360克，跨境发货；仅用温水手洗冷藏，不能进微波炉。"
+      }
     },
     {
       "id": "home-3",
@@ -352,7 +362,7 @@
       "subCategory": "节庆装饰",
       "platform": "both",
       "rating": 5,
-      "heatScore": 92,
+      "heatScore": 93,
       "trendStage": "rising",
       "sourceChannels": [
         "抖音全站热榜",
@@ -425,7 +435,17 @@
           "url": "https://www.yiwugo.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/749231059932.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/749231059932.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "摸上去是带绒感的厚纸面，镂空边切得挺整齐，没怎么掉毛屑。玻璃上喷一点点水雾就吸住了，贴歪还能揭下来重调。",
+          "pain": "以前贴完年画最怕过完年撕不掉，刮刀蘸酒精搓得手疼。这种静电款年后顺手一揭就干干净净，不留残胶。",
+          "caveat": "只吸在光滑玻璃、镜面或釉面瓷砖上，磨砂玻璃和掉粉墙面挂不住。"
+        },
+        "twNote": "海外跨境出貨約5至10天，請留意EZ WAY易利委認證。2027羊年新款免膠靜電貼，僅適用光滑玻璃面，出貨會墊硬紙防折。",
+        "seaNote": "2027 Year of the Goat flocked static window clings (110g), water-mist apply with zero glue residue. Cross-border parcel. Sticks to smooth glass only, not frosted surfaces.",
+        "seaNoteZh": "羊年植绒静电窗花110克，免胶跨境发；仅贴光滑玻璃，磨砂面不粘。"
+      }
     },
     {
       "id": "home-4",
@@ -434,7 +454,7 @@
       "subCategory": "厨房神器",
       "platform": "both",
       "rating": 5,
-      "heatScore": 96,
+      "heatScore": 97,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -457,18 +477,18 @@
       "inspectionTip": "挑厚度适中、凹槽深一点、闻着没有刺鼻胶味的硅胶垫，放重一点的玻璃锅盖才不翻。",
       "pitfallTip": "千万别进那种太软太薄的片垫，玻璃锅盖一立上去就滑倒；拍照时放个大锅盖演示更让人放心。",
       "xhsTemplate": {
-        "title": "煮饺子再也不怕锅盖弄脏灶台，这个窄缝硅胶垫太实用",
+        "title": "煮饺子锅盖总没处搁，垫上这块窄缝硅胶垫灶台清爽多了",
         "points": [
           "卡槽够深又防滑，大锅盖和汤勺锅铲一起稳稳放",
           "高边挡水防油设计，汤汁全兜在垫子里不流满台面",
           "塞在灶台窄缝不占地方，用完清水一冲就干净"
         ],
         "hashtags": [
-          "#厨房神器",
+          "#厨房小工具",
           "#锅盖收纳",
           "#厨房收纳",
           "#居家好物",
-          "#做饭小帮手"
+          "#做饭日常"
         ]
       },
       "shopeeTemplate": {
@@ -486,7 +506,7 @@
             "zh": "加深防滑凹槽，做饭时稳稳托住玻璃锅盖、汤勺和锅铲"
           },
           {
-            "en": "Raised edges catch oil drips and soup so kitchen counters stay spotless",
+            "en": "Raised edges catch oil drips and soup to keep kitchen counters cleaner",
             "zh": "加高边缘兜住油滴和汤汁，让厨房台面保持干干净净"
           },
           {
@@ -507,7 +527,17 @@
           "url": "https://www.douyin.com/hot"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/1047920959879.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1047920959879.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "硅胶有一定厚度，立起来不容易瘫软，闻着也没啥胶皮味。槽口压得挺深，玻璃锅盖斜靠在上面稳当。",
+          "pain": "炒菜盛汤时锅盖和勺子总没处放，顺手扣台面立刻留一圈油印。现在全搁这垫子上，水油兜住不往灶台流。",
+          "caveat": "用完离明火和刚烧红的锅底远点，特大号厚重铸铁锅盖建议平放别硬立。"
+        },
+        "twNote": "流理台矽膠防滑墊輕巧好沖洗，海外跨境出貨約5至10天，下單請確認EZ WAY認證。提醒避免接觸明火或高溫爐架，厚重鑄鐵鍋蓋建議平放。",
+        "seaNote": "Thick flexible silicone pot lid and spoon mat (135g) with raised drip rim. Rinses clean in seconds. Ships cross-border; keep away from direct open flame.",
+        "seaNoteZh": "135克加厚硅胶锅盖汤勺垫，带高边防滴水，水冲即净；跨境发货，使用时远离明火。"
+      }
     },
     {
       "id": "home-5",
@@ -516,7 +546,7 @@
       "subCategory": "冬季保暖",
       "platform": "xiaohongshu",
       "rating": 5,
-      "heatScore": 93,
+      "heatScore": 95,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -535,7 +565,7 @@
       "sourcingKeywords": [
         "加厚羊羔绒 保暖护膝 防滑",
         "男女通用 弹性护腿护膝",
-        "冬季冬季防寒 针织护膝一双"
+        "冬季防寒 针织护膝一双"
       ],
       "inspectionTip": "拉一拉松紧口有没有硅胶防滑条，里层绒毛摸着软不扎皮肤、线头少才合格。",
       "pitfallTip": "新手别一上来卖保暖裤，尺码太多容易退换；也别碰带磁疗、药包或夸张治病宣传的款，老老实实只写防寒保暖。",
@@ -588,7 +618,17 @@
           "url": "https://top.baidu.com/board?tab=livelihood"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/1072323453474.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1072323453474.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "翻开内里羊羔绒贴皮肤不扎人，松紧口加了一圈防滑条。弹性挺大，套在秋裤外面再穿外裤也不怎么鼓包。",
+          "pain": "早晚出门吹冷风膝盖发凉，普通护膝走几步路就往下滑到小腿肚。这款弯腰蹲起贴合度高，不用隔会儿拉一下。",
+          "caveat": "属于纯物理防寒保暖针织款，不含发热磁疗功能；建议装洗衣袋轻柔洗防起球。"
+        },
+        "twNote": "海外跨境出貨約5至10天，請留意EZ WAY易利委認證。彈性均碼純物理防寒保暖款，無發熱功能；建議套洗衣袋輕柔洗滌，尺寸問題歡迎聊聊。",
+        "seaNote": "1 pair thick fleece thermal knee warmers (160g), stretchy one-size fit with anti-slip cuff. Ships cross-border. Basic warmth only; use a laundry bag to wash.",
+        "seaNoteZh": "1双加厚羊羔绒保暖护膝共160克，弹性均码防滑口；跨境发货，纯保暖无发热，建议洗衣袋洗。"
+      }
     },
     {
       "id": "home-6",
@@ -670,7 +710,17 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/820987489337.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/820987489337.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "碳钢架子拎着有分量，焊点磨得挺平，哑光烤漆摸着不糙手。附的宽面无痕贴面积够大，不用动电钻就能装。",
+          "pain": "小厨房台面放两口锅盖和几瓶油就摆满了，切菜连砧板都挤得慌。贴墙上竖着挂，备菜空间一下宽敞不少。",
+          "caveat": "仅限光滑瓷砖、玻璃或金属墙面，贴好务必空置静置24小时再放重锅盖。"
+        },
+        "twNote": "碳鋼烤漆架海外跨境出貨約5至10天，下單需完成EZ WAY認證。限光滑磁磚或玻璃牆面使用，貼後請靜置24小時再擺放鍋蓋調料，避免粉刷牆。",
+        "seaNote": "Powder-coated carbon steel wall rack (270g) with no-drill adhesive strip and drain base. Ships cross-border. Smooth tile or glass only; wait 24h before loading.",
+        "seaNoteZh": "270克碳钢免打孔壁挂架带沥水底，跨境发货；仅贴光滑瓷砖或玻璃，静置24小时后放物。"
+      }
     },
     {
       "id": "home-7",
@@ -680,7 +730,7 @@
       "subCategory": "清洁耗材",
       "platform": "both",
       "rating": 5,
-      "heatScore": 89,
+      "heatScore": 88,
       "trendStage": "hot",
       "sourceChannels": [
         "Reddit清洁社区",
@@ -754,89 +804,109 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/917131012304.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/917131012304.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "一把才三十来克，手指捏着窄柄挺顺手，V型硬毛拨几下没见掉毛。尾巴留了挂孔，用完顺手挂在水池边沥水。",
+          "pain": "推拉窗滑轨和水龙头边角发黑，拿抹布包指甲抠半天还是剩一条印。换扁头窄刷蘸水来回刷两遍就清爽了。",
+          "caveat": "硬刷毛适合瓷砖缝和窗槽顽垢，别用力蹭烤漆面或容易划花的亚克力板。"
+        },
+        "twNote": "3入純乾態硬毛縫隙刷不含清潔液，海外跨境出貨約5至10天，請留意EZ WAY認證。適用磁磚縫與窗槽，請勿乾刷烤漆面或壓克力材質以免刮傷。",
+        "seaNote": "3pcs slim V-shape stiff-bristle crevice brushes (95g total), dry tool with no liquid included. Ships cross-border. Great for grout and window tracks; avoid glossy lacquer.",
+        "seaNoteZh": "3支装V型硬毛缝隙刷共95克，干态无液体，跨境发货；适合砖缝窗槽，避开烤漆面防刮花。"
+      }
     },
     {
       "id": "home-8",
-      "name": "冬季加厚铝箔手提保温饭盒袋（防水牛津布款）",
+      "name": "PP双槽花边包饺子压模夹（免手捏·2只装）",
       "image": "./images/products/home-8.jpg",
       "category": "home",
-      "subCategory": "冬日带饭",
-      "platform": "xiaohongshu",
+      "subCategory": "厨房实用小工具",
+      "platform": "both",
       "rating": 4,
-      "heatScore": 86,
-      "trendStage": "hot",
+      "heatScore": 89,
+      "trendStage": "rising",
       "sourceChannels": [
-        "淘宝买家热搜",
-        "抖音热榜"
+        "百度热榜",
+        "头条热榜"
       ],
       "sourceLinks": [
         {
-          "label": "淘宝热搜",
-          "url": "https://www.taobao.com/"
+          "label": "百度热榜",
+          "url": "https://top.baidu.com/board?tab=livelihood"
         },
         {
-          "label": "抖音热榜",
-          "url": "https://www.douyin.com/hot"
+          "label": "头条热榜",
+          "url": "https://www.toutiao.com/"
         }
       ],
-      "overseasBuzz": "上班族自带午餐需求稳定，可折叠铝箔内胆包在台湾与新加坡通勤圈口碑很好。",
-      "reason": "抖音「一锅热乎美食」和淘宝热搜「收纳包」叠加冬季降温，带饭一族对保温饭盒袋需求稳步上涨。平折打包不占体积、防泼水牛津布耐脏耐擦，无尺码退换麻烦。",
-      "costMin": 5.5,
-      "costMax": 9.2,
-      "suggestedPrice": 24.9,
-      "profitMin": 11.5,
-      "profitMax": 16.0,
-      "marginPercent": 55,
-      "weightGrams": 175,
+      "overseasBuzz": "冬至包饺子热搜带火手压模具，海外华人社区元旦和新年备餐也常用这种轻巧免手捏小夹子。",
+      "reason": "今天百度与头条都在聊冬至吃饺子，接着就到元旦和2027年货备餐节点。PP材质两只装仅约140克，不怕摔也不带液体，自用凑单和跨境走台湾及新马华人圈都很合适。",
+      "costMin": 3.8,
+      "costMax": 6.5,
+      "suggestedPrice": 19.9,
+      "profitMin": 8.2,
+      "profitMax": 11.0,
+      "marginPercent": 48,
+      "weightGrams": 140,
       "dropshipFriendly": true,
       "sourcingKeywords": [
-        "加厚铝箔 保温饭盒袋 手提",
-        "防水牛津布 上班带饭便当包",
-        "大容量保温袋 拉链款"
+        "PP包饺子压模夹",
+        "手压波浪花边饺子夹",
+        "手动包饺子器2只装"
       ],
-      "inspectionTip": "拉开拉链看内层铝箔是否完整平滑无破口、缝线是否包边加固，拉链来回拉 5 次要顺滑。",
-      "pitfallTip": "别挑单层薄铝膜易撕裂的廉价款；商品图放两个餐盒加一瓶水做参照，让买家直观看到容量。",
+      "inspectionTip": "试压几张标准饺子皮，看闭合槽有没有缝隙，手柄按下去回弹是否干脆不卡顿。",
+      "pitfallTip": "下单前问清口径是否为8到9厘米常规尺寸，偏小口径包肉馅容易爆边，退货率高。",
       "xhsTemplate": {
-        "title": "大冷天带饭也能吃口热乎的，这个防水保温便当袋超能装",
+        "title": "冬至包饺子怕露馅，换个手压夹捏边快多了",
         "points": [
-          "内层加厚珍珠棉配铝箔膜，保温锁温更实在，汤洒了一擦净",
-          "加宽底面稳放双层餐盒、保温杯和水果盒，走路不歪倒",
-          "外层防泼水牛津布挺括耐磨，折叠起来放抽屉不占地"
+          "放皮填馅一合就出波浪边，新手也能包出圆鼓鼓的形状。",
+          "食品接触级PP材质，用完直接水冲晾干，不沾面粉残渣。",
+          "两只装能同时用，平时折起来塞进厨房抽屉角落不占地。"
         ],
         "hashtags": [
-          "#带饭日常",
-          "#保温饭盒袋",
-          "#便当包",
-          "#冬季暖胃",
-          "#通勤好物"
+          "#冬至吃饺子",
+          "#厨房小物",
+          "#包饺子工具",
+          "#居家下厨",
+          "#面点日常"
         ]
       },
       "shopeeTemplate": {
         "targetMarkets": [
           "中国台湾",
-          "新加坡",
-          "马来西亚"
+          "马来西亚",
+          "新加坡"
         ],
-        "titleTw": "加厚鋁箔手提保溫飯盒袋 防水牛津布上班大容量便當包",
-        "titleEn": "Thick Insulated Lunch Bag Thermal Foil Waterproof Oxford Tote Pouch",
-        "titleZhExplain": "整句意思：防水牛津布加厚铝箔手提保温午餐便当包；逐词解释：Thick=加厚，Insulated=保温隔热，Lunch Bag=午餐袋，Thermal Foil=隔热铝箔，Waterproof=防泼水，Oxford=牛津布，Tote Pouch=手提袋",
+        "titleTw": "PP雙槽花邊水餃壓模器 2入組 手動壓邊包水餃夾 食品級廚房小物 跨境出貨",
+        "titleEn": "2Pcs Manual Dumpling Maker Press Mold Wavy Edge Food Grade PP Kitchen Tool",
+        "titleZhExplain": "整句意思：2个装手动包饺子压模夹，波浪花边食品级PP厨房小工具；逐词解释：2Pcs(2个装) Manual(手动) Dumpling Maker(包饺子器) Press Mold(压模) Wavy Edge(波浪边) Food Grade PP(食品级PP) Kitchen Tool(厨房工具)。",
         "bullets": [
           {
-            "en": "Insulated pearl cotton and aluminum foil lining keeps home-cooked meals warm",
-            "zh": "加厚珍珠棉与铝箔内衬，帮助家常便当保持温热"
+            "en": "Presses a neat wavy seal in seconds without leaking filling.",
+            "zh": "一按就压出整齐花边，煮的时候不容易露馅。"
           },
           {
-            "en": "Spacious flat bottom holds two lunch boxes, fruit, and a bottle upright",
-            "zh": "加宽平底能稳稳装下双层饭盒、水果和饮水瓶"
+            "en": "Smooth PP surface rinses clean quickly and keeps parcel weight around 140g.",
+            "zh": "PP表面光滑好冲洗，两只装仅约140克很轻巧。"
           },
           {
-            "en": "Wipe-clean waterproof oxford cloth folds flat when not in use",
-            "zh": "防泼水牛津布一擦就干净，不用时可平整折叠收纳"
+            "en": "Fits standard 8 to 9 cm round dumpling wrappers, easy to store flat.",
+            "zh": "适配常见的8到9厘米圆饺子皮，收进抽屉不占位置。"
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/913694110367.html"
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "手感比想象中厚实，铰链合拢的时候严丝合缝。花边纹路压得很清晰，手里沾点干面粉也不容易打滑，水一冲就干净。",
+          "pain": "平时手捏饺子老是厚薄不匀，一下锅就煮散了。放皮填馅一合再一压，十几个很快摆满盖帘，不用反复沾水补边。",
+          "caveat": "仅适配8到9厘米圆皮，肉馅别塞太满，压前在皮边抹点清水更牢。"
+        },
+        "twNote": "此款為海外跨境出貨，約5至10天抵達，請先完成EZ WAY認證。兩入組適用常見8至9公分圓水餃皮，勿放入洗碗機高溫烘乾以免變形。",
+        "seaNote": "Made of 140g food-grade PP in a 2-pack, this press fits 8 to 9 cm wrappers. Hand wash with cool water and avoid dishwashers.",
+        "seaNoteZh": "2只装食品级PP压模夹，适配8到9厘米圆皮，请冷水手洗别进洗碗机。"
+      },
+      "imageSourceUrl": "https://detail.1688.com/offer/600788267689.html"
     },
     {
       "id": "xiaohongshu-1",
@@ -868,9 +938,9 @@
       "inspectionTip": "翻几页看看纸张厚不厚、字迹清不清晰、虚线撕口顺不顺手、木座有没有毛刺。",
       "pitfallTip": "注意检查字体清晰度与印刷质量，避开有错别字的劣质版；确认 2027 年农历与公历节假日标注准确无误。",
       "xhsTemplate": {
-        "title": "告别2026迎接2027，每天手撕一页日历的小仪式太治愈",
+        "title": "快到2027了，桌上放一本每天手撕一页的小日历挺踏实",
         "points": [
-          "一天一页大字配暖心短句，早起撕一张心情都亮了",
+          "一天一页大字配暖心短句，早起撕一张顺手记一句当天安排",
           "原木底座稳当耐看，摆在书桌床头都像小摆件",
           "2027羊年新插画，自留或者年底送朋友都拿得出手"
         ],
@@ -879,7 +949,7 @@
           "#桌面好物",
           "#告别2026",
           "#跨年礼物",
-          "#治愈系生活"
+          "#跨年准备"
         ]
       },
       "shopeeTemplate": {
@@ -918,7 +988,17 @@
           "url": "https://www.bilibili.com/v/popular/all"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/982423756554.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/982423756554.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "纸页厚薄适中，字印得清楚不晕墨，木底座打磨过边角没毛刺。顺着虚线轻轻一拽就撕下，摆书桌上一角挺耐看。",
+          "pain": "手机看日期总容易滑走看别的消息，桌上有本纸质日历抬头就能瞄到农历和节气。撕完一张还能顺手写两句当天待办。",
+          "caveat": "日历纸撕口偏薄且无防水膜，别摆在卫生间蒸汽旁或潮湿窗台上防卷边。"
+        },
+        "twNote": "2027羊年手撕日曆附原木底座，海外跨境出貨約5至10天，請先完成EZ WAY認證。紙質印刷品請遠離潮濕環境或窗邊水氣以免紙緣捲曲。",
+        "seaNote": "2027 Year of the Goat 365-page tear-off desk calendar with wood stand (290g). Ships cross-border. Keep paper pages away from bathroom steam or damp spots.",
+        "seaNoteZh": "2027羊年365页木座手撕日历共290克，跨境发货；纸页请远离潮湿水汽以防卷边。"
+      }
     },
     {
       "id": "xiaohongshu-2",
@@ -927,7 +1007,7 @@
       "subCategory": "新年挂饰",
       "platform": "both",
       "rating": 4,
-      "heatScore": 89,
+      "heatScore": 90,
       "trendStage": "rising",
       "sourceChannels": [
         "抖音全站热榜",
@@ -950,9 +1030,9 @@
       "inspectionTip": "看看小羊眼睛鼻子是不是缝歪了，金属挂扣按压顺不顺手、毛绒搓一搓掉不掉毛。",
       "pitfallTip": "千万别选眼睛只是胶水粘的廉价货，收到容易掉珠子招差评；优先选绣花五官更安全耐用。",
       "xhsTemplate": {
-        "title": "包包挂上这只2027福袋小羊，年底聚会人人问我在哪买",
+        "title": "包上挂了这只2027福袋小羊，摸着软软的也不沉",
         "points": [
-          "毛绒绒捏着超解压，绣花笑脸可爱还不怕掉珠子",
+          "毛绒绒捏着手感松软，绣花笑脸可爱还不怕掉珠子",
           "红红火火的小福袋造型，寓意新年顺顺利利",
           "挂钥匙、帆布包和通勤包都百搭，轻巧不沉"
         ],
@@ -975,8 +1055,8 @@
         "titleZhExplain": "整句意思：2027可爱毛绒小羊福袋钥匙扣包包挂件新年礼物；逐词解释：2027=2027年，Cute=可爱，Plush=毛绒，Goat=小羊，Keychain=钥匙扣，Fortune=福气好运，Bag=包包，Charm=挂饰，New Year=新年，Pendant=吊坠，Gift=礼物",
         "bullets": [
           {
-            "en": "Ultra-soft plush goat holding a lucky pouch brings festive joy wherever you go",
-            "zh": "超柔软毛绒小羊捧着小福袋，走到哪里都带点喜庆福气"
+            "en": "Soft plush goat holding a lucky pouch brings festive joy wherever you go",
+            "zh": "柔软毛绒小羊捧着小福袋，走到哪里都带点喜庆福气"
           },
           {
             "en": "Stitched face details stay neat and durable without loose glue pieces",
@@ -1000,7 +1080,17 @@
           "url": "https://www.yiwugo.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/898352373722.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/898352373722.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "小羊眼睛鼻子是绣上去的，捏着软软一团，没掉什么浮毛。金属扣按下去回弹紧，才五十来克挂包上基本无感。",
+          "pain": "以前买过胶粘眼睛的小挂件，挤两趟地铁就掉了一颗珠子看着别扭。这种纯绣线五官耐蹭些，日常跟钥匙丢一起也不怕。",
+          "caveat": "金属挂扣仅适合钥匙或轻便包袋装饰，别用力拉扯；弄脏局部擦洗阴干即可。"
+        },
+        "twNote": "海外跨境出貨約5至10天，下單請留意EZ WAY實名認證。五官為刺繡工藝更耐蹭，鑰匙圈屬裝飾小件勿重拉，髒污建議局部擦拭陰乾。",
+        "seaNote": "2027 plush goat keychain (55g) with embroidered face and metal clasp. Ships cross-border. Decorative light use only; spot-clean and air dry instead of machine washing.",
+        "seaNoteZh": "2027羊年刺绣毛绒钥匙扣55克，跨境发货；仅作轻便装饰挂件，脏了局部擦洗阴干。"
+      }
     },
     {
       "id": "xiaohongshu-3",
@@ -1009,7 +1099,7 @@
       "subCategory": "聚会发饰",
       "platform": "both",
       "rating": 5,
-      "heatScore": 91,
+      "heatScore": 93,
       "trendStage": "rising",
       "sourceChannels": [
         "抖音全站热榜",
@@ -1034,7 +1124,7 @@
       "xhsTemplate": {
         "title": "年末聚会随手盘发也好看，酒红丝绒珍珠抓夹太显气色",
         "points": [
-          "酒红配奶白两件装，配毛衣大衣和新年红裙都很绝",
+          "酒红配奶白两件装，搭毛衣大衣和新年红裙都顺眼",
           "丝绒包边配温润珍珠，灯光下拍照温柔显发量",
           "大号加宽弹簧，发量多夹一天也不滑不勒头皮"
         ],
@@ -1082,7 +1172,17 @@
           "url": "https://news.qq.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/992059311625.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/992059311625.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "丝绒布面裹得挺紧，夹齿尖端收圆了，夹头皮不会刮得生疼。弹簧回弹力度够，酒红和奶白两个颜色放一起挺衬衣服。",
+          "pain": "年底聚会穿毛衣披散头发总蹭一身静电，普通塑料抓夹拍照又显随意。换上丝绒珍珠款盘一下，出门省得专门卷发。",
+          "caveat": "仿珍珠和丝绒怕泡水与酒精，洗头别戴着，喷定型喷雾时记得先避开抓夹。"
+        },
+        "twNote": "酒紅奶白2入大號抓夾，海外跨境出貨約5至10天，請留意EZ WAY認證。絲絨與仿珍珠不耐水氣，洗澡勿配戴，噴髮膠時請避開夾面。",
+        "seaNote": "2pcs velvet faux-pearl hair claw clips (50g total) in wine red and cream. Ships cross-border. Avoid shower steam and direct hairspray to protect the pearl sheen.",
+        "seaNoteZh": "酒红奶白丝绒珍珠抓夹2件共50克，跨境发货；避开洗澡水汽与发胶直喷以免发乌。"
+      }
     },
     {
       "id": "xiaohongshu-4",
@@ -1091,7 +1191,7 @@
       "subCategory": "随身包袋",
       "platform": "both",
       "rating": 5,
-      "heatScore": 90,
+      "heatScore": 92,
       "trendStage": "early",
       "sourceChannels": [
         "抖音全站热榜",
@@ -1114,7 +1214,7 @@
       "inspectionTip": "看看内衬是不是顺滑防泼水面料、提手接缝处有没有打结加固、底部放杯子稳不稳。",
       "pitfallTip": "别选没有内衬的单层薄绒袋，奶茶一洒就透；拍照放一杯奶茶加手机进去，大小一眼就看懂。",
       "xhsTemplate": {
-        "title": "给2026收个官拎杯热奶茶，这个毛绒小收纳包太乖了",
+        "title": "平时拎杯热奶茶出门，用这个羊羔绒小袋顺手又好擦",
         "points": [
           "内里是防泼水里布，放热奶茶保温杯不怕渗水弄脏",
           "别看它小巧，手机充电宝钥匙纸巾都能整齐装下",
@@ -1164,7 +1264,17 @@
           "url": "https://www.taobao.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/1101069837450.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1101069837450.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "外层是短羊羔绒，拎手接缝车了加固线，里面翻出来是顺滑防泼水布。看着个头不大，但手机、纸巾和一杯奶茶能分开放。",
+          "pain": "每次拿热奶茶再握手机、刷门卡总手忙脚乱，普通布袋洒两滴饮料就洇一大片。有了防泼水内衬，溅水顺手纸巾一擦就行。",
+          "caveat": "适合常规至约700毫升手摇杯，没封紧的敞口杯别直接歪斜塞里面防漏出。"
+        },
+        "twNote": "手搖杯防潑水羊羔絨提袋，海外跨境出貨約5至10天，到貨請配合EZ WAY實名認證。可裝約700ml內飲料杯，未封緊杯蓋勿傾斜放置。",
+        "seaNote": "Mini fleece cup tote (85g) with wipeable water-repellent lining for drinks and phone. Ships cross-border. Fits cups up to ~700ml; keep lids sealed upright.",
+        "seaNoteZh": "85克羊羔绒防泼水迷你杯袋，跨境发货；可放约700毫升以内杯子，杯盖需扣紧竖放。"
+      }
     },
     {
       "id": "xiaohongshu-5",
@@ -1173,7 +1283,7 @@
       "subCategory": "宠物保暖",
       "platform": "xiaohongshu",
       "rating": 4,
-      "heatScore": 87,
+      "heatScore": 86,
       "trendStage": "hot",
       "sourceChannels": [
         "腾讯新闻热榜",
@@ -1200,7 +1310,7 @@
         "points": [
           "免套头魔术贴设计，怕穿衣的小猫也能轻松披上",
           "厚实羊羔绒贴身挡风，冬天出门晒太阳不怕抖",
-          "新年红和奶白两款，戴上拍全家福可爱到心化"
+          "新年红和奶白两款，过年拍合影看着很精神"
         ],
         "hashtags": [
           "#宠物保暖",
@@ -1244,7 +1354,17 @@
           "url": "https://www.taobao.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/761833726746.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/761833726746.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "毛绒斗篷很轻，才一百来克，魔术贴边角裁得软乎没毛刺。不用套头穿袖子，领口和胸口一贴就能合上。",
+          "pain": "以前给猫咪穿四脚套头衣总得追着折腾半天，穿上还僵着不肯动。这种斗篷往背上一披一粘，省掉不少拉扯。",
+          "caveat": "选尺码前先量好宠物颈围和胸围；初次穿戴多留意，防止啃咬装饰小绒球。"
+        },
+        "twNote": "魔鬼氈免套頭寵物披風，海外跨境出貨約5至10天，請留意EZ WAY實名認證。購買前請量好胸頸圍，初次穿戴建議陪同留意避免啃咬絨球。",
+        "seaNote": "Pet fleece Velcro cape (120g) in red or cream, easy slip-on without head pulling. Ships cross-border. Measure neck and chest first; supervise pets around trim pom-poms.",
+        "seaNoteZh": "120克魔术贴羊羔绒宠物披风，跨境发货；下单前量好胸颈围，初次穿防啃咬装饰球。"
+      }
     },
     {
       "id": "xiaohongshu-6",
@@ -1254,7 +1374,7 @@
       "subCategory": "美妆收纳",
       "platform": "both",
       "rating": 5,
-      "heatScore": 93,
+      "heatScore": 94,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜",
@@ -1328,7 +1448,17 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/1106833139678.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1106833139678.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "PU软皮捏着有筋骨，双拉链滑到底不卡齿，平铺展开180度一目了然。里面缝了独立刷具插袋，小物件各归各格。",
+          "pain": "以前用束口化妆袋，找支眉笔得把粉饼口红全倒在洗手台上。现在拉开就能看见每一样，补完妆一拉就走。",
+          "caveat": "新PU皮刚拆可能有轻微材质味，敞开通风一天就好；超高正装瓶罐竖着合不上。"
+        },
+        "twNote": "180度大開口防潑水PU化妝包，海外跨境出貨約5至10天，請先完成EZ WAY認證。新品PU微味通風即散，較高大瓶罐建議平放收納。",
+        "seaNote": "Wide-open PU makeup pouch (165g) with inner dividers and brush slots, wipes clean easily. Ships cross-border. Air out briefly on arrival; tall full-size bottles lie flat only.",
+        "seaNoteZh": "165克大开口防泼水PU化妆包，跨境发货；拆封略通风去味，高瓶护肤品需横放。"
+      }
     },
     {
       "id": "xiaohongshu-7",
@@ -1338,7 +1468,7 @@
       "subCategory": "桌面文创",
       "platform": "both",
       "rating": 5,
-      "heatScore": 88,
+      "heatScore": 90,
       "trendStage": "early",
       "sourceChannels": [
         "淘宝买家热搜",
@@ -1372,7 +1502,7 @@
       "inspectionTip": "查看透明 PVC 窗口是否透亮无刮花、拉链头有没有毛边，翻盖网袋松紧弹力是否回弹良好。",
       "pitfallTip": "别把款式写死成纯文具，同时突出「数据线/随身小杂物收纳」能把受众从学生扩到广大办公通勤人群。",
       "xhsTemplate": {
-        "title": "新年整理书桌和通勤包，这个多格透明笔袋连数据线都收好了",
+        "title": "新年整理书桌和通勤包，这个多格透明笔袋连充电线都收好了",
         "points": [
           "多层分区加透明可视窗，常用中性笔和便利贴一秒拿到",
           "侧边弹性网袋还能顺手装耳机、充电线和润唇膏",
@@ -1393,7 +1523,7 @@
           "新加坡",
           "菲律宾"
         ],
-        "titleTw": "多格透明視窗大容量筆袋 奶油風帆布文具數據線收納包",
+        "titleTw": "多格透明視窗大容量筆袋 奶油風帆布文具充電線收納包",
         "titleEn": "Multi Layer Clear Window Large Pencil Case Canvas Stationery Cable Pouch",
         "titleZhExplain": "整句意思：多层透明窗口大容量帆布文具数据线收纳袋；逐词解释：Multi Layer=多层分区，Clear Window=透明窗口，Large=大容量，Pencil Case=笔袋，Canvas=帆布，Stationery=文具，Cable=数据线，Pouch=收纳袋",
         "bullets": [
@@ -1411,21 +1541,31 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/1079458184395.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1079458184395.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "帆布面扎实耐摸，正面透明窗透亮没刮痕，平放桌面开口稳稳不塌。隔层加网袋分得挺细，拉链拉合也顺畅。",
+          "pain": "以前数据线、U盘和签字笔全塞包底，每次找一根线总扯出一团打结。分进这几个透明格，不用拉开就能瞄到想拿的。",
+          "caveat": "布身可轻柔手洗，正面透明PVC窗用软布擦干就行，美工刀别裸露塞在里面。"
+        },
+        "twNote": "帆布文具充電線兩用收納袋，海外跨境出貨約5至10天，請留意EZ WAY實名認證。透明PVC視窗請以軟布擦拭，尖銳剪刀美工刀建議加套再放。",
+        "seaNote": "Canvas multi-layer pencil and cable pouch (110g) with clear PVC front window. Ships cross-border. Hand wash canvas gently; wipe PVC dry and keep bare blades covered.",
+        "seaNoteZh": "110克帆布多格透明窗笔袋兼线材包，跨境发货；帆布轻柔手洗，透明窗擦干且勿裸放刀片。"
+      }
     },
     {
       "id": "xiaohongshu-8",
-      "name": "冬季毛绒记忆棉鼠标腕托（奶油治愈护腕款）",
+      "name": "复古胶卷风PU挂绳零钱卡包（多卡位拉链款）",
       "image": "./images/products/xiaohongshu-8.jpg",
       "category": "xiaohongshu",
-      "subCategory": "入冬宅家",
-      "platform": "xiaohongshu",
+      "subCategory": "随身包袋配饰",
+      "platform": "both",
       "rating": 4,
-      "heatScore": 87,
-      "trendStage": "hot",
+      "heatScore": 90,
+      "trendStage": "early",
       "sourceChannels": [
-        "少数派/豆瓣",
-        "Product Hunt"
+        "少数派",
+        "抖音热榜"
       ],
       "sourceLinks": [
         {
@@ -1433,67 +1573,77 @@
           "url": "https://sspai.com/"
         },
         {
-          "label": "新品灵感榜",
-          "url": "https://www.producthunt.com/"
+          "label": "抖音热榜",
+          "url": "https://www.douyin.com/hot"
         }
       ],
-      "overseasBuzz": "办公桌面人体工学护腕小件在国内外科技与居家社区均保持稳定讨论热度。",
-      "reason": "少数派近期社区速递重点推荐「入冬宅家好物」，冬天办公桌桌面冰凉、手腕悬空易发酸，毛绒包裹记忆棉腕托刚好解决保暖与舒适双重痛点。仅 140 克不怕摔不怕压，拍照质感非常讨喜。",
+      "overseasBuzz": "国内复古胶卷周边和跨年出行热潮抬头，新加坡 X 也热议圣诞交换小礼，轻薄卡包是低价礼赠常青款。",
+      "reason": "少数派近期主打复古胶卷风周边，正好叠上年末跨年出行与圣诞交换礼物需求。整包约75克扁平好装袋，无电无液，既能当通勤门禁卡包，也方便做凑单小礼。",
       "costMin": 5.5,
-      "costMax": 9.5,
+      "costMax": 9.0,
       "suggestedPrice": 26.9,
-      "profitMin": 13.0,
-      "profitMax": 17.5,
-      "marginPercent": 57,
-      "weightGrams": 140,
+      "profitMin": 12.3,
+      "profitMax": 15.8,
+      "marginPercent": 52,
+      "weightGrams": 75,
       "dropshipFriendly": true,
       "sourcingKeywords": [
-        "毛绒记忆棉 鼠标腕托 护腕垫",
-        "冬季奶油风 桌面手腕托枕",
-        "防滑底部 办公护腕软垫"
+        "复古胶卷零钱卡包PU",
+        "拉链多卡位挂绳卡包",
+        "轻薄通勤证件卡套"
       ],
-      "inspectionTip": "按压测试记忆棉是否 3 秒慢回弹不扁塌，检查底部硅胶防滑面贴桌稳不稳、短绒是否掉毛。",
-      "pitfallTip": "千万避开充气易漏或刺鼻劣质海绵款；主推经典奶油白和浅燕麦灰，最容易搭配各种桌面主题。",
+      "inspectionTip": "拉合金属拉链十次看顺不顺滑，检查卡槽缝线有无跳针，挂钩按压回弹是否紧实。",
+      "pitfallTip": "少选亮面漆皮款，运输挤压容易印出压痕，优先拿哑光荔枝纹PU，耐刮又显质感。",
       "xhsTemplate": {
-        "title": "冬天打字手腕再也不贴凉桌子，这个奶油毛绒腕托太舒服",
+        "title": "跨年出门轻装上阵，这个复古胶卷卡包很能装",
         "points": [
-          "亲肤短毛绒外层配慢回弹记忆棉，托着手腕暖和又解压",
-          "高度自然贴合常规鼠标，长时间办公手腕不再悬空发累",
-          "底部防滑颗粒稳抓桌面，奶油配色随手拍出温馨工位感"
+          "哑光荔枝纹PU手感软糯，复古胶卷配色放在包里一眼就找到。",
+          "五个卡槽加一层拉链零钱袋，门禁卡、交通卡和钥匙全收齐。",
+          "带短腕绳可以直接挂手腕上，下楼拿奶茶刷卡不用翻大包。"
         ],
         "hashtags": [
-          "#入冬宅家好物",
-          "#鼠标腕托",
-          "#工位改造",
-          "#桌面好物",
-          "#冬季办公"
+          "#复古卡包",
+          "#通勤好物",
+          "#年末小礼",
+          "#随身收纳",
+          "#胶卷风"
         ]
       },
       "shopeeTemplate": {
         "targetMarkets": [
           "中国台湾",
-          "新加坡",
-          "马来西亚"
+          "马来西亚",
+          "新加坡"
         ],
-        "titleTw": "冬季毛絨記憶棉滑鼠護腕墊 奶油風防滑辦公桌面手腕托",
-        "titleEn": "Soft Plush Memory Foam Mouse Wrist Rest Non Slip Desk Support Cushion",
-        "titleZhExplain": "整句意思：柔软毛绒记忆棉防滑鼠标桌面护腕垫；逐词解释：Soft Plush=柔软毛绒，Memory Foam=慢回弹记忆棉，Mouse=鼠标，Wrist Rest=手腕托，Non Slip=防滑，Desk=书桌办公桌，Support=支撑，Cushion=软垫",
+        "titleTw": "復古膠捲風PU掛繩零錢卡包 多卡位拉鍊短夾 鑰匙卡套 通勤交換禮物 跨境出貨",
+        "titleEn": "Retro Film Style PU Card Holder Coin Purse Slim Zipper Wallet with Wrist Strap",
+        "titleZhExplain": "整句意思：复古胶卷风PU卡片零钱包，轻薄拉链卡包带手腕挂绳；逐词解释：Retro Film Style(复古胶卷风) PU(合成革) Card Holder(卡包) Coin Purse(零钱包) Slim(轻薄) Zipper Wallet(拉链钱包) with Wrist Strap(带手腕挂绳)。",
         "bullets": [
           {
-            "en": "Warm plush fabric wrapped over slow-rebound foam cushions cold wrists comfortably",
-            "zh": "亲肤暖绒包裹慢回弹记忆棉，轻柔托住易着凉的手腕"
+            "en": "5 card slots plus 1 zippered pocket hold transit cards, coins and folded cash.",
+            "zh": "5个卡槽加1个拉链袋，交通卡、硬币和折叠纸币都能收。"
           },
           {
-            "en": "Ergonomic height aligns hand naturally with mice during long work sessions",
-            "zh": "合理高度贴合鼠标握姿，久用电脑手腕也不易酸累"
+            "en": "Matte pebbled PU resists daily scratches and weighs only about 75g.",
+            "zh": "哑光荔枝纹PU耐刮不易留痕，整只仅约75克轻便随身。"
           },
           {
-            "en": "Non-slip base grips wood or desk mats steadily without shifting around",
-            "zh": "防滑底面紧贴桌面或桌垫，移动鼠标时不易跟着滑动"
+            "en": "Detachable wrist strap clips onto tote bags or keys for quick errands.",
+            "zh": "可拆手腕绳可挂大包或钥匙，下楼买饮品拿取顺手。"
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/1006902634693.html"
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "哑光荔枝纹摸起来干爽不粘手，车线走得挺齐。拉链拉到底没有卡顿，把交通卡、工牌和几枚硬币塞进去，厚度也就一指宽。",
+          "pain": "背小包出门买奶茶，付款时总在包底翻半天卡和钥匙。换成它挂在腕上，刷完门禁一拉链就收好，走路也不用腾两只手。",
+          "caveat": "薄款仅适合放5张内卡片和折叠纸币，纸币对折后塞，别硬塞鼓胀钥匙串。"
+        },
+        "twNote": "海外跨境出貨約5至10天送達，請留意EZ WAY認證。啞光PU配可拆掛繩，拉鍊款僅適薄放卡片，保養以乾布輕擦，勿長時間曝曬。",
+        "seaNote": "Slim 75g matte PU card holder with 5 slots and a wrist strap. Fits folded notes and coins; wipe clean gently and keep away from heat.",
+        "seaNoteZh": "约75克轻薄哑光PU五卡位卡包，能装折钞和硬币，脏了轻擦远离高温。"
+      },
+      "imageSourceUrl": "https://detail.1688.com/offer/821175708547.html"
     },
     {
       "id": "shopee-1",
@@ -1502,7 +1652,7 @@
       "subCategory": "厨房小工具",
       "platform": "shopee",
       "rating": 5,
-      "heatScore": 93,
+      "heatScore": 94,
       "trendStage": "hot",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -1532,9 +1682,9 @@
           "加宽防滑手柄不累手，用完冲水挂起来干得快"
         ],
         "hashtags": [
-          "#厨房神器",
+          "#厨房小工具",
           "#削皮器",
-          "#做饭好帮手",
+          "#做饭日常",
           "#居家实用好物",
           "#省力小工具"
         ]
@@ -1577,7 +1727,17 @@
           "url": "https://www.reddit.com/r/BuyItForLife/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/617532608226.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/617532608226.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "整把才四十八克，手柄两侧有防滑纹理，捏着顺手。刀片左右摆动利落，削土豆皮薄薄一条不容易卡断。",
+          "pain": "老式削皮器钝了之后得使劲刮，经常削掉厚厚一层果肉还怕滑手。侧边自带挖芽小口，处理土豆眼省得再换小刀。",
+          "caveat": "刀口锋利冲洗后擦干收高处，适合常规光滑果蔬，硬皮老南瓜或椰壳别硬削。"
+        },
+        "twNote": "不鏽鋼旋轉蔬果削皮器僅48克，海外跨境出貨約5至10天，請先備妥EZ WAY認證。刀片鋒利請妥善收納並沖洗擦乾，不建議削硬皮老南瓜。",
+        "seaNote": "Lightweight swivel stainless steel peeler (48g) with side potato-eye loop, no battery needed. Ships cross-border. Rinse and dry after use; not meant for hard pumpkin rinds.",
+        "seaNoteZh": "48克不锈钢旋转蔬果削皮器带挖芽口，跨境发货；用完冲水擦干，不适合削硬皮南瓜。"
+      }
     },
     {
       "id": "shopee-2",
@@ -1586,7 +1746,7 @@
       "subCategory": "烘焙厨具",
       "platform": "both",
       "rating": 5,
-      "heatScore": 90,
+      "heatScore": 89,
       "trendStage": "hot",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -1617,7 +1777,7 @@
         ],
         "hashtags": [
           "#空气炸锅",
-          "#厨房神器",
+          "#厨房实用",
           "#硅胶烤盘",
           "#懒人做饭",
           "#省油好物"
@@ -1660,7 +1820,17 @@
           "url": "https://www.reddit.com/r/ShopeePH/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/989798278730.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/989798278730.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "食品级硅胶壁挺扎实，双耳提起来不会软塌歪斜，闻着没异味。底部一排排凸棱挺深，烤出的油脂正好漏进槽里。",
+          "pain": "以前每次烤完鸡翅，刷空气炸锅网格篮都要抠半天焦垢，一次性纸盘又老往风口飞。垫这只软盘洗碗水一冲就干净。",
+          "caveat": "适配多数4到6升圆形炸篮，拍前量一下底径；别贴着顶部加热管或直接上明火。"
+        },
+        "twNote": "20cm氣炸鍋立體矽膠烤盤，海外跨境出貨約5至10天，請留意EZ WAY實名認證。多數4至6L氣炸鍋適用，請先量內徑並避開明火或直觸發熱管。",
+        "seaNote": "20cm food-grade silicone air fryer liner (130g) with oil-drain ridges and twin handles. Ships cross-border. Fits most 4-6L baskets; keep clear of open flames or top coil.",
+        "seaNoteZh": "20厘米空气炸锅硅胶烤盘130克，跨境发货；多配4到6升炸篮，远离明火和顶部发热管。"
+      }
     },
     {
       "id": "shopee-3",
@@ -1692,7 +1862,7 @@
       "inspectionTip": "捏一捏海绵回弹是不是绵密柔软、绑带缝线牢不牢固、收纳盒卡扣能不能盖严。",
       "pitfallTip": "别去混搭粉底液或喷雾一起卖，一旦沾液体跨境就不能走普通件了；只卖纯干粉扑套装最安全。",
       "xhsTemplate": {
-        "title": "年末聚会底妆服帖的小秘密，一套6枚粉扑还有小盒装",
+        "title": "出门补妆带这一盒6枚粉扑，干湿两用不沾包里灰",
         "points": [
           "非乳胶软糯材质，拍上脸不卡粉也不怎么吃粉底",
           "干湿两用很方便，沾水挤干后上妆清透自然",
@@ -1744,90 +1914,109 @@
           "url": "https://www.taobao.com/"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/853487231203.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/853487231203.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "捏着软糯有弹性，背带车线也整齐，六枚都装在透明小硬盒里。纯干态海绵没气味，拆开就能按需要干湿切换。",
+          "pain": "以前用完粉扑随手扔化妆包里，一会儿就沾满眼影碎和灰尘。放在独立小盒里干净利索，脏了刚好换下一枚。",
+          "caveat": "水洗后一定要拿出来完全晾干再盖盒，闷着容易发潮；耗材建议一到两月换新。"
+        },
+        "twNote": "6枚乾態非乳膠氣墊粉撲附透明盒，不含液體彩妝，海外跨境出貨約5至10天，需EZ WAY認證。清洗後請完全陰乾再收盒，避免悶濕產生異味。",
+        "seaNote": "6pcs dry non-latex hydrophilic puffs (65g) in a clear travel case, zero liquid inside. Ships cross-border. Air-dry fully outside the case after washing to avoid damp odor.",
+        "seaNoteZh": "6枚干态非乳胶气垫粉扑带收纳盒共65克，不含液体；跨境发货，洗后晾干再盖盒防闷味。"
+      }
     },
     {
       "id": "shopee-4",
-      "name": "自粘式空气刘海卷发筒组合（6个装+无痕鸭嘴夹）",
+      "name": "超细纤维双扣速干干发帽（细软发友好·2条装）",
+      "image": "./images/products/shopee-4.jpg",
       "category": "shopee",
-      "subCategory": "美发小物",
+      "subCategory": "个护轻纺配件",
       "platform": "shopee",
-      "rating": 4,
-      "heatScore": 85,
-      "trendStage": "hot",
+      "rating": 5,
+      "heatScore": 91,
+      "trendStage": "rising",
       "sourceChannels": [
-        "抖音全站热榜"
+        "Reddit护发",
+        "X趋势"
       ],
-      "reason": "早上上班或年底聚会想打理出蓬松刘海，这个不插电不加热的塑料小卷筒人人都会用。整套才38克，纯普货零液体零电池，摔不坏也不占体积，特别适合新手在虾皮练手出单。",
-      "costMin": 2.2,
-      "costMax": 4.2,
-      "suggestedPrice": 14.9,
-      "profitMin": 8.0,
-      "profitMax": 10.8,
-      "marginPercent": 63,
-      "weightGrams": 38,
+      "sourceLinks": [
+        {
+          "label": "Reddit护发",
+          "url": "https://www.reddit.com/r/BuyItForLife/"
+        },
+        {
+          "label": "X趋势",
+          "url": "https://trends24.in/malaysia/"
+        }
+      ],
+      "overseasBuzz": "Reddit 美妆护理版面热议细软发与低孔隙发质打理，东南亚湿热地区对轻薄快干的干发帽复购稳定。",
+      "reason": "海外社区细软发护发话题升温，但洗护液体运输受限，切入干态超细纤维干发帽更安全。2条装约155克扁平好装袋，无液无电，正好避开高风险带液护肤品。",
+      "costMin": 6.0,
+      "costMax": 9.8,
+      "suggestedPrice": 32.9,
+      "profitMin": 9.8,
+      "profitMax": 13.6,
+      "marginPercent": 36,
+      "weightGrams": 155,
       "dropshipFriendly": true,
       "sourcingKeywords": [
-        "自粘式 刘海卷发筒 6个装",
-        "无痕鸭嘴夹 蓬松发根夹",
-        "免加热 空气刘海定型卷"
+        "超细纤维干发帽双扣",
+        "吸水速干珊瑚绒浴帽",
+        "双条装细软发干发巾"
       ],
-      "inspectionTip": "摸摸魔术贴抓毛层齐不整齐，夹子弹簧别太紧也别夹不住滑落。",
-      "pitfallTip": "别去碰带USB充电或发热丝的电动卷发筒，带电池和插头在东南亚合规麻烦很多；纯手工自粘款才省心。",
+      "inspectionTip": "先揉搓测试是否掉浮毛，把干发帽浸泡拧干后看锁边针脚是否牢固，双纽扣位置是否对称。",
+      "pitfallTip": "别进厚重双层超长款，重量容易突破220克抬高运费，也更容易闷潮发霉。",
       "xhsTemplate": {
-        "title": "不用插电也不伤头发，化妆前夹一下刘海立马蓬松",
+        "title": "细软发洗头吹半天？换条轻量吸水干发帽省事",
         "points": [
-          "6个装不同大小搭配无痕夹，短刘海长八字都能卷",
-          "洗脸化妆那十分钟顺手夹着，出门自然弧度不塌",
-          "才鸡蛋大小超轻便，出差旅行往袋子里一塞就行"
+          "超细纤维包住湿发按压吸水，比毛巾来回揉搓更少扯断头发。",
+          "前后双纽扣设计，长短发都能固定住，弯腰护肤也不容易松脱。",
+          "两条换洗刚刚好，湿热天气挂通风处干得快，不容易有闷味。"
         ],
         "hashtags": [
-          "#空气刘海",
-          "#卷发筒",
-          "#早八发型",
-          "#高颅顶秘籍",
-          "#平价美发"
+          "#细软发护发",
+          "#干发帽",
+          "#洗头日常",
+          "#居家个护",
+          "#换洗好物"
         ]
       },
       "shopeeTemplate": {
         "targetMarkets": [
+          "中国台湾",
           "马来西亚",
-          "新加坡",
-          "泰国",
-          "菲律宾",
-          "中国台湾"
+          "新加坡"
         ],
-        "titleTw": "自黏式空氣瀏海捲髮筒組合 6入附無痕鴨嘴夾免插電",
-        "titleEn": "6pcs Self Grip Air Bangs Hair Roller Set with Traceless Duckbill Clips",
-        "titleZhExplain": "整句意思：6个装附带无痕鸭嘴夹的自粘空气刘海卷发筒套装；逐词解释：6pcs=6个装，Self Grip=自粘不用皮筋，Air Bangs=空气刘海，Hair=头发，Roller=卷发筒，Set=套装，with=附带，Traceless=无痕不留印，Duckbill=鸭嘴形状，Clips=夹子",
+        "titleTw": "超細纖維雙扣速乾乾髮帽 2入組 吸水包髮毛巾 細軟髮洗頭護髮 跨境出貨",
+        "titleEn": "2Pcs Microfiber Hair Drying Towel Wrap Dual Button Quick Dry Cap for Fine Hair",
+        "titleZhExplain": "整句意思：2条装超细纤维双扣速干干发帽，适合细软发包头巾；逐词解释：2Pcs(2条装) Microfiber(超细纤维) Hair Drying Towel Wrap(干发包头巾) Dual Button(双纽扣) Quick Dry(速干) Cap(帽) for Fine Hair(适合细软发)。",
         "bullets": [
           {
-            "en": "No-heat self-grip rollers lift roots and shape airy bangs while you do makeup",
-            "zh": "免加热自粘发卷，化妆时顺手夹着就能弄出蓬松空气刘海"
+            "en": "Soft microfiber gently blots moisture from fine hair with less tugging friction.",
+            "zh": "柔软超细纤维轻轻按压吸水，减少揉搓拉扯细软发。"
           },
           {
-            "en": "Includes traceless duckbill clips to hold hair firmly without leaving dents",
-            "zh": "附带无痕鸭嘴夹，固定头发牢固又不会留下压痕"
+            "en": "Two-button loop secures both short and shoulder-length hair while doing skincare.",
+            "zh": "双纽扣松紧设计，短发或齐肩发敷脸时都不易滑落。"
           },
           {
-            "en": "Feather-light travel-friendly set needs no batteries, plugs, or styling sprays",
-            "zh": "超轻便适合出门携带，不用电池、插头或定型喷雾"
+            "en": "Lightweight 155g 2-pack rinses easily and air-dries fast in humid weather.",
+            "zh": "两条装仅约155克，好洗易干，湿热天气也能及时换洗。"
           }
         ]
       },
-      "image": "./images/products/shopee-4.jpg",
-      "overseasBuzz": "东南亚和台湾女生日常通勤高频复购的空气刘海小工具，约 55 克利润空间足。",
-      "sourceLinks": [
-        {
-          "label": "抖音热榜",
-          "url": "https://www.douyin.com/hot"
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "两条装叠起来很薄，捏在手里柔柔的没有刺鼻气味。扣眼缝得比较密实，抖了两下也没怎么掉浮毛，头围偏大戴上去也没勒头。",
+          "pain": "细软发用普通毛巾搓干容易打结毛躁，拿吹风机还得站很久。包上干发帽按压十分钟，拆下头发不滴水，吹起来省力多了。",
+          "caveat": "首次使用请先清水过一遍，发量厚或过腰长发建议包两段，避免高温烘干。"
         },
-        {
-          "label": "Reddit虾皮",
-          "url": "https://www.reddit.com/r/ShopeePH/"
-        }
-      ],
-      "imageSourceUrl": "https://detail.1688.com/offer/695304451594.html"
+        "twNote": "海外跨境出貨約5至10天抵達，請留意EZ WAY認證。2入組約155克，適合細軟與中短髮，初次請冷水手洗，勿加柔軟精以免降低吸水。",
+        "seaNote": "Soft 155g microfiber 2-pack wraps gently with two buttons. Wash once before use and skip fabric softener so it stays absorbent.",
+        "seaNoteZh": "2条装约155克柔软超细纤维双扣干发帽，首用先洗，别加柔顺剂保吸水。"
+      },
+      "imageSourceUrl": "https://detail.1688.com/offer/567874246461.html"
     },
     {
       "id": "shopee-5",
@@ -1836,7 +2025,7 @@
       "subCategory": "新年红包",
       "platform": "both",
       "rating": 5,
-      "heatScore": 96,
+      "heatScore": 97,
       "trendStage": "rising",
       "sourceChannels": [
         "抖音全站热榜",
@@ -1859,7 +2048,7 @@
       "inspectionTip": "挑纸张厚实挺括、烫金字不掉粉、封口插槽顺滑且放得下平铺大钞的款式。",
       "pitfallTip": "千万看准年份是2027羊年别发错旧款；另外台湾和新马钞票尺寸略不同，选加宽大号通版平放都能塞进去，打包加一层硬纸防折角。",
       "xhsTemplate": {
-        "title": "提前囤好2027羊年烫金红包，加厚质感拿到手就被夸",
+        "title": "提前把2027羊年红包袋备好了，纸厚挺括钞票不用折",
         "points": [
           "厚实硬卡纸配立体烫金小羊，摸着手感精致不软塌",
           "大号尺寸钞票平放就能塞，走亲访友送礼都体面",
@@ -1868,7 +2057,7 @@
         "hashtags": [
           "#2027羊年",
           "#新年红包",
-          "#利是封",
+          "#新年红包袋",
           "#备年货",
           "#过年仪式感"
         ]
@@ -1879,7 +2068,7 @@
           "新加坡",
           "中国台湾"
         ],
-        "titleTw": "2027羊年燙金立體紅包袋套組 加厚12入新年利是封",
+        "titleTw": "2027羊年燙金立體紅包袋套組 加厚12入拜年紅包封",
         "titleEn": "12pcs 2027 Year of the Goat 3D Gold Foil Red Packet Envelope CNY Angbao",
         "titleZhExplain": "整句意思：12个装2027羊年立体烫金农历新年红包封；逐词解释：12pcs=12个装，2027=2027年，Year of the Goat=羊年，3D=立体，Gold Foil=烫金，Red Packet=红包，Envelope=信封红包封，CNY=农历新年简称，Angbao=新马地区对红包的常见叫法",
         "bullets": [
@@ -1909,7 +2098,17 @@
           "url": "https://trends.google.com/trending?geo=TW"
         }
       ],
-      "imageSourceUrl": "https://detail.1688.com/offer/1098006660995.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/1098006660995.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "红卡纸挺括不软塌，立体烫金小羊摸着有凹凸感，手蹭几下没掉金粉。插口剪得顺滑，整张平钞塞进去刚刚好。",
+          "pain": "每年临近除夕再去超市挑红包袋，剩下多半是薄纸旧款还不好看。提前备齐两包共十二个，放抽屉里随时都能用。",
+          "caveat": "纸品烫金怕受潮摩擦，收到后平放进干燥抽屉，塞大额厚钞建议先核对尺寸。"
+        },
+        "twNote": "2027羊年加厚燙金紅包袋12入，海外跨境出貨約5至10天，請先備妥EZ WAY實名認證。紙質燙金出貨會加強防護，收到請平放乾燥處保存。",
+        "seaNote": "12pcs 2027 Year of the Goat thick cardstock angbao envelopes (68g) with 3D gold foil. Ships cross-border flat-packed; store dry to keep foil finish sharp.",
+        "seaNoteZh": "12个装2027羊年加厚烫金红包袋共68克，跨境平装发货；请放干燥处平放以防压皱掉金。"
+      }
     },
     {
       "id": "shopee-6",
@@ -1919,7 +2118,7 @@
       "subCategory": "厨房小工具",
       "platform": "shopee",
       "rating": 5,
-      "heatScore": 91,
+      "heatScore": 90,
       "trendStage": "rising",
       "sourceChannels": [
         "Reddit好物",
@@ -1993,7 +2192,17 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/852373037913.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/852373037913.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "沉甸甸的一百二十五克，不锈钢齿轮咬合挺紧，大旋钮握起来不打滑。纯机械结构不用装电池，边角也收得圆润不刮手。",
+          "pain": "遇上没有拉环的老式罐头，拿小刀硬撬既费腕力又容易划破手指。夹住罐沿转几圈就平整掀盖，省掉不少折腾。",
+          "caveat": "开完咸辣或酸性罐头顺手冲洗擦干防锈，适合常规圆形金属罐，异形方罐不太顺。"
+        },
+        "twNote": "純手動不鏽鋼開罐器免電池，海外跨境出貨約5至10天，到貨需完成EZ WAY認證。適用一般圓形金屬罐，用後請立即沖洗擦乾維持齒輪順暢。",
+        "seaNote": "Manual stainless steel can opener (125g) with wide easy-turn knob, no batteries required. Ships cross-border. Best for round metal cans; rinse and towel-dry after opening salty tins.",
+        "seaNoteZh": "125克不锈钢手动旋钮开罐器，免电池，跨境发货；适合圆形金属罐，用完冲洗擦干防锈。"
+      }
     },
     {
       "id": "shopee-7",
@@ -2003,7 +2212,7 @@
       "subCategory": "抽屉收纳",
       "platform": "both",
       "rating": 5,
-      "heatScore": 90,
+      "heatScore": 92,
       "trendStage": "rising",
       "sourceChannels": [
         "Reddit收纳板块",
@@ -2037,7 +2246,7 @@
       "inspectionTip": "弯折检查 PP 塑料韧性是否足、卡槽咬合是否紧密、剪刀沿着预留凹线能否平整剪断。",
       "pitfallTip": "千万别选发脆一折就裂的再生料薄片；详情页写明单片长宽尺寸，方便买家量好自家抽屉再下单。",
       "xhsTemplate": {
-        "title": "十分钟理好乱糟糟的抽屉，这几片可裁剪卡扣隔板太好用",
+        "title": "抽屉理了十分钟，用这种可裁剪卡扣隔板刚好分开",
         "points": [
           "按自家抽屉尺寸随意裁剪拼成井字格，不浪费一点空隙",
           "内衣袜子、护肤小样、剪刀数据线都能一格一格分开",
@@ -2077,7 +2286,17 @@
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/919759806379.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/919759806379.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "PP片挺有韧性，拿剪刀顺着预留凹槽剪起来不毛糙，卡扣对准一按就锁紧。一套六片扁平包装，轻巧也不怕路上压裂。",
+          "pain": "以前买固定尺寸收纳盒，放抽屉里总有一截空缝浪费掉，袜子和充电线还是混一团。自己裁剪拼成井字格，取什么都顺眼。",
+          "caveat": "先对照家中抽屉内部高度再下剪，太浅的薄抽屉记得核实隔板高度别卡住抽拉。"
+        },
+        "twNote": "6片裝可裁剪PP抽屜分隔片，扁平寄送不易壓損，海外跨境出貨約5至10天，請留意EZ WAY認證。裁剪前請先量妥抽屜內高以免卡住開關。",
+        "seaNote": "6pcs cuttable interlocking PP drawer dividers (205g), ships flat to resist cracks. Cross-border delivery. Check drawer interior height before cutting along scored lines.",
+        "seaNoteZh": "6片装可裁剪PP卡扣抽屉隔板共205克，扁平发货；动剪前请先量好抽屉内部高度。"
+      }
     },
     {
       "id": "shopee-8",
@@ -2087,7 +2306,7 @@
       "subCategory": "清洁去污",
       "platform": "shopee",
       "rating": 5,
-      "heatScore": 92,
+      "heatScore": 91,
       "trendStage": "hot",
       "sourceChannels": [
         "Reddit清洁社区",
@@ -2121,7 +2340,7 @@
       "inspectionTip": "挑按下去回弹快、掉渣少的高密度款；太松软的普通款擦两下就碎成渣，容易引差评。",
       "pitfallTip": "务必要在详情页提醒：只用清水蘸湿擦瓷砖、水槽、茶杯外壁和鞋边，避免用力擦烤漆面、电子屏幕或直接接触油腻锅具。",
       "xhsTemplate": {
-        "title": "只沾清水就能擦净水槽水渍和白鞋边，一箱 20 片用到爽",
+        "title": "只蘸清水就能擦水龙头水渍和鞋边，20片装放家里够用很久",
         "points": [
           "高密度纳米海绵物理去污，不用额外倒一堆刺鼻清洁剂",
           "洗手台水垢、杯口茶渍、门框手印轻轻一擦就亮回原色",
@@ -2131,7 +2350,7 @@
           "#纳米海绵",
           "#魔力擦",
           "#水垢清洁",
-          "#小白鞋神器",
+          "#小白鞋清洁",
           "#居家耗材"
         ]
       },
@@ -2156,12 +2375,22 @@
             "zh": "高密度干态纳米海绵更紧实，比薄软普通款更耐用少掉渣"
           },
           {
-            "en": "Ultra-light 20-piece refill pack contains no liquids, sprays, or harsh fumes",
-            "zh": "超轻20片补充装，不含液体喷雾或刺鼻气味，存放运输安心"
+            "en": "Light 20-piece refill pack contains no liquids, sprays, or harsh fumes",
+            "zh": "轻巧20片补充装，不含液体喷雾或刺鼻气味，存放运输安心"
           }
         ]
       },
-      "imageSourceUrl": "https://detail.1688.com/offer/876338023929.html"
+      "imageSourceUrl": "https://detail.1688.com/offer/876338023929.html",
+      "copyDrafts": {
+        "xhsHooks": {
+          "unbox": "高密度干态海绵捏着偏紧实，撕拉没掉一大把白屑，二十片摞起来也才六十五克。不用倒洗洁精，蘸点清水挤半干就能用。",
+          "pain": "洗手台水垢、杯口茶渍和小白鞋边黑印，抹布怎么搓都留灰影。拿一小块顺着擦几下就浅了，用脏直接扔不心疼。",
+          "caveat": "靠物理微磨去污，避开烤漆家具、车漆、电子屏幕、不粘锅涂层以及重油灶具。"
+        },
+        "twNote": "20片純乾態高密度奈米海綿不含液體溶劑，海外跨境出貨約5至10天，需EZ WAY認證。屬物理微磨去污，請勿擦拭烤漆面、螢幕或不沾鍋塗層。",
+        "seaNote": "20pcs high-density dry melamine sponges (65g), plain water only with no liquids. Ships cross-border. Mild physical abrasion; avoid lacquer, car paint, screens, and non-stick pans.",
+        "seaNoteZh": "20片高密度干态魔力擦共65克，蘸清水用不含液体；跨境发货，避开烤漆、屏幕与不粘锅。"
+      }
     }
   ]
 }
