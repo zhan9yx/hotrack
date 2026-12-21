@@ -27,6 +27,17 @@ export interface ShopeeTemplate {
   bullets: BilingualPoint[];
 }
 
+export interface ProductCopyDrafts {
+  xhsHooks: {
+    unbox: string;
+    pain: string;
+    caveat: string;
+  };
+  twNote: string;
+  seaNote: string;
+  seaNoteZh: string;
+}
+
 export interface SourceLink {
   label: string;
   url: string;
@@ -60,6 +71,7 @@ export interface TrendProduct {
   pitfallTip: string;
   xhsTemplate: XhsTemplate;
   shopeeTemplate: ShopeeTemplate;
+  copyDrafts?: ProductCopyDrafts;
 }
 
 export interface ChannelRadarItem {
@@ -151,13 +163,23 @@ export interface ScamAlert {
   safeAction: string;
 }
 
+export type ServiceCategory =
+  | 'presale'
+  | 'pricing'
+  | 'shipping'
+  | 'aftersales'
+  | 'shopee_tw'
+  | 'shopee_sea';
+
 export interface ServiceScript {
   id: string;
   platform: 'xiaohongshu' | 'shopee';
+  category: ServiceCategory;
   scene: string;
   zhText: string;
   twText?: string;
   enText?: string;
+  zhGlossary?: string;
 }
 
 export type MainTab = 'trends' | 'sourcing' | 'copywriting' | 'academy';

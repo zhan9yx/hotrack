@@ -498,79 +498,201 @@ export const SCAM_ALERTS: ScamAlert[] = [
 
 export const SERVICE_SCRIPTS: ServiceScript[] = [
   {
-    id: 'cs-1',
+    id: 'cs-xhs-1',
     platform: 'xiaohongshu',
-    scene: '客人问：还有货吗 / 现在能拍吗',
-    zhText: '您好呀！现在页面上能拍的颜色和款式都是有现货的呢。您看好直接拍下就行，我看到订单会抓紧帮您检查打包发出，有其他问题随时问我！',
+    category: 'presale',
+    scene: '问有没有货、今天拍能不能发',
+    zhText:
+      '在的，页面能选的颜色和规格都有现货。现在拍一般 24 到 48 小时内寄出，有急用可以先跟我说一声。',
   },
   {
-    id: 'cs-2',
+    id: 'cs-xhs-2',
     platform: 'xiaohongshu',
-    scene: '客人问：什么时候发货 / 几天能到',
-    zhText: '您好呀！今天拍下一般 24 到 48 小时内就会给您发出（周日或节假日可能顺延一点点）。发出后通常 3 到 5 天左右送到，物流一更新我也会帮您留意着！',
+    category: 'presale',
+    scene: '问尺寸、材质、适配场景',
+    zhText:
+      '这款尺寸和重量都写在详情图第二张了，主要是[材质/特点]。您方便说一下要放的地方大概有多宽（或常用什么型号）吗？我帮您核对合不合适，省得买错来回退。',
   },
   {
-    id: 'cs-3',
+    id: 'cs-xhs-3',
     platform: 'xiaohongshu',
-    scene: '客人嫌贵 / 尝试讲价',
-    zhText: '您好呀，真不是不愿意给您便宜，咱们挑的都是实打实的好料子，已经把价格压得很实在了，还要包着邮费发出，利润确实很薄呢。您要是顺手拍两件，店里两件组合满减券可以直接用上，算下来划算很多！',
+    category: 'pricing',
+    scene: '嫌贵或想小刀一点',
+    zhText:
+      '理解您想划算点买。单件已经按包邮底价挂着了，确实再压不出空间。要是正好需要备两件，领店里满减券一起拍能省一点。',
   },
   {
-    id: 'cs-4',
+    id: 'cs-xhs-4',
     platform: 'xiaohongshu',
-    scene: '收到货有轻微瑕疵，客人不太开心',
-    zhText: '真不好意思呀，让您收到这样的货心里不舒服了，是我们打包检查不够仔细，给您添麻烦了！您方便拍张清楚的照片发我看一眼，我立刻帮您处理：补发全新的、退差价补偿或退货退款都听您的，一定让您满意！',
+    category: 'pricing',
+    scene: '要求加微信、私下转账或发外部链接',
+    zhText:
+      '咱们所有沟通和下单都在小红书站内走，售后有平台担保，对您也踏实。您有什么要求直接发这里就行，我看到马上回。',
   },
   {
-    id: 'cs-5',
+    id: 'cs-xhs-5',
     platform: 'xiaohongshu',
-    scene: '客人签收后礼貌邀请留好评',
-    zhText: '您好呀！看物流显示您已经收到包裹啦，用着还顺手吗？如果觉得实用值这个价，方便的话抽几秒钟给咱们刚开张的小店留个带图好评呗，对我们帮助可大了！要是哪里不合适也随时来找我处理！',
+    category: 'shipping',
+    scene: '拍完问什么时候发、几天到',
+    zhText:
+      '一般拍下 24 到 48 小时内发出，周末节假日可能会晚半天。发走后正常 3 到 5 天到，快递单号出来系统会第一时间推送给您。',
   },
   {
-    id: 'cs-6',
-    platform: 'shopee',
-    scene: '买家问什么时候发货、几天送到',
-    zhText: '您好！感谢光临小店。通常 1 到 2 个工作日内会发往虾皮中转仓，之后由官方国际物流派送，大约 5 到 10 天送达，订单页面可随时查物流，有问题随时聊我们！',
-    twText: '您好！感謝光臨小店～下單後通常會在 1 到 2 個工作天內寄出至蝦皮中轉倉，接著由官方物流為您配送，約 5 到 10 天左右送達喔！訂單頁面都能隨時看物流進度，有任何問題歡迎隨時聊聊詢問！',
-    enText:
-      'Hi dear, thank you so much for visiting our shop! Normally we will ship your order to the Shopee sorting center within 1 to 2 working days. After that, Shopee official logistics will deliver it to you in about 5 to 10 days. You can track updates directly in your order page. Feel free to chat with us anytime!',
+    id: 'cs-xhs-6',
+    platform: 'xiaohongshu',
+    category: 'shipping',
+    scene: '物流一两天没更新或催单',
+    zhText:
+      '刚帮您看了一眼单号，目前还在中转路上，确实停了两天没扫件。我这就找快递站点催一下，明后天要是还没动静再告诉我，直接给您跟进处理。',
   },
   {
-    id: 'cs-7',
-    platform: 'shopee',
-    scene: '签收后礼貌邀请给 5 星好评',
-    zhText: '您好！看到包裹已经安全送达，希望您喜欢。如果觉得实用满意，能否抽空给我们一个 5 星好评鼓励一下新店呢？如有任何问题请先联系我们，我们第一时间为您解决！',
-    twText: '您好！看到包裹已經平安送達囉，希望您喜歡這次的商品～如果覺得實用滿意，方便的話請幫我們點個 5 顆星好評鼓勵一下小店！若商品有任何狀況，先別急著給負評，隨時聊聊找我們，一定第一時間為您處理好！',
-    enText:
-      'Hi dear, we see that your parcel has arrived safely! We really hope you like the item. If you are happy with our product and service, could you kindly leave us a 5-star review? Your support means a lot to our small shop. If there is any issue, please chat with us first and we will fix it right away. Thank you!',
+    id: 'cs-xhs-7',
+    platform: 'xiaohongshu',
+    category: 'aftersales',
+    scene: '收到有磕碰、瑕疵或少件',
+    zhText:
+      '不好意思，这单是我这边发货没盯细，麻烦拍张问题位置和外包装照片发我。确认好马上处理：免费补发新的、退部分差价，或者直接退货退款，您选哪个我都配合。',
   },
   {
-    id: 'cs-8',
-    platform: 'shopee',
-    scene: '临时缺货，礼貌建议换款或取消',
-    zhText: '您好，非常抱歉！您选的这款临时缺货了。您方便换成店里其他颜色或相似款吗？我可以马上发图给您挑；不方便更换也没关系，可协助您取消并全额退款，感谢理解！',
-    twText: '您好，真的非常抱歉！您選的這款目前剛好缺貨了。請問方便幫您換成店裡其他顏色或類似款嗎？我可以馬上傳實拍圖給您挑喔！如果不想更換也沒關係，我們可以協助您取消訂單並全額退款，非常感謝您的體諒！',
-    enText:
-      'Hi dear, really sorry for the trouble! The style you chose is temporarily out of stock. Would you like to switch to another available color or similar style? I can send photos right now. If you prefer not to change, no worries at all, we can help cancel the order for a full refund. Thank you for your kind patience!',
+    id: 'cs-xhs-8',
+    platform: 'xiaohongshu',
+    category: 'aftersales',
+    scene: '收到不合适、想退货退款',
+    zhText:
+      '没关系，只要不影响二次销售、配件齐全，在订单页直接点“申请退货退款”就行，退回地址系统会自动弹出来。有哪一步找不到再问我。',
   },
   {
-    id: 'cs-9',
-    platform: 'shopee',
-    scene: '跨境物流走得稍慢，温和安抚买家',
-    zhText: '您好，非常理解您想早点收到货的心情，让您久等真不好意思！跨境包裹需经海关清关，有时会慢一两天。我刚查过物流正在稳稳运送中没丢件，我们会继续帮您盯着，感谢耐心等待！',
-    twText: '您好，完全理解您期待早點收到包裹的心情，讓您久等真不好意思！跨境包裹需要經過海關清關作業，偶爾會比平時慢一兩天。我剛剛已經幫您確認過，包裹正在穩穩運送中沒有遺失喔，我們會繼續幫您留意進度，謝謝您的耐心等候！',
-    enText:
-      'Hi dear, I totally understand how excited you are to receive your parcel, and I am truly sorry for the wait! Cross-border parcels need customs clearance and can occasionally take 1 to 2 extra days. I just checked the tracking and it is safely on the way to you. We will keep watching it closely. Thank you so much for your patience!',
+    id: 'cs-xhs-9',
+    platform: 'xiaohongshu',
+    category: 'aftersales',
+    scene: '签收后回访（合规、不返现不硬催五星）',
+    zhText:
+      '看到包裹签收啦，用着还顺手吗？如果有哪里不满意或不会用，直接私信我就行；觉得确实好用，也欢迎有空写两句真实使用感受，给后面逛到的人做个参考。',
   },
   {
-    id: 'cs-10',
+    id: 'cs-tw-1',
     platform: 'shopee',
-    scene: '运输途中有破损，主动协商补发或退款',
-    zhText: '您好，看到您的反馈非常抱歉！运输途中偶尔磕碰实在对不住您。麻烦拍张破损部位清晰照片发给我们，核实后立刻为您处理：免费补发全新的或安排退款，完全尊重您的想法！',
-    twText: '您好，看到您的反應真的非常抱歉！運送過程中偶爾會有碰撞，讓您收到不完整的商品實在很不好意思。麻煩您拍一張破損處的清楚照片傳給我們，核實後立刻為您處理：免費補寄全新品或安排退款都可以，完全尊重您的決定，請放心！',
+    category: 'shopee_tw',
+    scene: '詢問是否現貨與出貨時效（誠實說明跨境）',
+    twText:
+      '您好，能下單的規格都有現貨喔。我們是海外跨境出貨，下單後約 1 到 2 個工作天會寄至蝦皮轉運倉，超取／店到店通常 5 到 10 天送達。有急用的話可以先衡量時間再下單，謝謝！',
+    zhText:
+      '说明能拍的都有现货，但坦白告知是海外跨境发货，1 到 2 个工作日寄至转运仓、超商或店到店约 5 到 10 天送达；急用提醒买家自行评估时间。',
+    zhGlossary: '規格＝颜色尺寸 · 超取＝便利店取货 · 店到店＝虾皮门店取货 · 衡量＝自行权衡',
+  },
+  {
+    id: 'cs-tw-2',
+    platform: 'shopee',
+    category: 'shopee_tw',
+    scene: '提醒完成 EZ WAY 易利委實名認證',
+    twText:
+      '您好，感謝下單！因海外包裹依台灣海關規定須完成【EZ WAY 易利委】實名認證才能放行，再麻煩確認 App 內的姓名、手機與蝦皮訂單一致。我們這邊看不到您的個資，請放心；操作上有卡住隨時聊聊問我喔。',
+    zhText:
+      '说明台湾海关要求海外包裹必须完成官方 EZ WAY 实名认证才能清关放行，提醒核对姓名和手机号一致，并说明卖家看不到个人隐私。',
+    zhGlossary: '放行＝清关通过 · 個資＝个人隐私信息 · 卡住＝操作遇到问题 · 聊聊＝虾皮私信',
+  },
+  {
+    id: 'cs-tw-3',
+    platform: 'shopee',
+    category: 'shopee_tw',
+    scene: '臨時缺貨，建議換款或協助取消',
+    twText:
+      '不好意思通知您，您選的這個顏色剛好缺貨了。方便幫您換成其他現貨色嗎？我可以先傳實拍圖給您挑；不打算換也沒關係，直接取消訂單會全額退回給您。再麻煩回覆一下怎麼處理比較好！',
+    zhText: '礼貌告知所选颜色刚缺货，询问是否看实拍图换其他现货色，不换可直接取消全额退款。',
+    zhGlossary: '實拍圖＝真实拍的照片 · 全額退回＝全额退款 · 再麻煩＝麻烦您',
+  },
+  {
+    id: 'cs-tw-4',
+    platform: 'shopee',
+    category: 'shopee_tw',
+    scene: '跨境清關慢，溫和安撫',
+    twText:
+      '不好意思讓您久等了！我剛查過物流，包裹還在海關清關作業中，這兩天進度比較慢，目前沒有遺失跡象。再麻煩留意一下 App 更新，若過兩三天還是沒動靜請再聊聊敲我，我幫您向蝦皮客服追蹤。',
+    zhText:
+      '道歉并告知已查过物流，包裹还在海关清关中、没有丢件；请买家留意两三天更新，没动静可再私信由卖家联系虾皮跟进。',
+    zhGlossary: '清關作業＝海关查验 · 遺失跡象＝丢件迹象 · 敲我＝发消息提醒我 · 追蹤＝跟进查询',
+  },
+  {
+    id: 'cs-tw-5',
+    platform: 'shopee',
+    category: 'shopee_tw',
+    scene: '運送破損或寄錯，走官方退貨退款',
+    twText:
+      '很抱歉收到有狀況的商品！再麻煩拍一張「商品破損處」和「外箱物流單」傳給我。確認沒問題後，請直接在訂單頁點【退貨／退款】由蝦皮保障您的款項，補寄或退款都會盡快幫您處理好。',
+    zhText:
+      '道歉并请买家拍两张图（破损处与外箱面单），引导走虾皮官方退货退款按钮保障货款安全，再尽快安排补寄或退款。',
+    zhGlossary: '有狀況＝有问题 · 外箱物流單＝快递盒面单 · 保障您的款項＝平台担保货款安全',
+  },
+  {
+    id: 'cs-sea-1',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '问现货与规格（Ready stock & variant check）',
     enText:
-      'Hi dear, we are truly sorry to hear that your item arrived damaged! Sometimes transit handling causes accidents, and we apologize for the inconvenience. Could you please send a clear photo of the damaged area? Once confirmed, we will either resend a brand new one for free or arrange a refund, whichever you prefer. Please rest assured!',
+      'Hi! Yes, every option you can click is ready stock. Ships from overseas, no pre-order wait. Let me know if you want a size check :)',
+    zhText: '嗨！所有能点选的规格都有现货。从海外发货，不用等预售。想核对尺寸随时告诉我。',
+    zhGlossary:
+      'option you can click＝能点选的规格 · ready stock＝现货 · Ships from overseas＝海外发货 · size check＝核对尺寸',
+  },
+  {
+    id: 'cs-sea-2',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '问发货与送达时间（Shipping timeline）',
+    enText:
+      "Hi! We pack and drop off at Shopee's warehouse in 1-2 working days. Delivery takes around 5-10 days via Shopee logistics. You can track updates right in the app!",
+    zhText:
+      '嗨！我们 1 到 2 个工作日内打包送到虾皮中转仓。虾皮官方物流大约 5 到 10 天送达，App 里可实时查进度。',
+    zhGlossary:
+      'pack and drop off＝打包送到仓 · warehouse＝中转仓 · working days＝工作日 · track updates＝查物流更新',
+  },
+  {
+    id: 'cs-sea-3',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '议价或问优惠（Asking for discount / bundle）',
+    enText:
+      "Hi, the price is already tight with cross-border fees, so I can't lower a single piece. Grabbing 2 or more unlocks the shop voucher at checkout :)",
+    zhText:
+      '嗨，算上跨境费用单件利润已经压得很薄，没法再降价。一次买 2 件以上，结账时能用店铺优惠券。',
+    zhGlossary:
+      'already tight＝压得很薄 · cross-border fees＝跨境费用 · unlocks＝触发可用 · shop voucher＝店铺券 · at checkout＝结账时',
+  },
+  {
+    id: 'cs-sea-4',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '临时缺货，换款或取消（Out of stock）',
+    enText:
+      'Hi, sorry about this! That color just sold out on our side. Want to switch to another color, or should I help cancel for a full refund? Happy to send real photos first.',
+    zhText:
+      '嗨，抱歉！你选的颜色这边刚卖完。要不要换其他颜色，还是帮你取消全额退款？我可以先发实拍图给你挑。',
+    zhGlossary:
+      'sold out＝卖完了 · switch to＝换成 · full refund＝全额退款 · real photos＝实拍图',
+  },
+  {
+    id: 'cs-sea-5',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '跨境清关慢或物流停滞（Delayed parcel / customs check）',
+    enText:
+      "Hi, sorry for the wait! I checked the tracking and it's still clearing customs, just a bit slow this week. It's not lost. Ping me if there's no update in 2-3 days and we'll check with Shopee.",
+    zhText:
+      '嗨，抱歉让你久等！查了单号还在海关清关，这周慢了一点，没丢件。两三天还没更新就发消息给我，我去联系虾皮跟进。',
+    zhGlossary:
+      'checked the tracking＝查了单号 · clearing customs＝正在清关 · Ping me＝发消息给我 · no update＝没更新',
+  },
+  {
+    id: 'cs-sea-6',
+    platform: 'shopee',
+    category: 'shopee_sea',
+    scene: '破损或发错，走官方退货退款（Damaged or wrong item）',
+    enText:
+      'Hi, really sorry it arrived like that! Could you send a photo of the item and the parcel label? Please also tap Return/Refund in the app so Shopee keeps your payment safe while we sort this out.',
+    zhText:
+      '嗨，很抱歉送到手是这样！方便拍商品问题图和包裹面单发我吗？也请顺手在 App 里点 Return/Refund（退货退款），平台会担保货款安全，我们同步帮你处理。',
+    zhGlossary:
+      'arrived like that＝送到时成那样 · parcel label＝快递面单 · tap Return/Refund＝点退货退款 · sort this out＝解决这件事',
   },
 ];
 

@@ -329,6 +329,9 @@ export function App() {
                 className="nav-tab"
                 aria-current={activeTab === tab.id ? 'page' : undefined}
                 onClick={() => {
+                  if (tab.id === 'sourcing' && activeTab !== 'sourcing') {
+                    setCalcPrefill(null);
+                  }
                   setActiveTab(tab.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
@@ -439,6 +442,9 @@ export function App() {
             className="mobile-nav-btn"
             aria-current={activeTab === tab.id ? 'page' : undefined}
             onClick={() => {
+              if (tab.id === 'sourcing' && activeTab !== 'sourcing') {
+                setCalcPrefill(null);
+              }
               setActiveTab(tab.id);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}

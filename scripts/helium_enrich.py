@@ -56,6 +56,7 @@ MAX_MICRO_LESSONS = 5
 FORBIDDEN_REPLACEMENTS = [
     ("孝敬爸妈", "居家保暖"),
     ("爸妈", "亲友或自己"),
+    ("父母", "家人"),
     ("中老年", "注重保暖人群"),
     ("老人", "居家日常"),
     ("长辈", "亲友"),
@@ -63,8 +64,28 @@ FORBIDDEN_REPLACEMENTS = [
     ("老寒腿", "冬季防寒"),
     ("毛孩子", "宠物"),
     ("给孩子", "走亲访友"),
+    ("孩子", "家里人"),
+    ("子女", "家人"),
+    ("阿姨", "朋友"),
+    ("叔叔", "朋友"),
+    ("捂紧钱包", "理性下单"),
     ("别慌", "不用急"),
 ]
+
+COPY_BAD_TW_PATTERNS = [
+    ("台灣現貨感", "海外跨境出貨"),
+    ("台灣現貨", "海外跨境出貨"),
+    ("本島出貨", "海外跨境出貨"),
+    ("台湾现货感", "海外跨境出货"),
+    ("台湾现货", "海外跨境出货"),
+    ("本岛出货", "海外跨境出货"),
+    ("利是封", "紅包袋"),
+]
+
+COPY_BAD_EN_REGEX = re.compile(
+    r"\b(?:hi\s+dear|dear\s+valued\s+customer|sincerely\s+apologize\s+for\s+any\s+inconvenience|please\s+rest\s+assured|your\s+kind\s+patience)[,!\.\s]*",
+    re.IGNORECASE,
+)
 
 CHANNEL_LINK_MAP = [
     ("淘宝", {"label": "淘宝热搜", "url": "https://www.taobao.com/"}),
@@ -104,6 +125,56 @@ def clean_str(val: str) -> str:
         if bad in s:
             s = s.replace(bad, good)
     return s
+
+
+def clean_copy_str(val: str, *, is_tw: bool = False, is_en: bool = False) -> str:
+    s = clean_str(val)
+    if is_tw:
+        for bad, good in COPY_BAD_TW_PATTERNS:
+            if bad in s:
+                s = s.replace(bad, good)
+    if is_en:
+        s = COPY_BAD_EN_REGEX.sub("", s).strip()
+        if s and s[0].islower():
+            s = s[0].upper() + s[1:]
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
+def sanitize_copy_drafts(raw_drafts, pid: str = "") -> dict | None:
+    if not isinstance(raw_drafts, dict):
+        return None
+    raw_hooks = raw_drafts.get("xhsHooks") if isinstance(raw_drafts.get("xhsHooks"), dict) else {}
+    unbox = clean_copy_str(str(raw_hooks.get("unbox", "")))
+    pain = clean_copy_str(str(raw_hooks.get("pain", "")))
+    caveat = clean_copy_str(str(raw_hooks.get("caveat", "")))
+    tw_note = clean_copy_str(str(raw_drafts.get("twNote", "")), is_tw=True)
+    sea_note = clean_copy_str(str(raw_drafts.get("seaNote", "")), is_en=True)
+    sea_note_zh = clean_copy_str(str(raw_drafts.get("seaNoteZh", "")))
+    if not any([unbox, pain, caveat, tw_note, sea_note, sea_note_zh]):
+        return None
+    out = {
+        "xhsHooks": {
+            "unbox": unbox,
+            "pain": pain,
+            "caveat": caveat,
+        },
+        "twNote": tw_note,
+        "seaNote": sea_note,
+        "seaNoteZh": sea_note_zh,
+    }
+    missing = [
+        k for k, v in (
+            ("xhsHooks.unbox", unbox),
+            ("xhsHooks.pain", pain),
+            ("xhsHooks.caveat", caveat),
+            ("twNote", tw_note),
+            ("seaNote", sea_note),
+            ("seaNoteZh", sea_note_zh),
+        ) if not v
+    ]
+    if missing and pid:
+        print(f"[warn] copyDrafts incomplete for {pid}: missing {', '.join(missing)}")
+    return out
 
 
 def _links_from_channels(channels: list[str], limit: int = 2) -> list[dict]:
@@ -185,14 +256,21 @@ def validate_product(item: dict) -> dict:
     sp = item.get("shopeeTemplate") or {}
     item["shopeeTemplate"] = {
         "targetMarkets": [clean_str(str(m)) for m in sp.get("targetMarkets", ["中国台湾", "马来西亚"])],
-        "titleTw": clean_str(str(sp["titleTw"])) if sp.get("titleTw") else clean_str(item["name"]),
-        "titleEn": clean_str(str(sp["titleEn"])),
+        "titleTw": clean_copy_str(str(sp["titleTw"]), is_tw=True) if sp.get("titleTw") else clean_str(item["name"]),
+        "titleEn": clean_copy_str(str(sp["titleEn"]), is_en=True),
         "titleZhExplain": clean_str(str(sp["titleZhExplain"])),
         "bullets": [
-            {"en": clean_str(str(b["en"])), "zh": clean_str(str(b["zh"]))}
+            {"en": clean_copy_str(str(b["en"]), is_en=True), "zh": clean_str(str(b["zh"]))}
             for b in sp["bullets"][:3]
         ],
     }
+
+    if "copyDrafts" in item:
+        drafts = sanitize_copy_drafts(item.get("copyDrafts"), item["id"])
+        if drafts:
+            item["copyDrafts"] = drafts
+        else:
+            item.pop("copyDrafts", None)
     return item
 
 
@@ -255,8 +333,15 @@ def build_delta_prompt(compact_signals: str, existing: dict) -> str:
 1. `seasonTheme`（<=20字）、`dailyDigest`（2句干练导读，80-110字）。
 2. `radarHighlights`（4 条：2 条 domestic + 2 条 global，仅提炼消费选品动向，每条带 `sourceLinks`: 2-3 个真实 `https://` 链接，`label` 精简 2-8 字）。
 3. `heatUpdates`: 字典，仅更新保留商品的新热度（60-99 整数）。
-4. `replaceProducts`: 仅输出 **3-6 款**当天新冒头的潜力轻小件（`home`/`xiaohongshu`/`shopee` 纯普货无液体无电池，沿用被替换槽位 `id` 保持每类 8 款），每款包含完整字段（含 `sourceLinks` 1-2 个、`overseasBuzz`、台湾繁体 `titleTw`、`titleEn` 与逐词中文解释 `titleZhExplain`）。
+4. `replaceProducts`: 仅输出 **3-6 款**当天新冒头的潜力轻小件（`home`/`xiaohongshu`/`shopee` 纯普货无液体无电池，沿用被替换槽位 `id` 保持每类 8 款），每款包含完整字段（含 `sourceLinks` 1-2 个、`overseasBuzz`、台湾繁体 `titleTw`、`titleEn` 与逐词中文解释 `titleZhExplain` 及去 AI 味 `copyDrafts`）。
 5. `newMicroLesson`: 仅新增 **1 篇**今日 3 分钟微课（3 条实用干货 + 1 件今天能做的小事）。
+
+`copyDrafts` 写作规范（遵循 `.agents/skills/hotrack-copywriting/SKILL.md`）：
+- 口语短句 8-22 字，禁 AI 套话/感叹号滥用/破折号/年龄说教词（爸妈/父母/老人/中老年/孩子/子女/阿姨/叔叔/别慌/捂紧钱包）。
+- 禁网感夸张词与广告法极限词（绝绝子/yyds/救命/用到爽/都很绝/太乖了/太治愈/神器/万能/第一/最好/绝对/100%/永久/根治等）。
+- `xhsHooks.unbox`/`pain` 各 40-70 字写具体手感与痛点动作；`caveat` 18-38 字写给买家的诚实边界/保养提醒（非卖家避坑）。
+- `twNote` 用地道台湾繁体（矽膠/流理台/氣炸鍋/紅包袋/魔鬼氈/滑鼠/品質/出貨/聊聊），禁假「台灣現貨」，提跨境 5-10 天或规格要点。
+- `seaNote` 15-28 词自然简短英语（禁 Hi dear/Dear valued customer/rest assured），配 `seaNoteZh` 大白话中文。
 
 JSON 结构：
 {{
@@ -296,7 +381,8 @@ JSON 结构：
       "inspectionTip": "验货要点",
       "pitfallTip": "避坑提醒",
       "xhsTemplate": {{"title":"...","points":["...","...","..."],"hashtags":["#1","#2","#3","#4","#5"]}},
-      "shopeeTemplate": {{"targetMarkets":["中国台湾","马来西亚","新加坡"],"titleTw":"繁體標題","titleEn":"English SEO Title","titleZhExplain":"整句意思：...；逐词解释：...","bullets":[{{"en":"...","zh":"..."}}]}}
+      "shopeeTemplate": {{"targetMarkets":["中国台湾","马来西亚","新加坡"],"titleTw":"繁體標題","titleEn":"English SEO Title","titleZhExplain":"整句意思：...；逐词解释：...","bullets":[{{"en":"...","zh":"..."}}]}},
+      "copyDrafts": {{"xhsHooks":{{"unbox":"2句真实开箱手感细节","pain":"2句生活痛点与省掉的折腾","caveat":"1句买家诚实边界/保养提醒"}},"twNote":"1-2句地道繁體跨境或規格補充","seaNote":"1-2 crisp natural English sentences","seaNoteZh":"大白话中文意思"}}
     }}
   ],
   "newMicroLesson": {{"id":"micro-YYYYMMDD","title":"15字以内","stage":"准备上架","readTime":"2 分钟","points":["...","...","..."],"todayAction":"..."}}
@@ -361,6 +447,8 @@ def merge_delta(existing: dict, delta: dict, now_str: str, fx_rates: dict) -> di
         except Exception as exc:
             print(f"[warn] skipped invalid replacement product ({raw_p.get('id')}): {exc}")
             continue
+        if "copyDrafts" not in new_p:
+            print(f"[warn] replacement product ({new_p['id']}) missing copyDrafts")
         pid = new_p["id"]
         cat = new_p["category"]
         cat_count = sum(1 for p in products if p["category"] == cat)
