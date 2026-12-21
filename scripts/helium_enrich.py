@@ -182,18 +182,18 @@ def call_helium(prompt: str, model: str) -> dict:
     agy_bin = shutil.which("agy") or str(Path.home() / ".local" / "bin" / "agy")
     cmd = [
         agy_bin,
-        "--print",
         "--model",
         model,
         "--output-format",
         "text",
         "--disable-slash-commands",
         "--print-timeout",
-        "180s",
+        "240s",
+        "--print",
         prompt,
     ]
     print(f"Invoking Helium ({model}) via agy CLI...")
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=200)
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=260)
     if proc.returncode != 0:
         raise RuntimeError(f"agy exited with {proc.returncode}: {proc.stderr[:400]}")
     return extract_json_object(proc.stdout)
