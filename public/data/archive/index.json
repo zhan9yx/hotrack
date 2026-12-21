@@ -1,0 +1,19 @@
+{
+  "latestDate": "2026-12-21",
+  "entries": [
+    {
+      "date": "2026-12-21",
+      "label": "2026-12-21（今日）",
+      "seasonTheme": "冬至厨房收纳焕新，羊年年货备货期",
+      "productCount": 24,
+      "file": "./data/archive/2026-12-21.json"
+    },
+    {
+      "date": "2026-12-20",
+      "label": "2026-12-20",
+      "seasonTheme": "冬至备菜与年终大扫除预热",
+      "productCount": 18,
+      "file": "./data/archive/2026-12-20.json"
+    }
+  ]
+}

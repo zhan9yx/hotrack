@@ -27,10 +27,16 @@ export interface ShopeeTemplate {
   bullets: BilingualPoint[];
 }
 
+export interface SourceLink {
+  label: string;
+  url: string;
+}
+
 export interface TrendProduct {
   id: string;
   name: string;
   image: string;
+  imageSourceUrl?: string;
   category: ProductCategory;
   subCategory: string;
   platform: PlatformTarget;
@@ -38,6 +44,7 @@ export interface TrendProduct {
   heatScore: number;
   trendStage: TrendStage;
   sourceChannels: string[];
+  sourceLinks?: SourceLink[];
   overseasBuzz?: string;
   reason: string;
   costMin: number;
@@ -62,6 +69,20 @@ export interface ChannelRadarItem {
   categoryLabel: string;
   summary: string;
   hotKeywords: string[];
+  sourceLinks?: SourceLink[];
+}
+
+export interface ArchiveEntry {
+  date: string;
+  label: string;
+  seasonTheme: string;
+  productCount: number;
+  file: string;
+}
+
+export interface ArchiveIndex {
+  latestDate: string;
+  entries: ArchiveEntry[];
 }
 
 export interface DailyMicroLesson {

@@ -1,9 +1,26 @@
 #!/usr/bin/env python3
 """
-Use local Gemini Helium (XHigh) via `agy --model gemini-helium-xhigh --print ...`
-to synthesize freshly collected domestic + overseas community signals (`scripts/raw_signals.json`)
-into parent-friendly product picks, consumer-only trend radar highlights, live FX rates,
-and daily 3-minute micro-lessons inside `public/data/trends.json`.
+High-efficiency Delta enrichment engine for 好货风向标.
+
+Instead of rewriting all 24 full product objects every evening (~12-14k output tokens),
+this script feeds ONLY:
+  1) `scripts/signals_compact.txt` (<= 1.5 KB filtered e-commerce digest with URLs)
+  2) A compact 24-line roster (`id | name | category | heatScore`, ~600 chars)
+  3) Existing micro-lesson titles (~120 chars)
+
+Helium returns a lightweight Delta JSON (~2-3k output tokens, >75% token reduction):
+  - seasonTheme, dailyDigest, 4 radarHighlights (with sourceLinks)
+  - heatUpdates: { "<id>": <int> }
+  - replaceProducts: 3-6 new/refreshed full product objects
+  - newMicroLesson: 1 fresh daily 3-minute micro-lesson
+
+Python then deterministically:
+  - Validates & merges into 24 products (8 home / 8 xiaohongshu / 8 shopee)
+  - Prepends the new micro-lesson (keeping latest 5)
+  - Writes `public/data/trends.json` (backing up `trends.prev.json`)
+  - Saves daily archive snapshot `public/data/archive/YYYY-MM-DD.json`
+  - Rebuilds `public/data/archive/index.json` (latest 30 days)
+  - Provides `sync_public_to_docs()` to mirror data/images directly with zero `npm run build`
 """
 
 from __future__ import annotations
@@ -18,17 +35,113 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_SIGNALS_PATH = ROOT / "scripts" / "raw_signals.json"
-TRENDS_PATH = ROOT / "public" / "data" / "trends.json"
-BACKUP_PATH = ROOT / "public" / "data" / "trends.prev.json"
+COMPACT_SIGNALS_PATH = ROOT / "scripts" / "signals_compact.txt"
+PUBLIC_DATA_DIR = ROOT / "public" / "data"
+PUBLIC_IMG_DIR = ROOT / "public" / "images" / "products"
+TRENDS_PATH = PUBLIC_DATA_DIR / "trends.json"
+BACKUP_PATH = PUBLIC_DATA_DIR / "trends.prev.json"
+ARCHIVE_DIR = PUBLIC_DATA_DIR / "archive"
+ARCHIVE_INDEX_PATH = ARCHIVE_DIR / "index.json"
+DOCS_DATA_DIR = ROOT / "docs" / "data"
+DOCS_IMG_DIR = ROOT / "docs" / "images" / "products"
 
 CN_TZ = timezone(timedelta(hours=8))
-VALID_CATEGORIES = {"home", "xiaohongshu", "shopee"}
+VALID_CATEGORIES = ("home", "xiaohongshu", "shopee")
 VALID_PLATFORMS = {"xiaohongshu", "shopee", "both"}
 VALID_STAGES = {"rising", "hot", "early"}
+TARGET_PER_CATEGORY = 8
+MAX_ARCHIVE_DAYS = 30
+MAX_MICRO_LESSONS = 5
+
+FORBIDDEN_REPLACEMENTS = [
+    ("孝敬爸妈", "居家保暖"),
+    ("爸妈", "亲友或自己"),
+    ("中老年", "注重保暖人群"),
+    ("老人", "居家日常"),
+    ("长辈", "亲友"),
+    ("问孩子", "查官方指引"),
+    ("老寒腿", "冬季防寒"),
+    ("毛孩子", "宠物"),
+    ("给孩子", "走亲访友"),
+    ("别慌", "不用急"),
+]
+
+CHANNEL_LINK_MAP = [
+    ("淘宝", {"label": "淘宝热搜", "url": "https://www.taobao.com/"}),
+    ("义乌", {"label": "义乌购榜单", "url": "https://www.yiwugo.com/"}),
+    ("1688", {"label": "1688货源", "url": "https://www.1688.com/"}),
+    ("抖音", {"label": "抖音热榜", "url": "https://www.douyin.com/hot"}),
+    ("百度", {"label": "百度民生", "url": "https://top.baidu.com/board?tab=livelihood"}),
+    ("头条", {"label": "今日头条", "url": "https://www.toutiao.com/"}),
+    ("腾讯", {"label": "腾讯新闻", "url": "https://news.qq.com/"}),
+    ("B站", {"label": "B站热门", "url": "https://www.bilibili.com/v/popular/all"}),
+    ("少数派", {"label": "少数派", "url": "https://sspai.com/"}),
+    ("豆瓣", {"label": "豆瓣小组", "url": "https://www.douban.com/group/"}),
+    ("V2EX", {"label": "V2EX热议", "url": "https://www.v2ex.com/?tab=hot"}),
+    ("BuyItForLife", {"label": "Reddit好物", "url": "https://www.reddit.com/r/BuyItForLife/"}),
+    ("organization", {"label": "Reddit收纳", "url": "https://www.reddit.com/r/organization/"}),
+    ("CleaningTips", {"label": "Reddit清洁", "url": "https://www.reddit.com/r/CleaningTips/"}),
+    ("AsianBeauty", {"label": "Reddit美妆", "url": "https://www.reddit.com/r/AsianBeauty/"}),
+    ("Shopee", {"label": "Reddit虾皮", "url": "https://www.reddit.com/r/ShopeePH/"}),
+    ("虾皮", {"label": "Reddit虾皮", "url": "https://www.reddit.com/r/ShopeePH/"}),
+    ("Reddit", {"label": "Reddit好物", "url": "https://www.reddit.com/r/BuyItForLife/"}),
+    ("马来", {"label": "马来X趋势", "url": "https://trends24.in/malaysia/"}),
+    ("新加坡", {"label": "新加坡X趋势", "url": "https://trends24.in/singapore/"}),
+    ("X ", {"label": "马来X趋势", "url": "https://trends24.in/malaysia/"}),
+    ("台湾", {"label": "台湾热搜", "url": "https://trends.google.com/trending?geo=TW"}),
+    ("Product Hunt", {"label": "新品灵感榜", "url": "https://www.producthunt.com/"}),
+]
+
+
+def estimate_tokens(text: str) -> int:
+    """Rough conservative token estimate for mixed Chinese/English JSON text."""
+    return max(1, int(round(len(text.encode("utf-8")) / 2.6)))
 
 
 def clean_str(val: str) -> str:
-    return val.replace("——", "，").replace("—", "，").replace(" – ", "，").strip()
+    s = str(val).replace("——", "，").replace("—", "，").replace(" – ", "，").strip()
+    for bad, good in FORBIDDEN_REPLACEMENTS:
+        if bad in s:
+            s = s.replace(bad, good)
+    return s
+
+
+def _links_from_channels(channels: list[str], limit: int = 2) -> list[dict]:
+    blob = " ".join(channels)
+    out: list[dict] = []
+    seen_urls: set[str] = set()
+    for key, link in CHANNEL_LINK_MAP:
+        if key in blob and link["url"] not in seen_urls:
+            out.append(dict(link))
+            seen_urls.add(link["url"])
+            if len(out) >= limit:
+                break
+    if not out:
+        out.append({"label": "义乌购榜单", "url": "https://www.yiwugo.com/"})
+    return out
+
+
+def validate_source_links(raw_links, fallback_channels: list[str], max_links: int = 4) -> list[dict]:
+    valid: list[dict] = []
+    seen: set[str] = set()
+    if isinstance(raw_links, list):
+        for entry in raw_links:
+            if not isinstance(entry, dict):
+                continue
+            label = clean_str(str(entry.get("label", "")))
+            url = str(entry.get("url", "")).strip()
+            if not label or not url.startswith("https://") or "http" in label:
+                continue
+            if len(label) > 12:
+                label = label[:12].strip()
+            if url not in seen:
+                valid.append({"label": label, "url": url})
+                seen.add(url)
+                if len(valid) >= max_links:
+                    break
+    if not valid:
+        valid = _links_from_channels(fallback_channels, limit=min(2, max_links))
+    return valid
 
 
 def validate_product(item: dict) -> dict:
@@ -52,24 +165,27 @@ def validate_product(item: dict) -> dict:
         item[num_key] = round(float(item[num_key]), 1)
     for int_key in ["rating", "heatScore", "marginPercent", "weightGrams"]:
         item[int_key] = int(round(float(item[int_key])))
+    item["heatScore"] = max(60, min(99, item["heatScore"]))
+    item["rating"] = max(1, min(5, item["rating"]))
 
     item["dropshipFriendly"] = bool(item.get("dropshipFriendly", True))
     item["sourceChannels"] = [clean_str(str(x)) for x in item.get("sourceChannels", [])][:3]
+    item["sourceLinks"] = validate_source_links(item.get("sourceLinks"), item["sourceChannels"], max_links=2)
     item["sourcingKeywords"] = [clean_str(str(x)) for x in item.get("sourcingKeywords", [])][:3]
     if not item["sourcingKeywords"]:
-        raise ValueError("Missing sourcingKeywords")
+        raise ValueError(f"Missing sourcingKeywords for {item['id']}")
 
     xhs = item.get("xhsTemplate") or {}
     item["xhsTemplate"] = {
         "title": clean_str(str(xhs["title"])),
         "points": [clean_str(str(p)) for p in xhs["points"][:3]],
-        "hashtags": [str(h).strip() for h in xhs["hashtags"][:5]],
+        "hashtags": [clean_str(str(h)) for h in xhs["hashtags"][:5]],
     }
 
     sp = item.get("shopeeTemplate") or {}
     item["shopeeTemplate"] = {
         "targetMarkets": [clean_str(str(m)) for m in sp.get("targetMarkets", ["中国台湾", "马来西亚"])],
-        "titleTw": clean_str(str(sp["titleTw"])) if sp.get("titleTw") else None,
+        "titleTw": clean_str(str(sp["titleTw"])) if sp.get("titleTw") else clean_str(item["name"]),
         "titleEn": clean_str(str(sp["titleEn"])),
         "titleZhExplain": clean_str(str(sp["titleZhExplain"])),
         "bullets": [
@@ -80,94 +196,110 @@ def validate_product(item: dict) -> dict:
     return item
 
 
-def build_helium_prompt(raw_signals: dict, existing: dict) -> str:
-    today = datetime.now(CN_TZ).strftime("%Y年%m月%d日")
-    signal_summary = "\n".join(
-        f"- [{c.get('region', 'domestic')}] {c['channel']}：{'、'.join(c['keywords'][:10])}"
-        for c in raw_signals.get("channels", [])
+def validate_radar_item(item: dict, idx: int) -> dict:
+    region = item.get("region") if item.get("region") in {"domestic", "global"} else ("domestic" if idx < 2 else "global")
+    source_name = clean_str(str(item.get("sourceName", "")))
+    return {
+        "id": clean_str(str(item.get("id") or f"radar-{idx + 1}")),
+        "region": region,
+        "sourceName": source_name,
+        "categoryLabel": clean_str(str(item.get("categoryLabel", ""))),
+        "summary": clean_str(str(item.get("summary", ""))),
+        "hotKeywords": [clean_str(str(k)) for k in (item.get("hotKeywords") or [])[:4]],
+        "sourceLinks": validate_source_links(item.get("sourceLinks"), [source_name], max_links=4),
+    }
+
+
+def validate_micro_lesson(item: dict, date_slug: str) -> dict | None:
+    if not isinstance(item, dict) or not str(item.get("title", "")).strip():
+        return None
+    points = [clean_str(str(p)) for p in (item.get("points") or [])[:3] if str(p).strip()]
+    if len(points) < 2:
+        return None
+    return {
+        "id": clean_str(str(item.get("id") or f"micro-{date_slug}")),
+        "title": clean_str(str(item["title"])),
+        "stage": clean_str(str(item.get("stage") or "准备上架")),
+        "readTime": clean_str(str(item.get("readTime") or "2 分钟")),
+        "points": points,
+        "todayAction": clean_str(str(item.get("todayAction") or "")),
+    }
+
+
+def build_compact_roster(products: list[dict]) -> str:
+    """Only id | name | category | heatScore (~600 chars for 24 items)."""
+    return "\n".join(
+        f"{p['id']} | {p['name']} | {p['category']} | {p['heatScore']}"
+        for p in products
     )
-    prev_names = "、".join(p["name"] for p in existing.get("products", [])[:15])
-    return f"""你是「好货风向标」的每日选品与学堂主编，服务使用全中文界面开展小红书与虾皮（Shopee）网店选品、测算和运营的独立店主。
-行文风格要求：平等、干练、清晰、通俗实用，把读者当作成熟理性的独立创业者与店主；严禁在页面文案中出现“爸妈”“老人”“中老年”“问孩子”“别慌”等带年龄标签、居高临下或同情口吻的措辞。
-今天是 {today}（北京时间）。
 
-以下是刚刚从国内平台、国内社区论坛（少数派/V2EX/豆瓣）以及海外社区论坛（Reddit、X 东南亚与全球趋势、东南亚 Google 热搜、Product Hunt）实采的原始热词：
-{signal_summary}
 
-上一期推荐商品：{prev_names}
+def build_delta_prompt(compact_signals: str, existing: dict) -> str:
+    today = datetime.now(CN_TZ).strftime("%Y年%m月%d日")
+    roster = build_compact_roster(existing.get("products", []))
+    prev_lessons = " / ".join(
+        l.get("title", "") for l in existing.get("dailyMicroLessons", [])[:5]
+    )
+    return f"""你是「好货风向标」每日选品主编（增量更新模式）。读者是独立店主，口吻必须平等、干练、通俗实用；严禁出现“爸妈/老人/中老年/孩子/别慌”等词，严禁使用长破折号 —。
+今天：{today}（北京时间）。
 
-请完成以下三项整理，并**只输出一个合法 JSON 对象**（不含多余解释，中文严禁使用长破折号 —）：
-1. 过滤掉所有无关的娱乐八卦、体育赛事与时政新闻，提炼 4 条「海内外消费风向摘要」(`radarHighlights`，国内 2 条 + 海外 Reddit/X/东南亚 2 条)，每条只讲能指导卖货的消费动向。
-2. 更新产出 15 款应季、轻巧、支持一件代发的新手精选好货（`home` 5 款、`xiaohongshu` 5 款、`shopee` 5 款纯普货无液体无电池）。保留当季稳健爆款并结合今日热词微调 2-4 款，若原商品保留请沿用原 `id` 以保留实拍图，每款须带 `overseasBuzz`（如有海外社区或东南亚趋势则用一句大白话说明）、小红书模板与虾皮双语包（附台湾繁体标题 `titleTw` 与英文逐词中文解释）。
-3. 更新 5 篇应季「每日 3 分钟微课」(`dailyMicroLessons`)，结合今天日期与最新平台规则/实操技巧，每篇 3 条大白话干货 + 1 件今天能做的小事。
+今日压缩热词（已去噪，含真实来源 URL）：
+{compact_signals.strip()}
 
-JSON 格式：
+现有 24 款选品清单（id | 名称 | 分类 | 热度）：
+{roster}
+
+近期微课标题（避免重复）：{prev_lessons}
+
+请**仅输出一个合法增量 JSON 对象**（不要重写未变动的商品，以节省输出 Token）：
+1. `seasonTheme`（<=20字）、`dailyDigest`（2句干练导读，80-110字）。
+2. `radarHighlights`（4 条：2 条 domestic + 2 条 global，仅提炼消费选品动向，每条带 `sourceLinks`: 2-3 个真实 `https://` 链接，`label` 精简 2-8 字）。
+3. `heatUpdates`: 字典，仅更新保留商品的新热度（60-99 整数）。
+4. `replaceProducts`: 仅输出 **3-6 款**当天新冒头的潜力轻小件（`home`/`xiaohongshu`/`shopee` 纯普货无液体无电池，沿用被替换槽位 `id` 保持每类 8 款），每款包含完整字段（含 `sourceLinks` 1-2 个、`overseasBuzz`、台湾繁体 `titleTw`、`titleEn` 与逐词中文解释 `titleZhExplain`）。
+5. `newMicroLesson`: 仅新增 **1 篇**今日 3 分钟微课（3 条实用干货 + 1 件今天能做的小事）。
+
+JSON 结构：
 {{
-  "seasonTheme": "20字以内当季主题",
-  "dailyDigest": "2句温暖大白话导读（80-110字）",
+  "seasonTheme": "...",
+  "dailyDigest": "...",
   "radarHighlights": [
     {{
-      "id": "radar-1",
-      "region": "domestic | global",
-      "sourceName": "来源渠道概括（如 海外论坛 · Reddit 耐用好物与虾皮社区）",
-      "categoryLabel": "一句话消费风向标题",
-      "summary": "2句大白话消费解读",
-      "hotKeywords": ["消费词1", "消费词2", "消费词3", "消费词4"]
+      "id": "radar-domestic-ec",
+      "region": "domestic",
+      "sourceName": "国内电商与短视频",
+      "categoryLabel": "...",
+      "summary": "...",
+      "hotKeywords": ["词1","词2","词3","词4"],
+      "sourceLinks": [{{"label":"淘宝热搜","url":"https://www.taobao.com/"}},{{"label":"抖音热榜","url":"https://www.douyin.com/hot"}}]
     }}
   ],
-  "dailyMicroLessons": [
+  "heatUpdates": {{"home-1": 86, "shopee-5": 97}},
+  "replaceProducts": [
     {{
-      "id": "micro-1",
-      "title": "15字以内标题",
-      "stage": "刚起步 | 准备上架 | 正在出单 | 防坑必看",
-      "readTime": "2 分钟",
-      "points": ["干货1", "干货2", "干货3"],
-      "todayAction": "今天能做的一件小事"
-    }}
-  ],
-  "products": [
-    {{
-      "id": "home-1",
-      "name": "商品中文名",
-      "image": "./images/products/home-1.jpg",
-      "category": "home | xiaohongshu | shopee",
+      "id": "home-6",
+      "name": "商品名",
+      "image": "./images/products/home-6.jpg",
+      "category": "home",
       "subCategory": "二级分类",
-      "platform": "xiaohongshu | shopee | both",
+      "platform": "both",
       "rating": 5,
-      "heatScore": 92,
-      "trendStage": "rising | hot | early",
-      "sourceChannels": ["渠道1", "渠道2"],
-      "overseasBuzz": "一句海外社区/东南亚趋势观察",
-      "reason": "2-3句大白话推荐理由",
-      "costMin": 4.0,
-      "costMax": 8.0,
-      "suggestedPrice": 24.9,
-      "profitMin": 12.0,
-      "profitMax": 18.0,
-      "marginPercent": 65,
-      "weightGrams": 120,
-      "dropshipFriendly": true,
-      "sourcingKeywords": ["1688关键词1", "关键词2", "关键词3"],
+      "heatScore": 91,
+      "trendStage": "rising",
+      "sourceChannels": ["淘宝热搜","Reddit收纳"],
+      "sourceLinks": [{{"label":"淘宝热搜","url":"https://www.taobao.com/"}},{{"label":"Reddit收纳","url":"https://www.reddit.com/r/organization/"}}],
+      "overseasBuzz": "一句海外趋势观察",
+      "reason": "2-3句推荐理由",
+      "costMin": 4.5, "costMax": 8.0, "suggestedPrice": 24.9,
+      "profitMin": 12.0, "profitMax": 16.5, "marginPercent": 57,
+      "weightGrams": 150, "dropshipFriendly": true,
+      "sourcingKeywords": ["关键词1","关键词2","关键词3"],
       "inspectionTip": "验货要点",
       "pitfallTip": "避坑提醒",
-      "xhsTemplate": {{
-        "title": "小红书标题",
-        "points": ["卖点1", "卖点2", "卖点3"],
-        "hashtags": ["#标签1", "#标签2", "#标签3", "#标签4", "#标签5"]
-      }},
-      "shopeeTemplate": {{
-        "targetMarkets": ["中国台湾", "马来西亚", "新加坡"],
-        "titleTw": "台灣站繁體標題",
-        "titleEn": "English SEO title",
-        "titleZhExplain": "英文标题大白话中文对照",
-        "bullets": [
-          {{"en": "Bullet 1", "zh": "中文1"}},
-          {{"en": "Bullet 2", "zh": "中文2"}},
-          {{"en": "Bullet 3", "zh": "中文3"}}
-        ]
-      }}
+      "xhsTemplate": {{"title":"...","points":["...","...","..."],"hashtags":["#1","#2","#3","#4","#5"]}},
+      "shopeeTemplate": {{"targetMarkets":["中国台湾","马来西亚","新加坡"],"titleTw":"繁體標題","titleEn":"English SEO Title","titleZhExplain":"整句意思：...；逐词解释：...","bullets":[{{"en":"...","zh":"..."}}]}}
     }}
-  ]
+  ],
+  "newMicroLesson": {{"id":"micro-YYYYMMDD","title":"15字以内","stage":"准备上架","readTime":"2 分钟","points":["...","...","..."],"todayAction":"..."}}
 }}"""
 
 
@@ -182,7 +314,7 @@ def extract_json_object(raw_text: str) -> dict:
     raise ValueError("No JSON object found in Helium response")
 
 
-def call_helium(prompt: str, model: str) -> dict:
+def call_helium(prompt: str, model: str) -> tuple[dict, str]:
     agy_bin = shutil.which("agy") or str(Path.home() / ".local" / "bin" / "agy")
     cmd = [
         agy_bin,
@@ -192,34 +324,228 @@ def call_helium(prompt: str, model: str) -> dict:
         "text",
         "--disable-slash-commands",
         "--print-timeout",
-        "240s",
+        "180s",
         "--print",
         prompt,
     ]
-    print(f"Invoking Helium ({model}) via agy CLI...")
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=260)
+    print(f"Invoking Helium ({model}) Delta mode (~{estimate_tokens(prompt)} input tokens)...")
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=200)
     if proc.returncode != 0:
         raise RuntimeError(f"agy exited with {proc.returncode}: {proc.stderr[:400]}")
-    return extract_json_object(proc.stdout)
+    raw_out = proc.stdout
+    print(f"Received Helium Delta response (~{estimate_tokens(raw_out)} output tokens)")
+    return extract_json_object(raw_out), raw_out
+
+
+def merge_delta(existing: dict, delta: dict, now_str: str, fx_rates: dict) -> dict:
+    date_slug = now_str[:10].replace("-", "")
+    products = [dict(p) for p in existing.get("products", [])]
+    by_id = {p["id"]: i for i, p in enumerate(products)}
+
+    # 1. Apply heat updates to existing products
+    heat_updates = delta.get("heatUpdates") or {}
+    if isinstance(heat_updates, dict):
+        for pid, score in heat_updates.items():
+            if pid in by_id:
+                try:
+                    products[by_id[pid]]["heatScore"] = max(60, min(99, int(round(float(score)))))
+                except (TypeError, ValueError):
+                    pass
+
+    # 2. Apply 3-6 replacement/new products while preserving 8/8/8 category balance
+    replaced_ids: set[str] = set()
+    raw_replacements = delta.get("replaceProducts") or []
+    for raw_p in raw_replacements[:8]:
+        try:
+            new_p = validate_product(dict(raw_p))
+        except Exception as exc:
+            print(f"[warn] skipped invalid replacement product ({raw_p.get('id')}): {exc}")
+            continue
+        pid = new_p["id"]
+        cat = new_p["category"]
+        cat_count = sum(1 for p in products if p["category"] == cat)
+
+        if pid in by_id and products[by_id[pid]]["category"] == cat:
+            idx = by_id[pid]
+            new_p["image"] = f"./images/products/{pid}.jpg"
+            products[idx] = new_p
+            replaced_ids.add(pid)
+        elif cat_count < TARGET_PER_CATEGORY:
+            # Avoid id collisions across categories
+            if pid in by_id:
+                pid = f"{cat}-{cat_count + 1}"
+                new_p["id"] = pid
+            new_p["image"] = f"./images/products/{pid}.jpg"
+            products.append(new_p)
+            by_id[pid] = len(products) - 1
+            replaced_ids.add(pid)
+        else:
+            # Replace the lowest-heat untouched product in the target category
+            candidates = [
+                (i, p) for i, p in enumerate(products)
+                if p["category"] == cat and p["id"] not in replaced_ids
+            ]
+            if not candidates:
+                continue
+            target_idx, target_p = min(candidates, key=lambda x: x[1].get("heatScore", 0))
+            slot_id = target_p["id"]
+            new_p["id"] = slot_id
+            new_p["image"] = f"./images/products/{slot_id}.jpg"
+            by_id.pop(slot_id, None)
+            products[target_idx] = new_p
+            by_id[slot_id] = target_idx
+            replaced_ids.add(slot_id)
+
+    # Validate existing products too (ensuring sourceLinks & titleTw)
+    validated_products = [validate_product(p) for p in products]
+
+    # Sort neatly by category order (home -> xiaohongshu -> shopee) then slot id
+    cat_rank = {"home": 0, "xiaohongshu": 1, "shopee": 2}
+    def _sort_key(p: dict) -> tuple[int, int, str]:
+        m = re.search(r"(\d+)$", p["id"])
+        return (cat_rank.get(p["category"], 9), int(m.group(1)) if m else 99, p["id"])
+    validated_products.sort(key=_sort_key)
+
+    # 3. Radar highlights (4 items with sourceLinks)
+    raw_radar = delta.get("radarHighlights")
+    if isinstance(raw_radar, list) and len(raw_radar) >= 4:
+        radar = [validate_radar_item(dict(r), i) for i, r in enumerate(raw_radar[:4])]
+    else:
+        radar = [validate_radar_item(dict(r), i) for i, r in enumerate((existing.get("radarHighlights") or [])[:4])]
+
+    # 4. Prepend single new micro-lesson and retain latest 5
+    lessons = [dict(l) for l in (existing.get("dailyMicroLessons") or [])]
+    new_lesson = validate_micro_lesson(delta.get("newMicroLesson"), date_slug)
+    if new_lesson:
+        lessons = [new_lesson] + [l for l in lessons if l.get("title") != new_lesson["title"]]
+    lessons = lessons[:MAX_MICRO_LESSONS]
+
+    return {
+        "updatedAt": now_str,
+        "seasonTheme": clean_str(str(delta.get("seasonTheme") or existing.get("seasonTheme") or "")),
+        "dailyDigest": clean_str(str(delta.get("dailyDigest") or existing.get("dailyDigest") or "")),
+        "exchangeRates": fx_rates,
+        "radarHighlights": radar,
+        "dailyMicroLessons": lessons,
+        "products": validated_products,
+    }
+
+
+def update_archive(payload: dict, archive_dir: Path = ARCHIVE_DIR, max_days: int = MAX_ARCHIVE_DAYS) -> dict:
+    """Save `YYYY-MM-DD.json` snapshot and regenerate `archive/index.json` (retaining latest 30 days)."""
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    date_str = str(payload.get("updatedAt", ""))[:10]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+        date_str = datetime.now(CN_TZ).strftime("%Y-%m-%d")
+
+    snap_path = archive_dir / f"{date_str}.json"
+    snap_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Collect all YYYY-MM-DD.json archives
+    dated_files = sorted(
+        (p for p in archive_dir.glob("*.json") if re.match(r"^\d{4}-\d{2}-\d{2}\.json$", p.name)),
+        key=lambda p: p.stem,
+        reverse=True,
+    )
+
+    # Prune beyond max_days
+    for stale in dated_files[max_days:]:
+        stale.unlink(missing_ok=True)
+    kept_files = dated_files[:max_days]
+
+    latest_date = kept_files[0].stem if kept_files else date_str
+    entries: list[dict] = []
+    for f in kept_files:
+        d = f.stem
+        try:
+            snap = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        entries.append({
+            "date": d,
+            "label": f"{d}（今日）" if d == latest_date else d,
+            "seasonTheme": snap.get("seasonTheme", ""),
+            "productCount": len(snap.get("products", [])),
+            "file": f"./data/archive/{d}.json",
+        })
+
+    index_payload = {"latestDate": latest_date, "entries": entries}
+    (archive_dir / "index.json").write_text(
+        json.dumps(index_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"Archive updated: {snap_path.name} + index.json ({len(entries)} days retained)")
+    return index_payload
+
+
+def sync_public_to_docs() -> dict[str, int]:
+    """Mirror `public/data/` and `public/images/products/` directly to `docs/` (zero npm run build!)."""
+    data_copied = 0
+    img_copied = 0
+
+    # Sync data directory cleanly (excluding trends.prev.json)
+    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    docs_archive = DOCS_DATA_DIR / "archive"
+    if docs_archive.exists():
+        shutil.rmtree(docs_archive)
+
+    for src in PUBLIC_DATA_DIR.rglob("*"):
+        if not src.is_file() or src.name == "trends.prev.json":
+            continue
+        rel = src.relative_to(PUBLIC_DATA_DIR)
+        dst = DOCS_DATA_DIR / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        data_copied += 1
+
+    # Sync product images cleanly (copy only new/changed files)
+    if PUBLIC_IMG_DIR.exists():
+        DOCS_IMG_DIR.mkdir(parents=True, exist_ok=True)
+        for src in PUBLIC_IMG_DIR.iterdir():
+            if not src.is_file():
+                continue
+            dst = DOCS_IMG_DIR / src.name
+            if not dst.exists() or dst.stat().st_size != src.stat().st_size or int(src.stat().st_mtime) > int(dst.stat().st_mtime):
+                shutil.copy2(src, dst)
+                img_copied += 1
+
+    print(f"Zero-rebuild mirror -> docs/: {data_copied} data files, {img_copied} updated images")
+    return {"dataFiles": data_copied, "imagesCopied": img_copied}
+
+
+def load_compact_signals() -> str:
+    if COMPACT_SIGNALS_PATH.exists():
+        return COMPACT_SIGNALS_PATH.read_text(encoding="utf-8")
+    if RAW_SIGNALS_PATH.exists():
+        from collect_signals import write_compact_from_raw
+        return write_compact_from_raw(RAW_SIGNALS_PATH, COMPACT_SIGNALS_PATH)
+    raise SystemExit("Neither scripts/signals_compact.txt nor scripts/raw_signals.json found.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="gemini-helium-xhigh")
-    parser.add_argument("--signals-only", action="store_true")
+    parser.add_argument("--signals-only", action="store_true", help="Refresh FX, timestamp, and archive without calling Helium")
+    parser.add_argument("--dry-run-delta", type=str, help="Merge a local delta JSON file to verify the pipeline without calling Helium")
+    parser.add_argument("--print-prompt", action="store_true", help="Print the Delta prompt and token estimate without invoking Helium")
+    parser.add_argument("--sync-docs", action="store_true", help="Also mirror public/data and public/images/products to docs/")
     args = parser.parse_args()
 
-    if not RAW_SIGNALS_PATH.exists():
-        raise SystemExit("scripts/raw_signals.json not found. Run collect_signals.py first.")
-
-    raw_signals = json.loads(RAW_SIGNALS_PATH.read_text(encoding="utf-8"))
     existing = (
         json.loads(TRENDS_PATH.read_text(encoding="utf-8"))
         if TRENDS_PATH.exists()
-        else {"products": [], "seasonTheme": "", "dailyDigest": ""}
+        else {"products": [], "seasonTheme": "", "dailyDigest": "", "radarHighlights": [], "dailyMicroLessons": []}
     )
+    raw_signals = json.loads(RAW_SIGNALS_PATH.read_text(encoding="utf-8")) if RAW_SIGNALS_PATH.exists() else {}
     now_str = raw_signals.get("collectedAt") or datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M")
-    fx_rates = raw_signals.get("exchangeRates") or existing.get("exchangeRates")
+    fx_rates = raw_signals.get("exchangeRates") or existing.get("exchangeRates") or {}
+
+    if args.print_prompt:
+        compact = load_compact_signals()
+        prompt = build_delta_prompt(compact, existing)
+        print(prompt)
+        print(f"\n--- stats: {len(prompt.encode('utf-8'))} bytes (~{estimate_tokens(prompt)} tokens) ---")
+        return
 
     if args.signals_only:
         updated = {
@@ -227,33 +553,25 @@ def main() -> None:
             "updatedAt": now_str,
             "exchangeRates": fx_rates,
         }
+    elif args.dry_run_delta:
+        delta = json.loads(Path(args.dry_run_delta).read_text(encoding="utf-8"))
+        updated = merge_delta(existing, delta, now_str, fx_rates)
     else:
-        prompt = build_helium_prompt(raw_signals, existing)
-        ai_result = call_helium(prompt, args.model)
-        raw_products = ai_result.get("products", [])
-        if len(raw_products) < 9:
-            raise ValueError(f"Expected >= 9 products, got {len(raw_products)}")
-        validated = [validate_product(p) for p in raw_products[:15]]
-
-        radar = ai_result.get("radarHighlights") or existing.get("radarHighlights") or []
-        lessons = ai_result.get("dailyMicroLessons") or existing.get("dailyMicroLessons") or []
-
-        updated = {
-            "updatedAt": now_str,
-            "seasonTheme": clean_str(str(ai_result.get("seasonTheme") or existing.get("seasonTheme"))),
-            "dailyDigest": clean_str(str(ai_result.get("dailyDigest") or existing.get("dailyDigest"))),
-            "exchangeRates": fx_rates,
-            "radarHighlights": radar[:4],
-            "dailyMicroLessons": lessons[:5],
-            "products": validated,
-        }
+        compact = load_compact_signals()
+        prompt = build_delta_prompt(compact, existing)
+        delta, _ = call_helium(prompt, args.model)
+        updated = merge_delta(existing, delta, now_str, fx_rates)
 
     if TRENDS_PATH.exists():
         shutil.copy2(TRENDS_PATH, BACKUP_PATH)
 
     TRENDS_PATH.parent.mkdir(parents=True, exist_ok=True)
     TRENDS_PATH.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+    update_archive(updated)
     print(f"Updated {TRENDS_PATH} ({len(updated['products'])} products) at {now_str}")
+
+    if args.sync_docs:
+        sync_public_to_docs()
 
 
 if __name__ == "__main__":

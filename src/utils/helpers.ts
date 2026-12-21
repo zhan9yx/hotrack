@@ -466,8 +466,68 @@ export function stopSpeaking(): void {
   }
 }
 
+let gbkReverseMap: Map<string, string> | null = null;
+
+function getGbkReverseMap(): Map<string, string> {
+  if (gbkReverseMap) return gbkReverseMap;
+  const map = new Map<string, string>();
+  try {
+    const decoder = new TextDecoder('gbk', { fatal: true });
+    const bytes = new Uint8Array(2);
+    for (let hi = 0x81; hi <= 0xfe; hi += 1) {
+      bytes[0] = hi;
+      for (let lo = 0x40; lo <= 0xfe; lo += 1) {
+        if (lo === 0x7f) continue;
+        bytes[1] = lo;
+        try {
+          const ch = decoder.decode(bytes);
+          if (ch.length === 1 && !map.has(ch)) {
+            const hex =
+              hi.toString(16).toUpperCase().padStart(2, '0') +
+              lo.toString(16).toUpperCase().padStart(2, '0');
+            map.set(ch, hex);
+          }
+        } catch {
+          // Skip unassigned GBK byte pairs
+        }
+      }
+    }
+  } catch {
+    // Fallback if runtime lacks GBK TextDecoder
+  }
+  gbkReverseMap = map;
+  return map;
+}
+
+export function encodeGbkHex(keyword: string): string {
+  const cleaned = keyword
+    .replace(/[·•、，,。；;：:（）()【】[\]/|]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+
+  const map = getGbkReverseMap();
+  let hex = '';
+  for (const ch of cleaned) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code < 0x80) {
+      hex += code.toString(16).toUpperCase().padStart(2, '0');
+    } else {
+      const mapped = map.get(ch);
+      if (mapped) {
+        hex += mapped;
+      }
+    }
+  }
+  return hex;
+}
+
 export function get1688SearchUrl(keyword: string): string {
-  return `https://s.1688.com/selloffer/offer_search.htm?keywords=${encodeURIComponent(keyword)}`;
+  const gbkHex = encodeGbkHex(keyword);
+  if (!gbkHex) {
+    return 'https://www.1688.com/';
+  }
+  return `https://www.1688.com/chanpin/-${gbkHex}.html`;
 }
 
 export function getYiwugoSearchUrl(keyword: string): string {
@@ -475,5 +535,10 @@ export function getYiwugoSearchUrl(keyword: string): string {
 }
 
 export function getXiaohongshuSearchUrl(keyword: string): string {
-  return `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(keyword)}`;
+  return `https://www.xiaohongshu.com/search_result/?keyword=${encodeURIComponent(keyword)}&type=51`;
+}
+
+export function isSafeHttpUrl(url?: string): url is string {
+  if (!url) return false;
+  return /^https?:\/\//i.test(url.trim());
 }

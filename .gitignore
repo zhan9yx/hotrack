@@ -3,5 +3,6 @@ dist
 .DS_Store
 *.tsbuildinfo
 scripts/raw_signals.json
+scripts/signals_compact.txt
 public/data/trends.prev.json
 *.log

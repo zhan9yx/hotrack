@@ -7,7 +7,7 @@ import { ProductDetailDialog } from './components/ProductDetailDialog';
 import { SourcingTab } from './components/SourcingTab';
 import { TrendsTab } from './components/TrendsTab';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import type { BasketItem, MainTab, TrendProduct, TrendsPayload } from './types';
+import type { ArchiveIndex, BasketItem, MainTab, TrendProduct, TrendsPayload } from './types';
 
 const TAB_META: Array<{ id: MainTab; label: string; title: string }> = [
   { id: 'trends', label: '今日选品', title: '今日选品早晚报 | 好货风向标' },
@@ -18,9 +18,14 @@ const TAB_META: Array<{ id: MainTab; label: string; title: string }> = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<MainTab>('trends');
-  const [trends, setTrends] = useState<TrendsPayload | null>(null);
+  const [latestTrends, setLatestTrends] = useState<TrendsPayload | null>(null);
+  const [archiveIndex, setArchiveIndex] = useState<ArchiveIndex | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string>('');
+  const [archiveCache, setArchiveCache] = useState<Record<string, TrendsPayload>>({});
+  const [archiveLoading, setArchiveLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [academySyncVersion, setAcademySyncVersion] = useState(0);
 
   const [largeFont, setLargeFont] = useLocalStorage<boolean>('hotrack_large_font_v1', false);
   const [basket, setBasket] = useLocalStorage<BasketItem[]>('hotrack_basket_v1', []);
@@ -33,26 +38,44 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    fetch('./data/trends.json', { cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<TrendsPayload>;
-      })
-      .then((payload) => {
-        if (active) {
-          setTrends(payload);
-          setLoadError(null);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setLoadError('今日选品数据加载失败，请稍后刷新页面重试。');
-        }
-      });
+    const trendsReq = fetch('./data/trends.json', { cache: 'no-cache' }).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<TrendsPayload>;
+    });
+    const archiveReq = fetch('./data/archive/index.json', { cache: 'no-cache' }).then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json() as Promise<ArchiveIndex>;
+    });
+
+    Promise.allSettled([trendsReq, archiveReq]).then(([trendsRes, archiveRes]) => {
+      if (!active) return;
+      if (trendsRes.status === 'fulfilled') {
+        setLatestTrends(trendsRes.value);
+        setLoadError(null);
+      } else {
+        setLoadError('今日选品数据加载失败，请稍后刷新页面重试。');
+      }
+      if (archiveRes.status === 'fulfilled' && Array.isArray(archiveRes.value.entries)) {
+        setArchiveIndex(archiveRes.value);
+        setSelectedDate(archiveRes.value.latestDate || archiveRes.value.entries[0]?.date || '');
+      }
+    });
+
     return () => {
       active = false;
     };
   }, []);
+
+  const isViewingArchive = Boolean(
+    archiveIndex && selectedDate && selectedDate !== archiveIndex.latestDate,
+  );
+
+  const activeTrends = useMemo(() => {
+    if (isViewingArchive && archiveCache[selectedDate]) {
+      return archiveCache[selectedDate];
+    }
+    return latestTrends;
+  }, [isViewingArchive, archiveCache, selectedDate, latestTrends]);
 
   useEffect(() => {
     document.documentElement.dataset.fontScale = largeFont ? 'large' : 'standard';
@@ -166,6 +189,60 @@ export function App() {
     [notify, setBasket],
   );
 
+  const handleSelectDate = useCallback(
+    async (date: string) => {
+      if (!archiveIndex || date === archiveIndex.latestDate) {
+        setSelectedDate(archiveIndex?.latestDate ?? '');
+        return;
+      }
+      if (archiveCache[date]) {
+        setSelectedDate(date);
+        return;
+      }
+      const entry = archiveIndex.entries.find((e) => e.date === date);
+      if (!entry) return;
+      setArchiveLoading(true);
+      try {
+        const res = await fetch(entry.file, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = (await res.json()) as TrendsPayload;
+        setArchiveCache((prev) => ({ ...prev, [date]: payload }));
+        setSelectedDate(date);
+        notify(`已切换至 ${date} 历史选品存档（共 ${payload.products.length} 款）`);
+      } catch {
+        notify(`未能读取 ${date} 存档，请稍后重试`);
+      } finally {
+        setArchiveLoading(false);
+      }
+    },
+    [archiveIndex, archiveCache, notify],
+  );
+
+  const handleRestoreBackup = useCallback(
+    (payload: {
+      basket: BasketItem[];
+      doneLessons: string[];
+      dailyCheck: Record<string, string[]>;
+    }) => {
+      setBasket(payload.basket);
+      try {
+        window.localStorage.setItem('hotrack_done_lessons_v1', JSON.stringify(payload.doneLessons));
+        window.localStorage.setItem('hotrack_daily_check_v1', JSON.stringify(payload.dailyCheck));
+      } catch {
+        // Ignore storage quota errors gracefully
+      }
+      setAcademySyncVersion((v) => v + 1);
+      const dayCount = Object.values(payload.dailyCheck).reduce(
+        (sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0),
+        0,
+      );
+      notify(
+        `已恢复备份：${payload.basket.length} 件选品、${payload.doneLessons.length} 步课程与 ${dayCount} 条打卡`,
+      );
+    },
+    [notify, setBasket],
+  );
+
   const handleJumpToCalculator = (product: TrendProduct) => {
     setCalcPrefill(product);
     setActiveTab('sourcing');
@@ -179,7 +256,10 @@ export function App() {
   };
 
   const handleOpenCalculatorFromBasket = (item: BasketItem) => {
-    const found = trends?.products.find((p) => p.id === item.productId) ?? null;
+    const found =
+      activeTrends?.products.find((p) => p.id === item.productId) ??
+      latestTrends?.products.find((p) => p.id === item.productId) ??
+      null;
     setCalcPrefill(found);
     setActiveTab('sourcing');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -293,7 +373,7 @@ export function App() {
             </h1>
             <p className="page-subtitle">{loadError}</p>
           </div>
-        ) : !trends ? (
+        ) : !activeTrends ? (
           <div className="panel-surface">
             <h1 id="main-heading" className="page-title">
               正在为您打开今日选品早晚报
@@ -304,8 +384,13 @@ export function App() {
           <>
             {activeTab === 'trends' && (
               <TrendsTab
-                data={trends}
+                data={activeTrends}
                 basketIds={basketIds}
+                archiveIndex={archiveIndex}
+                selectedDate={selectedDate}
+                isViewingArchive={isViewingArchive}
+                archiveLoading={archiveLoading}
+                onSelectDate={handleSelectDate}
                 onSelectProduct={setDetailProduct}
                 onToggleBasket={handleToggleBasket}
               />
@@ -313,8 +398,8 @@ export function App() {
             {activeTab === 'sourcing' && (
               <SourcingTab
                 key={calcPrefill?.id ?? 'default-calc'}
-                products={trends.products}
-                exchangeRates={trends.exchangeRates}
+                products={activeTrends.products}
+                exchangeRates={activeTrends.exchangeRates}
                 prefillProduct={calcPrefill}
                 onSaveCalculatedToBasket={handleSaveCalculatedToBasket}
                 onNotify={notify}
@@ -323,13 +408,17 @@ export function App() {
             {activeTab === 'copywriting' && (
               <CopywritingTab
                 key={copyPrefillId ?? 'default-copy'}
-                products={trends.products}
+                products={activeTrends.products}
                 initialProductId={copyPrefillId}
                 onNotify={notify}
               />
             )}
             {activeTab === 'academy' && (
-              <AcademyTab dailyMicroLessons={trends.dailyMicroLessons} onNotify={notify} />
+              <AcademyTab
+                key={academySyncVersion}
+                dailyMicroLessons={activeTrends.dailyMicroLessons}
+                onNotify={notify}
+              />
             )}
           </>
         )}
@@ -378,6 +467,7 @@ export function App() {
         onRemoveItem={handleRemoveBasketItem}
         onOpenCalculator={handleOpenCalculatorFromBasket}
         onOpenCopywriting={handleOpenCopywritingFromBasket}
+        onRestoreBackup={handleRestoreBackup}
         onNotify={notify}
       />
 

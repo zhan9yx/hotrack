@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowUpRight,
   Bookmark,
   BookmarkCheck,
   Calculator,
@@ -20,6 +21,7 @@ import {
   get1688SearchUrl,
   getXiaohongshuSearchUrl,
   getYiwugoSearchUrl,
+  isSafeHttpUrl,
   speakChinese,
   stopSpeaking,
 } from '../utils/helpers';
@@ -157,13 +159,26 @@ export function ProductDetailDialog({
 
           <div className="dialog-body">
             <div className="detail-hero-grid">
-              <img
-                src={product.image}
-                alt={product.name}
-                className="detail-photo"
-                width={800}
-                height={600}
-              />
+              <div className="detail-photo-col">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="detail-photo"
+                  width={800}
+                  height={800}
+                />
+                {isSafeHttpUrl(product.imageSourceUrl) && (
+                  <a
+                    href={product.imageSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="photo-source-link"
+                  >
+                    参考图原货源
+                    <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
               <div>
                 <p className="card-meta-line tabular" style={{ marginBlockEnd: '0.6rem' }}>
                   <strong>{CATEGORY_LABELS[product.category]}</strong>
@@ -179,6 +194,35 @@ export function ProductDetailDialog({
                     {product.overseasBuzz}
                   </p>
                 )}
+                {(() => {
+                  const validSources = (product.sourceLinks ?? []).filter((l) =>
+                    isSafeHttpUrl(l.url),
+                  );
+                  if (validSources.length === 0) return null;
+                  return (
+                    <p className="source-links-row detail-sources">
+                      <span className="source-links-prefix">信息来源：</span>
+                      {validSources.map((link, idx) => (
+                        <span key={`${link.url}-${idx}`} className="source-link-item">
+                          {idx > 0 && (
+                            <span className="source-link-dot" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="source-inline-link"
+                          >
+                            {link.label}
+                            <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  );
+                })()}
               </div>
             </div>
 

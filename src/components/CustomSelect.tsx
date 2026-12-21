@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Check, ChevronsUpDown } from 'lucide-react';
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -15,11 +16,14 @@ interface CustomSelectProps<T extends string = string> {
   options: Array<SelectOption<T>>;
   onChange: (value: T) => void;
   className?: string;
+  variant?: 'pill' | 'field';
+  align?: 'start' | 'end';
+  leadingIcon?: ReactNode;
 }
 
 /**
- * Apple-style accessible dropdown menu with full keyboard navigation
- * (ArrowUp/ArrowDown/Home/End/Enter/Space/Escape) and outside-click dismiss.
+ * Apple.com/cn & macOS Sequoia style accessible pop-up menu with full keyboard
+ * navigation (ArrowUp/ArrowDown/Home/End/Enter/Space/Escape) and outside-click dismiss.
  */
 export function CustomSelect<T extends string = string>({
   id,
@@ -29,6 +33,9 @@ export function CustomSelect<T extends string = string>({
   options,
   onChange,
   className,
+  variant = 'field',
+  align = 'start',
+  leadingIcon,
 }: CustomSelectProps<T>) {
   const autoId = useId();
   const controlId = id ?? `select-${autoId}`;
@@ -113,7 +120,10 @@ export function CustomSelect<T extends string = string>({
   };
 
   return (
-    <div ref={rootRef} className={`cselect ${className ?? ''}`}>
+    <div
+      ref={rootRef}
+      className={`cselect cselect--${variant} ${align === 'end' ? 'is-align-end' : ''} ${className ?? ''}`}
+    >
       {label && (
         <label id={labelId} htmlFor={controlId} className="cselect-label">
           {label}
@@ -130,12 +140,15 @@ export function CustomSelect<T extends string = string>({
         aria-labelledby={labelId ? `${labelId} ${controlId}` : undefined}
         aria-label={!label ? ariaLabel : undefined}
         aria-activedescendant={open ? `${listboxId}-opt-${activeIndex}` : undefined}
-        className={`cselect-trigger ${open ? 'is-open' : ''}`}
+        className={`cselect-trigger is-${variant} ${open ? 'is-open' : ''}`}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
       >
-        <span className="cselect-value">{selectedOption?.label ?? '请选择'}</span>
-        <ChevronDown size={18} className="cselect-chevron" aria-hidden="true" />
+        <span className="cselect-value-wrap">
+          {leadingIcon ? <span className="cselect-leading-icon" aria-hidden="true">{leadingIcon}</span> : null}
+          <span className="cselect-value">{selectedOption?.label ?? '请选择'}</span>
+        </span>
+        <ChevronsUpDown size={15} strokeWidth={2} className="cselect-chevron" aria-hidden="true" />
       </button>
 
       {open && (
@@ -145,7 +158,7 @@ export function CustomSelect<T extends string = string>({
           role="listbox"
           aria-labelledby={labelId}
           aria-label={!labelId ? ariaLabel : undefined}
-          className="cselect-menu"
+          className={`cselect-menu ${align === 'end' ? 'is-align-end' : ''}`}
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
@@ -171,7 +184,7 @@ export function CustomSelect<T extends string = string>({
                   {opt.hint ? <span className="cselect-option-hint">{opt.hint}</span> : null}
                 </span>
                 {isSelected ? (
-                  <Check size={18} className="cselect-check" aria-hidden="true" />
+                  <Check size={15} strokeWidth={2.4} className="cselect-check" aria-hidden="true" />
                 ) : null}
               </li>
             );

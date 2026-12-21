@@ -1,9 +1,25 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, Search, Volume2, VolumeX } from 'lucide-react';
-import type { PlatformTarget, ProductCategory, TrendProduct, TrendsPayload } from '../types';
+import {
+  ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
+  Calendar,
+  Search,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import type {
+  ArchiveIndex,
+  ChannelRadarItem,
+  PlatformTarget,
+  ProductCategory,
+  TrendProduct,
+  TrendsPayload,
+} from '../types';
 import {
   PLATFORM_LABELS,
   canSpeakChinese,
+  isSafeHttpUrl,
   speakChinese,
   stopSpeaking,
 } from '../utils/helpers';
@@ -12,6 +28,11 @@ import { CustomSelect } from './CustomSelect';
 interface TrendsTabProps {
   data: TrendsPayload;
   basketIds: Set<string>;
+  archiveIndex: ArchiveIndex | null;
+  selectedDate: string;
+  isViewingArchive: boolean;
+  archiveLoading: boolean;
+  onSelectDate: (date: string) => void;
   onSelectProduct: (product: TrendProduct) => void;
   onToggleBasket: (product: TrendProduct) => void;
 }
@@ -25,7 +46,7 @@ const PLATFORM_OPTIONS: Array<{ value: PlatformFilter; label: string; hint?: str
   { value: 'shopee', label: '适合虾皮跨境', hint: '轻巧纯普货，适合东南亚与台湾' },
 ];
 
-const DEFAULT_RADAR = [
+const DEFAULT_RADAR: ChannelRadarItem[] = [
   {
     id: 'radar-domestic-ec',
     region: 'domestic' as const,
@@ -63,6 +84,11 @@ const DEFAULT_RADAR = [
 export function TrendsTab({
   data,
   basketIds,
+  archiveIndex,
+  selectedDate,
+  isViewingArchive,
+  archiveLoading,
+  onSelectDate,
   onSelectProduct,
   onToggleBasket,
 }: TrendsTabProps) {
@@ -72,6 +98,18 @@ export function TrendsTab({
   const [speaking, setSpeaking] = useState(false);
 
   const radarItems = data.radarHighlights && data.radarHighlights.length > 0 ? data.radarHighlights : DEFAULT_RADAR;
+
+  const archiveOptions = useMemo(() => {
+    if (!archiveIndex || archiveIndex.entries.length === 0) return [];
+    return archiveIndex.entries.map((entry) => {
+      const tag = entry.date === archiveIndex.latestDate ? '今日' : '往期';
+      return {
+        value: entry.date,
+        label: `${entry.date}（${tag} · ${entry.productCount}款）`,
+        hint: entry.seasonTheme,
+      };
+    });
+  }, [archiveIndex]);
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -118,23 +156,50 @@ export function TrendsTab({
   return (
     <div>
       <section className="page-masthead">
-        <div>
+        <div className="masthead-copy">
           <h1 id="main-heading" tabIndex={-1} className="page-title">
-            今日选品早晚报
+            {isViewingArchive ? '往期选品存档' : '今日选品早晚报'}
           </h1>
           <p className="page-subtitle">
-            {data.seasonTheme}，精选 {data.products.length} 款轻巧好卖、支持一件代发的新手好货。
+            {data.seasonTheme} · 精选 {data.products.length} 款轻巧好卖的当季代发好货。
           </p>
         </div>
         <div className="masthead-meta tabular">
-          <strong>更新于 {data.updatedAt}</strong>
-          <span>每日晚间按海内外消费热源刷新</span>
+          {archiveOptions.length > 0 && (
+            <CustomSelect
+              variant="pill"
+              align="end"
+              ariaLabel="切换选品日期期数"
+              className="archive-select"
+              leadingIcon={<Calendar size={14} strokeWidth={2} />}
+              value={selectedDate || archiveOptions[0].value}
+              options={archiveOptions}
+              onChange={onSelectDate}
+            />
+          )}
+          <span className="masthead-updated">
+            {archiveLoading ? '正在读取往期存档...' : `更新于 ${data.updatedAt}`}
+          </span>
         </div>
       </section>
 
       <section className="briefing-bar" aria-label="今日选品导读">
+        {isViewingArchive && archiveIndex && (
+          <div className="archive-notice" role="status">
+            <span>当前正在查看 {selectedDate} 历史选品存档</span>
+            <button
+              type="button"
+              className="archive-return-btn"
+              onClick={() => onSelectDate(archiveIndex.latestDate)}
+            >
+              回到今日最新
+            </button>
+          </div>
+        )}
         <div className="briefing-top">
-          <h2 className="briefing-title">今天先看这几件事</h2>
+          <h2 className="briefing-title">
+            {isViewingArchive ? `${selectedDate} 选品导读` : '今天先看这几件事'}
+          </h2>
           {canSpeakChinese() && (
             <button
               type="button"
@@ -176,6 +241,8 @@ export function TrendsTab({
 
           <div className="filter-right">
             <CustomSelect
+              variant="pill"
+              align="end"
               ariaLabel="按适合平台筛选"
               className="filter-select"
               value={platform}
@@ -184,7 +251,7 @@ export function TrendsTab({
             />
 
             <div className="search-input-wrap">
-              <Search size={18} className="search-icon" aria-hidden="true" />
+              <Search size={15} strokeWidth={2.1} className="search-icon" aria-hidden="true" />
               <label htmlFor="trend-search" className="visually-hidden">
                 搜索商品名称或关键词
               </label>
@@ -239,7 +306,7 @@ export function TrendsTab({
                       alt={item.name}
                       className="card-photo"
                       width={800}
-                      height={600}
+                      height={800}
                       loading="lazy"
                     />
                   </div>
@@ -305,14 +372,42 @@ export function TrendsTab({
         </p>
 
         <ul className="radar-grid" role="list">
-          {radarItems.map((radar) => (
-            <li key={radar.id} className="radar-card">
-              <p className="radar-source">{radar.sourceName}</p>
-              <h3 className="radar-title">{radar.categoryLabel}</h3>
-              <p className="briefing-text">{radar.summary}</p>
-              <p className="radar-keywords">近期热议：{radar.hotKeywords.join('、')}</p>
-            </li>
-          ))}
+          {radarItems.map((radar) => {
+            const validLinks = (radar.sourceLinks ?? []).filter((l) => isSafeHttpUrl(l.url));
+            return (
+              <li key={radar.id} className="radar-card">
+                <p className="radar-source">{radar.sourceName}</p>
+                <h3 className="radar-title">{radar.categoryLabel}</h3>
+                <p className="briefing-text">{radar.summary}</p>
+                <div className="radar-footer">
+                  <p className="radar-keywords">近期热议：{radar.hotKeywords.join('、')}</p>
+                  {validLinks.length > 0 && (
+                    <p className="source-links-row">
+                      <span className="source-links-prefix">来源：</span>
+                      {validLinks.map((link, idx) => (
+                        <span key={`${link.url}-${idx}`} className="source-link-item">
+                          {idx > 0 && (
+                            <span className="source-link-dot" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="source-inline-link"
+                          >
+                            {link.label}
+                            <ArrowUpRight size={13} strokeWidth={2.2} aria-hidden="true" />
+                          </a>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>
