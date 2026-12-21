@@ -110,6 +110,15 @@ JUNK_TITLE_PENALTIES = (
     "批发价链接",
 )
 
+SUPPLY_JUNK_RE = re.compile(
+    r"(定金|补差价|运费链接|专拍|加工定制|联系客服)"
+)
+
+SUPPLY_ANTI_BOT_RE = re.compile(
+    r"(_____tmd_____|\"punish\"|/punish\?|x5secdata|captchacdn|rgv587_flag)",
+    re.IGNORECASE,
+)
+
 ZODIAC_YEARS = {
     "鼠": "鼠年",
     "牛": "牛年",
@@ -321,17 +330,9 @@ def http_get_text(url: str, referer: str, timeout: int = 10) -> str | None:
         return None
 
 
-def fetch_1688_candidates(query: str) -> list[PhotoCandidate]:
-    hx = gbk_hex_encode(query)
-    if not hx:
-        return []
-    url = f"https://www.1688.com/chanpin/-{hx}.html"
-    page_html = http_get_text(url, referer="https://www.1688.com/", timeout=12)
-    if not page_html:
-        return []
-
-    out: list[PhotoCandidate] = []
-    seen_imgs: set[str] = set()
+def _parse_1688_ldjson_products(page_html: str, default_url: str) -> list[dict[str, Any]]:
+    """Extract raw Product dicts from 1688 SSR application/ld+json ItemList blocks."""
+    items: list[dict[str, Any]] = []
     for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', page_html, re.S):
         try:
             obj = json.loads(block)
@@ -345,28 +346,174 @@ def fetch_1688_candidates(query: str) -> list[PhotoCandidate]:
                 continue
             for li in node.get("itemListElement") or []:
                 item = (li or {}).get("item") if isinstance(li, dict) else None
-                if not isinstance(item, dict):
-                    continue
-                img = normalize_url(str(item.get("image") or ""))
-                title = str(item.get("name") or "").strip()
-                offer_url = normalize_url(str(item.get("url") or url))
-                offers = item.get("offers") if isinstance(item.get("offers"), dict) else {}
-                price = str(offers.get("price") or "")
-                if not img.startswith("http") or img in seen_imgs or is_blocked_url(img):
-                    continue
-                # Avoid tiny resized thumbnails if present
-                img = re.sub(r"_\d+x\d+q?\d*\.jpg$", "", img) if "_!!".encode() not in img.encode() else img
-                seen_imgs.add(img)
-                out.append(
-                    PhotoCandidate(
-                        provider="1688",
-                        title=title,
-                        image_url=img,
-                        source_url=offer_url,
-                        query=query,
-                        price=price,
-                    )
-                )
+                if isinstance(item, dict):
+                    items.append(item)
+    return items
+
+
+def _parse_numeric_price(raw_price: Any) -> float | None:
+    if raw_price is None:
+        return None
+    s = str(raw_price).replace(",", "").replace("¥", "").replace("￥", "").strip()
+    if not s:
+        return None
+    m = re.search(r"\d+(?:\.\d+)?", s)
+    if not m:
+        return None
+    try:
+        val = float(m.group(0))
+    except ValueError:
+        return None
+    return val if val > 0 else None
+
+
+def _percentile(sorted_vals: list[float], pct: float) -> float | None:
+    if not sorted_vals:
+        return None
+    if len(sorted_vals) == 1:
+        return round(sorted_vals[0], 2)
+    pos = (len(sorted_vals) - 1) * pct
+    lo = int(pos)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    frac = pos - lo
+    return round(sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * frac, 2)
+
+
+def _query_match_tokens(query: str) -> list[str]:
+    tokens: list[str] = []
+    seen: set[str] = set()
+    for chunk in re.split(r"[\s·•、，,/（）()\[\]]+", query.strip()):
+        if not chunk:
+            continue
+        low = chunk.lower()
+        if len(low) == 2 and low not in STOP_TERMS and low not in seen:
+            tokens.append(low)
+            seen.add(low)
+        for m in re.findall(r"[a-z0-9]{2,}", low):
+            if m not in seen:
+                tokens.append(m)
+                seen.add(m)
+        for cn in re.findall(r"[\u4e00-\u9fff]{3,}", low):
+            for i in range(0, len(cn) - 1):
+                seg = cn[i : i + 2]
+                if seg not in STOP_TERMS and seg not in seen:
+                    tokens.append(seg)
+                    seen.add(seg)
+    return tokens
+
+
+def probe_1688_supply(query: str, timeout: int = 12) -> dict[str, Any]:
+    """
+    Zero-token 1688 wholesale supply probe reusing SSR application/ld+json.
+
+    Returns price distribution & relevance counts without raising on network or anti-bot errors.
+    """
+    fetched_at = datetime.now(CN_TZ).isoformat(timespec="seconds")
+    clean_query = str(query or "").strip()
+    empty_res: dict[str, Any] = {
+        "ok": False,
+        "query": clean_query,
+        "sampleCount": 0,
+        "matchedCount": 0,
+        "medianPrice": None,
+        "p25Price": None,
+        "p75Price": None,
+        "fetchedAt": fetched_at,
+    }
+    if not clean_query:
+        return empty_res
+
+    hx = gbk_hex_encode(clean_query)
+    if not hx:
+        return empty_res
+
+    url = f"https://www.1688.com/chanpin/-{hx}.html"
+    headers = {**BASE_HEADERS, "Referer": "https://www.1688.com/"}
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            page_html = resp.read().decode("utf-8", errors="ignore")
+    except Exception:
+        return empty_res
+
+    if not page_html or len(page_html) < 2000:
+        return empty_res
+    if "application/ld+json" not in page_html and SUPPLY_ANTI_BOT_RE.search(page_html):
+        return empty_res
+
+    raw_items = _parse_1688_ldjson_products(page_html, url)
+    if not raw_items:
+        return empty_res
+
+    q_tokens = _query_match_tokens(clean_query)
+    clean_prices: list[float] = []
+    matched_prices: list[float] = []
+    matched_count = 0
+
+    for item in raw_items:
+        title = str(item.get("name") or "").strip()
+        if not title or SUPPLY_JUNK_RE.search(title):
+            continue
+        offers = item.get("offers") if isinstance(item.get("offers"), dict) else {}
+        price = _parse_numeric_price(offers.get("price"))
+        if price is None:
+            price = _parse_numeric_price(offers.get("lowPrice"))
+        if price is None or price <= 0.3:
+            continue
+
+        clean_prices.append(price)
+        title_low = title.lower()
+        hits = sum(1 for tok in q_tokens if tok in title_low) if q_tokens else 1
+        needed = 1 if len(q_tokens) <= 2 else 2
+        if hits >= needed:
+            matched_count += 1
+            matched_prices.append(price)
+
+    price_pool = sorted(matched_prices if len(matched_prices) >= 3 else clean_prices)
+    return {
+        "ok": True,
+        "query": clean_query,
+        "sampleCount": len(raw_items),
+        "matchedCount": matched_count,
+        "medianPrice": _percentile(price_pool, 0.50),
+        "p25Price": _percentile(price_pool, 0.25),
+        "p75Price": _percentile(price_pool, 0.75),
+        "fetchedAt": fetched_at,
+    }
+
+
+def fetch_1688_candidates(query: str) -> list[PhotoCandidate]:
+    hx = gbk_hex_encode(query)
+    if not hx:
+        return []
+    url = f"https://www.1688.com/chanpin/-{hx}.html"
+    page_html = http_get_text(url, referer="https://www.1688.com/", timeout=12)
+    if not page_html:
+        return []
+
+    out: list[PhotoCandidate] = []
+    seen_imgs: set[str] = set()
+    for item in _parse_1688_ldjson_products(page_html, url):
+        img = normalize_url(str(item.get("image") or ""))
+        title = str(item.get("name") or "").strip()
+        offer_url = normalize_url(str(item.get("url") or url))
+        offers = item.get("offers") if isinstance(item.get("offers"), dict) else {}
+        price = str(offers.get("price") or "")
+        if not img.startswith("http") or img in seen_imgs or is_blocked_url(img):
+            continue
+        # Avoid tiny resized thumbnails if present
+        img = re.sub(r"_\d+x\d+q?\d*\.jpg$", "", img) if "_!!".encode() not in img.encode() else img
+        seen_imgs.add(img)
+        out.append(
+            PhotoCandidate(
+                provider="1688",
+                title=title,
+                image_url=img,
+                source_url=offer_url,
+                query=query,
+                price=price,
+            )
+        )
     return out
 
 

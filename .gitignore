@@ -4,5 +4,6 @@ dist
 *.tsbuildinfo
 scripts/raw_signals.json
 scripts/signals_compact.txt
+scripts/.supply_cache.json
 public/data/trends.prev.json
 *.log

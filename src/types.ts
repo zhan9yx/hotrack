@@ -53,6 +53,9 @@ export interface TrendProduct {
   platform: PlatformTarget;
   rating: number;
   heatScore: number;
+  selectionScore?: number;
+  hitAngle?: string;
+  selectionReasons?: string[];
   trendStage: TrendStage;
   sourceChannels: string[];
   sourceLinks?: SourceLink[];
@@ -106,21 +109,42 @@ export interface DailyMicroLesson {
   todayAction: string;
 }
 
+export type AcademyResourceCategory = 'official' | 'creator' | 'media' | 'tool';
+
 export interface AcademyResource {
   id: string;
+  category: AcademyResourceCategory;
   name: string;
-  type: '微信公众号' | '官方学习网站' | '免费工具' | '防骗官方号';
+  type: string;
   platform: '小红书' | '虾皮跨境' | '源头找货' | '防骗安全';
+  badge?: string;
   howToFind: string;
   url?: string;
+  searchHint?: string;
   whyGood: string;
   firstWatch: string;
+  freeNote?: string;
+}
+
+export interface SeasonPeak {
+  name: string;
+  daysUntil: number;
+  markets: string[];
+  phase: string;
+}
+
+export interface SelectionMethodInfo {
+  title: string;
+  summary: string;
+  factors: string[];
 }
 
 export interface TrendsPayload {
   updatedAt: string;
   seasonTheme: string;
   dailyDigest: string;
+  activeSeasonPeaks?: SeasonPeak[];
+  selectionMethod?: SelectionMethodInfo | string;
   exchangeRates?: Record<ShopeeMarketCode, number>;
   radarHighlights?: ChannelRadarItem[];
   dailyMicroLessons?: DailyMicroLesson[];

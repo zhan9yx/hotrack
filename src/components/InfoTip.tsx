@@ -35,6 +35,7 @@ export function InfoTip({
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<PopoverElement>(null);
+  const closedByPointerDownRef = useRef(false);
 
   const [open, setOpen] = useState(false);
   const [fallbackOpen, setFallbackOpen] = useState(false);
@@ -108,13 +109,24 @@ export function InfoTip({
 
   useEffect(() => {
     if (!open || !supportsPopover) return;
+    const isMobile = () => window.matchMedia('(max-width: 600px)').matches;
     const supportsAnchor =
       typeof CSS !== 'undefined' &&
       typeof CSS.supports === 'function' &&
       CSS.supports('position-area: block-start');
-    if (supportsAnchor) return;
 
-    const onReposition = () => positionFallback();
+    const onReposition = () => {
+      if (!isMobile() && triggerRef.current && popRef.current) {
+        const rect = triggerRef.current.getBoundingClientRect();
+        if (rect.top < 72 || rect.bottom > window.innerHeight - 12) {
+          popRef.current.hidePopover?.();
+          return;
+        }
+      }
+      if (!supportsAnchor) {
+        positionFallback();
+      }
+    };
     window.addEventListener('resize', onReposition);
     window.addEventListener('scroll', onReposition, { passive: true, capture: true });
     return () => {
@@ -153,11 +165,26 @@ export function InfoTip({
 
   const isExpanded = supportsPopover ? open : fallbackOpen;
 
+  const handlePointerDown = () => {
+    const pop = popRef.current;
+    closedByPointerDownRef.current = Boolean(
+      supportsPopover && pop && typeof pop.matches === 'function' && pop.matches(':popover-open'),
+    );
+  };
+
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     const pop = popRef.current;
     if (!supportsPopover || !pop || typeof pop.showPopover !== 'function') {
       setFallbackOpen((prev) => !prev);
+      return;
+    }
+
+    if (closedByPointerDownRef.current) {
+      closedByPointerDownRef.current = false;
+      if (pop.matches(':popover-open')) {
+        pop.hidePopover?.();
+      }
       return;
     }
 
@@ -178,6 +205,7 @@ export function InfoTip({
         aria-expanded={isExpanded}
         aria-controls={tipId}
         style={{ anchorName: anchorToken } as React.CSSProperties}
+        onPointerDown={handlePointerDown}
         onClick={handleClick}
       >
         <Info size={14} strokeWidth={2.2} aria-hidden="true" />

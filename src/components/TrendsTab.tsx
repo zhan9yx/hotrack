@@ -24,6 +24,19 @@ import {
   stopSpeaking,
 } from '../utils/helpers';
 import { CustomSelect } from './CustomSelect';
+import { InfoTip } from './InfoTip';
+
+const DEFAULT_SELECTION_METHOD = {
+  title: '选品推荐分怎么算',
+  summary: '满分 100 分，按 5 项公开信号并结合 1688 实时抽样与类目轮换综合评估，优先展示轻巧、好赚钱、踩对节令的款：',
+  factors: [
+    '需求热度 25 分',
+    '货源空间 20 分',
+    '定价倍率 25 分',
+    '轻小好发 15 分',
+    '节令节奏 15 分',
+  ],
+};
 
 interface TrendsTabProps {
   data: TrendsPayload;
@@ -111,29 +124,51 @@ export function TrendsTab({
     });
   }, [archiveIndex]);
 
+  const methodInfo = useMemo(() => {
+    const raw = data.selectionMethod;
+    if (raw && typeof raw === 'object' && Array.isArray(raw.factors)) {
+      return raw;
+    }
+    if (typeof raw === 'string' && raw.trim()) {
+      if (raw.includes('五维100分制')) {
+        return DEFAULT_SELECTION_METHOD;
+      }
+      return {
+        title: DEFAULT_SELECTION_METHOD.title,
+        summary: raw.trim(),
+        factors: [] as string[],
+      };
+    }
+    return DEFAULT_SELECTION_METHOD;
+  }, [data.selectionMethod]);
+  const seasonPeaks = data.activeSeasonPeaks ?? [];
+
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return data.products.filter((item) => {
-      if (category !== 'all' && item.category !== category) return false;
-      if (platform !== 'all') {
-        const matchPlatform =
-          item.platform === 'both' || item.platform === (platform as PlatformTarget);
-        if (!matchPlatform) return false;
-      }
-      if (q) {
-        const hay = [
-          item.name,
-          item.subCategory,
-          item.reason,
-          ...item.sourceChannels,
-          ...item.sourcingKeywords,
-        ]
-          .join(' ')
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
+    return data.products
+      .filter((item) => {
+        if (category !== 'all' && item.category !== category) return false;
+        if (platform !== 'all') {
+          const matchPlatform =
+            item.platform === 'both' || item.platform === (platform as PlatformTarget);
+          if (!matchPlatform) return false;
+        }
+        if (q) {
+          const hay = [
+            item.name,
+            item.subCategory,
+            item.reason,
+            item.hitAngle ?? '',
+            ...item.sourceChannels,
+            ...item.sourcingKeywords,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => (b.selectionScore ?? b.heatScore) - (a.selectionScore ?? a.heatScore));
   }, [data.products, category, platform, query]);
 
   const handleToggleSpeakDigest = () => {
@@ -142,9 +177,10 @@ export function TrendsTab({
       setSpeaking(false);
       return;
     }
-    const topThree = data.products
+    const topThree = [...data.products]
+      .sort((a, b) => (b.selectionScore ?? b.heatScore) - (a.selectionScore ?? a.heatScore))
       .slice(0, 3)
-      .map((p, idx) => `第${idx + 1}款，${p.name}，建议卖${p.suggestedPrice}元。`)
+      .map((p, idx) => `第${idx + 1}款，${p.name}，推荐${p.selectionScore ?? p.heatScore}分，建议卖${p.suggestedPrice}元。`)
       .join('');
     const ok = speakChinese(
       `好货风向标今日导读。${data.seasonTheme}。${data.dailyDigest}今天最值得先看的三款货是：${topThree}`,
@@ -271,6 +307,33 @@ export function TrendsTab({
         </div>
       </search>
 
+      <div className="season-peaks-bar" aria-label="近期备货节点与推荐分说明">
+        {seasonPeaks.length > 0 && (
+          <div className="season-peaks-list">
+            <span className="season-peaks-label">近期备货窗口：</span>
+            {seasonPeaks.map((peak) => (
+              <span
+                key={`${peak.name}-${peak.daysUntil}`}
+                className="season-peak-pill tabular"
+                title={peak.phase ? `${peak.name} · ${peak.phase}` : peak.name}
+              >
+                {peak.name} · {peak.daysUntil}天
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="season-method-trigger">
+          <span className="season-method-label">默认按推荐分排序</span>
+          <InfoTip
+            title={methodInfo.title}
+            content={methodInfo.summary}
+            example={methodInfo.factors.length > 0 ? methodInfo.factors.join(' · ') : undefined}
+            align="end"
+            className="season-method-tip"
+          />
+        </div>
+      </div>
+
       {filteredProducts.length === 0 ? (
         <div className="panel-surface">
           <h2 className="section-heading">当前条件下没有找到商品</h2>
@@ -312,13 +375,18 @@ export function TrendsTab({
                   </div>
 
                   <div className="card-body">
-                    <p className="card-meta-line tabular">
-                      <span>{item.subCategory}</span>
-                      {' · '}
-                      <span>{PLATFORM_LABELS[item.platform]}</span>
-                      {' · '}
-                      <span className="heat-strong">热度 {item.heatScore}</span>
-                    </p>
+                    <div className="card-meta-row">
+                      <p className="card-meta-line tabular">
+                        <span>{item.subCategory}</span>
+                        {' · '}
+                        <span>{PLATFORM_LABELS[item.platform]}</span>
+                        {' · '}
+                        <span className="heat-strong">
+                          推荐 {item.selectionScore ?? item.heatScore} 分
+                        </span>
+                      </p>
+                      {item.hitAngle && <span className="card-hit-angle">{item.hitAngle}</span>}
+                    </div>
 
                     <h3 className="card-title">{item.name}</h3>
 

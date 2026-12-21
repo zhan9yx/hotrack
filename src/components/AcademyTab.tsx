@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Copy, ExternalLink, Search, Volume2, VolumeX } from 'lucide-react';
 import {
+  CREATOR_READING_TIPS,
   CURATED_RESOURCES,
   DAILY_CHECKLIST_ITEMS,
   DEFAULT_MICRO_LESSONS,
@@ -10,11 +11,44 @@ import {
   XHS_LESSONS,
 } from '../data/academyData';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import type { DailyMicroLesson, LessonStep } from '../types';
+import type { AcademyResource, AcademyResourceCategory, DailyMicroLesson, LessonStep } from '../types';
 import { canSpeakChinese, copyToClipboard, speakChinese, stopSpeaking } from '../utils/helpers';
 
 type AcademySubTab = 'daily' | 'xhs' | 'shopee' | 'glossary' | 'safety';
-type ResourceFilter = '全部' | '小红书' | '虾皮跨境' | '源头找货' | '防骗安全';
+type ResourceFilter = 'all' | AcademyResourceCategory;
+
+const RESOURCE_FILTER_OPTIONS: Array<{ value: ResourceFilter; label: string }> = [
+  { value: 'all', label: '全部' },
+  { value: 'official', label: '官方通道' },
+  { value: 'creator', label: '实战博主与博客' },
+  { value: 'media', label: '跨境媒体与研报' },
+  { value: 'tool', label: '免费数据工具' },
+];
+
+function extractSearchTerm(res: AcademyResource): string {
+  const hintMatch = res.searchHint?.match(/「([^」]+)」/);
+  if (hintMatch?.[1]) return hintMatch[1];
+  return res.name.split('（')[0].replace(/[《》]/g, '').trim();
+}
+
+function getCopyActionMeta(res: AcademyResource): { label: string; toastPrefix: string } {
+  if (res.type.includes('小宇宙') || res.type.includes('播客')) {
+    return { label: '复制名称去小宇宙搜', toastPrefix: '打开小宇宙 App 粘贴搜索' };
+  }
+  if (res.searchHint?.includes('小程序')) {
+    return {
+      label: res.url ? '复制小程序名' : '复制名称去微信搜',
+      toastPrefix: '打开微信点搜索粘贴即可打开',
+    };
+  }
+  if (res.type.includes('公众号') || res.type.includes('官方号')) {
+    return {
+      label: res.url ? '复制公众号名' : '复制名称去微信搜',
+      toastPrefix: '打开微信点搜索粘贴即可关注',
+    };
+  }
+  return { label: '复制名称去搜索', toastPrefix: '粘贴即可搜索查找' };
+}
 
 interface AcademyTabProps {
   dailyMicroLessons?: DailyMicroLesson[];
@@ -23,7 +57,7 @@ interface AcademyTabProps {
 
 export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
   const [subTab, setSubTab] = useState<AcademySubTab>('daily');
-  const [resourceFilter, setResourceFilter] = useState<ResourceFilter>('全部');
+  const [resourceFilter, setResourceFilter] = useState<ResourceFilter>('all');
   const [completedIds, setCompletedIds] = useLocalStorage<string[]>('hotrack_done_lessons_v1', []);
   const todayKey = new Date().toISOString().slice(0, 10);
   const [dailyDone, setDailyDone] = useLocalStorage<Record<string, string[]>>(
@@ -34,16 +68,43 @@ export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [showAllMicro, setShowAllMicro] = useState(false);
 
-  const microLessons =
-    dailyMicroLessons && dailyMicroLessons.length > 0 ? dailyMicroLessons : DEFAULT_MICRO_LESSONS;
+  const microLessons = useMemo(() => {
+    const incoming = dailyMicroLessons ?? [];
+    const seenIds = new Set<string>();
+    const seenTitles = new Set<string>();
+    const merged: DailyMicroLesson[] = [];
+    for (const lesson of [...incoming, ...DEFAULT_MICRO_LESSONS]) {
+      const idKey = lesson.id.trim();
+      const titleKey = lesson.title.trim();
+      if (seenIds.has(idKey) || seenTitles.has(titleKey)) continue;
+      seenIds.add(idKey);
+      seenTitles.add(titleKey);
+      merged.push(lesson);
+    }
+    return merged;
+  }, [dailyMicroLessons]);
   const visibleMicroLessons = showAllMicro ? microLessons : microLessons.slice(0, 1);
 
   const completedSet = useMemo(() => new Set(completedIds), [completedIds]);
   const todayCheckedSet = useMemo(() => new Set(dailyDone[todayKey] ?? []), [dailyDone, todayKey]);
 
+  const resourceCounts = useMemo(() => {
+    const counts: Record<ResourceFilter, number> = {
+      all: CURATED_RESOURCES.length,
+      official: 0,
+      creator: 0,
+      media: 0,
+      tool: 0,
+    };
+    for (const r of CURATED_RESOURCES) {
+      counts[r.category] += 1;
+    }
+    return counts;
+  }, []);
+
   const filteredResources = useMemo(() => {
-    if (resourceFilter === '全部') return CURATED_RESOURCES;
-    return CURATED_RESOURCES.filter((r) => r.platform === resourceFilter);
+    if (resourceFilter === 'all') return CURATED_RESOURCES;
+    return CURATED_RESOURCES.filter((r) => r.category === resourceFilter);
   }, [resourceFilter]);
 
   const toggleLesson = (id: string) => {
@@ -84,10 +145,11 @@ export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
     );
   }, [glossaryQuery]);
 
-  const handleCopyResourceName = async (name: string) => {
-    const cleanName = name.split('（')[0];
+  const handleCopyResourceName = async (res: AcademyResource) => {
+    const cleanName = extractSearchTerm(res);
+    const meta = getCopyActionMeta(res);
     const ok = await copyToClipboard(cleanName);
-    onNotify(ok ? `已复制“${cleanName}”，打开微信点搜索粘贴即可关注` : '复制失败，请手动搜索');
+    onNotify(ok ? `已复制“${cleanName}”，${meta.toastPrefix}` : '复制失败，请手动搜索');
   };
 
   const renderLessons = (lessons: LessonStep[], heading: string, intro: string) => {
@@ -195,7 +257,7 @@ export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
         </div>
         <div className="masthead-meta">
           <strong>学习记录自动保存</strong>
-          <span>所有推荐公众号与课堂均 100% 免费官方渠道</span>
+          <span>严选官方通道、实战博主与免费工具，均无需付费购课</span>
         </div>
       </section>
 
@@ -319,64 +381,91 @@ export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
           </section>
 
           <section>
-            <h2 className="section-heading">严选官方免费学习渠道与公众号</h2>
+            <h2 className="section-heading">严选免费学习渠道与工具</h2>
             <p className="section-desc">
-              只收官方认证、完全免费的公众号与学习网站，绝不推荐任何收费卖课或代运营账号。
+              汇集官方免费课堂、实战博主与播客、跨境媒体研报及免费数据工具，共 {CURATED_RESOURCES.length} 个可靠入口；不收任何收费卖课或代运营推广。
             </p>
 
             <div className="filter-bar">
-              <div className="segmented-control" role="radiogroup" aria-label="按学习渠道方向筛选">
-                {(['全部', '小红书', '虾皮跨境', '源头找货', '防骗安全'] as const).map((tag) => (
-                  <label key={tag} className="segmented-option">
-                    <input
-                      type="radio"
-                      name="resource-filter"
-                      checked={resourceFilter === tag}
-                      onChange={() => setResourceFilter(tag)}
-                    />
-                    <span>{tag}</span>
-                  </label>
+              <div className="cs-category-pills" role="group" aria-label="按学习渠道类型筛选">
+                {RESOURCE_FILTER_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className="cs-pill tabular"
+                    aria-pressed={resourceFilter === opt.value}
+                    onClick={() => setResourceFilter(opt.value)}
+                  >
+                    {opt.label} ({resourceCounts[opt.value]})
+                  </button>
                 ))}
               </div>
             </div>
 
             <ul className="glossary-grid" role="list">
-              {filteredResources.map((res) => (
-                <li key={res.id} className="glossary-card">
-                  <p className="resource-meta">
-                    {res.platform} · {res.type}
-                  </p>
-                  <h3 className="glossary-term">{res.name}</h3>
-                  <p className="briefing-text">{res.whyGood}</p>
-                  <p className="field-hint">
-                    <strong>怎么找：</strong>
-                    {res.howToFind}
-                  </p>
-                  <p className="glossary-tip">关注后先看：{res.firstWatch}</p>
-                  <div className="sourcing-links-actions" style={{ marginBlockStart: '0.4rem' }}>
-                    {res.url && (
-                      <a
-                        className="inline-link-btn"
-                        href={res.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        打开官方网站
-                        <ExternalLink size={15} aria-hidden="true" />
-                      </a>
+              {filteredResources.map((res) => {
+                const copyMeta = getCopyActionMeta(res);
+                const showCopyBtn = !res.url || Boolean(res.searchHint);
+                return (
+                  <li key={res.id} className="glossary-card resource-card">
+                    <div className="resource-meta-row">
+                      <p className="resource-meta">
+                        {res.platform} · {res.type}
+                      </p>
+                      {res.badge && <span className="resource-badge">{res.badge}</span>}
+                    </div>
+                    <h3 className="glossary-term">{res.name}</h3>
+                    <p className="briefing-text">{res.whyGood}</p>
+                    <p className="field-hint">
+                      <strong>怎么找：</strong>
+                      {res.url ? res.howToFind : res.searchHint || res.howToFind}
+                    </p>
+                    {res.url && res.searchHint && (
+                      <p className="field-hint">{res.searchHint}</p>
                     )}
-                    <button
-                      type="button"
-                      className="inline-link-btn"
-                      onClick={() => handleCopyResourceName(res.name)}
-                    >
-                      <Copy size={15} aria-hidden="true" />
-                      复制名称去微信搜
-                    </button>
-                  </div>
-                </li>
-              ))}
+                    <p className="glossary-tip">关注后先看：{res.firstWatch}</p>
+                    {res.freeNote && <p className="resource-free-note">{res.freeNote}</p>}
+                    <div className="sourcing-links-actions" style={{ marginBlockStart: 'auto', paddingBlockStart: '0.35rem' }}>
+                      {res.url && (
+                        <a
+                          className="inline-link-btn is-primary-subtle"
+                          href={res.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          前往官网
+                          <ExternalLink size={15} aria-hidden="true" />
+                        </a>
+                      )}
+                      {showCopyBtn && (
+                        <button
+                          type="button"
+                          className="inline-link-btn"
+                          onClick={() => handleCopyResourceName(res)}
+                        >
+                          <Copy size={15} aria-hidden="true" />
+                          {copyMeta.label}
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
+
+            <details className="reading-safety-details">
+              <summary className="reading-safety-summary">
+                看博主与媒体时的 4 条避坑原则
+              </summary>
+              <ul className="reading-safety-list" role="list">
+                {CREATOR_READING_TIPS.map((tip) => (
+                  <li key={tip.title} className="reading-safety-item">
+                    <strong>{tip.title}</strong>
+                    <p>{tip.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </section>
         </div>
       )}

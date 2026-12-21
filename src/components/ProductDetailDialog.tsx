@@ -113,7 +113,7 @@ export function ProductDetailDialog({
       setSpeaking(false);
       return;
     }
-    const script = `${product.name}。${product.reason}。1688参考进价${product.costMin}到${product.costMax}元，建议卖${product.suggestedPrice}元。验货要点：${product.inspectionTip}。避坑提醒：${product.pitfallTip}`;
+    const script = `${product.name}。综合推荐${product.selectionScore ?? product.heatScore}分。${product.reason}。1688参考进价${product.costMin}到${product.costMax}元，建议卖${product.suggestedPrice}元。验货要点：${product.inspectionTip}。避坑提醒：${product.pitfallTip}`;
     if (speakChinese(script, () => setSpeaking(false))) {
       setSpeaking(true);
     }
@@ -185,7 +185,7 @@ export function ProductDetailDialog({
                   {' · '}
                   {PLATFORM_LABELS[product.platform]}
                   {' · '}
-                  热度 {product.heatScore}（{STAGE_LABELS[product.trendStage]}）
+                  推荐 {product.selectionScore ?? product.heatScore} 分（{STAGE_LABELS[product.trendStage]}）
                 </p>
                 <p>{product.reason}</p>
                 {product.overseasBuzz && (
@@ -225,6 +225,29 @@ export function ProductDetailDialog({
                 })()}
               </div>
             </div>
+
+            {product.selectionReasons && product.selectionReasons.length > 0 && (
+              <section className="detail-selection-box" aria-labelledby="detail-selection-heading">
+                <div className="detail-selection-head">
+                  <h2 id="detail-selection-heading" className="detail-selection-title">
+                    为什么推荐这款
+                  </h2>
+                  <div className="detail-selection-tags tabular">
+                    <span className="detail-score-badge">
+                      综合推荐 {product.selectionScore ?? product.heatScore} 分
+                    </span>
+                    {product.hitAngle && (
+                      <span className="card-hit-angle">{product.hitAngle}</span>
+                    )}
+                  </div>
+                </div>
+                <ul className="detail-selection-list">
+                  {product.selectionReasons.map((reason) => (
+                    <li key={reason}>{reason}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <dl className="detail-metrics tabular">
               <div>
