@@ -300,7 +300,7 @@ export function AcademyTab({ dailyMicroLessons, onNotify }: AcademyTabProps) {
           aria-selected={subTab === 'glossary'}
           onClick={() => setSubTab('glossary')}
         >
-          大白话词典（18 词）
+          大白话词典（{GLOSSARY_TERMS.length} 词）
         </button>
         <button
           type="button"

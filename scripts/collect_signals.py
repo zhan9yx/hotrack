@@ -220,7 +220,7 @@ def _classify_peak_phase(days_until: int, win_min: int, win_max: int) -> str:
     if days_until < win_min:
         return "冲刺收尾期"
     if days_until <= min(52, win_max):
-        return "提前备货期"
+        return "提前测款期"
     return "早鸟预热期"
 
 
@@ -280,14 +280,14 @@ def get_active_season_peaks(today: date | datetime | None = None) -> list[dict[s
                 "seaSeeds": list(spec["seaSeeds"]),
             })
 
-    phase_order = {"提前备货期": 0, "早鸟预热期": 1, "冲刺收尾期": 2, "尾声清仓期": 3}
+    phase_order = {"提前测款期": 0, "早鸟预热期": 1, "冲刺收尾期": 2, "尾声清仓期": 3}
     peaks.sort(key=lambda p: (phase_order.get(p["phase"], 9), p["daysUntil"]))
     return peaks
 
 
 def _dynamic_cn_seeds(active_peaks: list[dict[str, Any]], limit: int = 4) -> list[str]:
     seeds: list[str] = []
-    # Only inject seeds for stocking/early-bird peaks (skip fading <= 11d peaks)
+    # Only inject seeds for testing/early-bird peaks (skip fading <= 11d peaks)
     for peak in active_peaks:
         if peak["daysUntil"] <= 11:
             continue

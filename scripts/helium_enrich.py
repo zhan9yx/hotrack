@@ -333,6 +333,24 @@ def validate_product(item: dict) -> dict:
     if not item["sourcingKeywords"]:
         raise ValueError(f"Missing sourcingKeywords for {item['id']}")
 
+    if item.get("coreNoun"):
+        cn = clean_str(str(item["coreNoun"]))
+        if len(cn) > 10:
+            cn = cn[:10].strip()
+        if cn:
+            item["coreNoun"] = cn
+    else:
+        item.pop("coreNoun", None)
+
+    if isinstance(item.get("mustRejectNouns"), list):
+        rejects = [clean_str(str(x)) for x in item["mustRejectNouns"] if str(x).strip()][:3]
+        if rejects:
+            item["mustRejectNouns"] = rejects
+        else:
+            item.pop("mustRejectNouns", None)
+    else:
+        item.pop("mustRejectNouns", None)
+
     xhs = item.get("xhsTemplate") or {}
     item["xhsTemplate"] = {
         "title": clean_str(str(xhs["title"])),
@@ -481,6 +499,9 @@ def _match_offer_count_for_product(product: dict[str, Any], suggest_counts: dict
 
 
 def _build_probe_query(product: dict[str, Any]) -> str:
+    core_noun = str(product.get("coreNoun") or "").strip()
+    if core_noun:
+        return core_noun
     kws = [str(k).strip() for k in (product.get("sourcingKeywords") or []) if str(k).strip()]
     if kws:
         # Use concise primary query so 1688 returns a healthy sample of offers
@@ -524,6 +545,8 @@ def get_or_probe_supply(
             "query": query,
             "sampleCount": 0,
             "matchedCount": 0,
+            "dropshipHintCount": 0,
+            "priceConfidence": "low",
             "medianPrice": None,
             "p25Price": None,
             "p75Price": None,
@@ -603,7 +626,7 @@ def _format_slim_peaks(active_peaks: list[dict[str, Any]]) -> list[dict[str, Any
             "name": p["name"],
             "daysUntil": int(p["daysUntil"]),
             "markets": list(p.get("markets", [])),
-            "phase": str(p.get("phase", "")),
+            "phase": str(p.get("phase", "")).replace("提前备货期", "提前测款期"),
         }
         for p in active_peaks
     ]
@@ -716,6 +739,8 @@ def _score_1688_supply(product: dict[str, Any], supply_info: dict[str, Any] | No
     sample_count = int(info.get("sampleCount") or 0)
     matched_count = int(info.get("matchedCount") or 0)
     median_price = info.get("medianPrice")
+    price_confidence = str(info.get("priceConfidence") or ("low" if (probe_ok and matched_count < 3) else "medium"))
+    dropship_hints = int(info.get("dropshipHintCount") or 0)
     cost_min = float(product.get("costMin") or 0)
     cost_max = float(product.get("costMax") or max(cost_min, 1.0))
 
@@ -744,9 +769,9 @@ def _score_1688_supply(product: dict[str, Any], supply_info: dict[str, Any] | No
     else:
         density = 6
 
-    # Wholesale price sanity (10 pts)
+    # Wholesale price sanity (10 pts) — never mix low-confidence / unverified medians
     sane_median: float | None = None
-    if probe_ok and median_price is not None:
+    if probe_ok and median_price is not None and price_confidence != "low" and matched_count >= 3:
         mp = float(median_price)
         if cost_min * 0.7 <= mp <= cost_max * 1.2:
             price_pts = 10
@@ -762,11 +787,19 @@ def _score_1688_supply(product: dict[str, Any], supply_info: dict[str, Any] | No
         else:
             price_pts = 4
             note = f"1688低价样本多(¥{mp:.1f})防套路"
+    elif probe_ok and price_confidence == "low":
+        price_pts = 6
+        note = "1688有效样本偏少，中性计分"
     else:
         price_pts = 6
-        note = "供给密度健康" if density >= 7 else "需复核1688真实拿货价"
+        note = "供给密度健康" if density >= 7 else "需复核1688一件代发价"
 
-    return density + price_pts, note, sane_median
+    # Dropship readiness bonus (cap total supply dim at 20 pts)
+    dropship_bonus = 2 if dropship_hints >= 5 else (1 if dropship_hints >= 2 else 0)
+    if dropship_bonus > 0 and "代发" not in note:
+        note = f"{note}，支持代发"
+
+    return min(20, density + price_pts + dropship_bonus), note, sane_median
 
 
 def _build_hit_angle(meta: dict[str, Any]) -> str:
@@ -820,13 +853,13 @@ def _build_selection_reasons(meta: dict[str, Any]) -> list[str]:
         days = meta["peak_days"]
         pname = meta["peak_name"].split()[0]
         if days <= 11:
-            b1 = f"距{pname}仅{days}天，进入尾声慎追货"
+            b1 = f"距{pname}仅{days}天，尾声期慎测款"
         elif 20 <= days <= 55:
-            b1 = f"距{pname}{days}天，正处备货窗口"
+            b1 = f"距{pname}{days}天，正处上新测款期"
         elif days > 55:
             b1 = f"距{pname}{days}天，可早鸟测款"
         else:
-            b1 = f"距{pname}{days}天，宜小单快测"
+            b1 = f"距{pname}{days}天，支持1件代发先测款"
     elif meta["cn_gl_resonance"]:
         b1 = f"命中{meta['channel_count']}个渠道，国内海外共振"
     elif meta["channel_count"] >= 2:
@@ -847,7 +880,7 @@ def _build_selection_reasons(meta: dict[str, Any]) -> list[str]:
         b2 = f"当前毛利仅{margin}%，需压价或组双件"
     elif sane_med is not None:
         b2 = f"1688中位价¥{sane_med:.1f}，倍率{markup:.1f}x"
-    elif meta["probe_ok"] and meta["median_price"] is not None and meta["median_price"] > meta["cost_max"] * 1.5:
+    elif meta["probe_ok"] and meta.get("price_confidence") != "low" and meta["median_price"] is not None and meta["median_price"] > meta["cost_max"] * 1.5:
         b2 = f"1688均价¥{meta['median_price']:.1f}偏高，须先比价"
     else:
         b2 = f"成本均价¥{meta['ref_cost']:.1f}，倍率{markup:.1f}x毛利{margin}%"
@@ -992,6 +1025,8 @@ def compute_selection_score(
         "supply_score": dim2,
         "supply_note": supply_note,
         "probe_ok": bool((supply_info or {}).get("ok")),
+        "price_confidence": str((supply_info or {}).get("priceConfidence") or ("low" if (supply_info or {}).get("matchedCount", 0) < 3 else "medium")),
+        "dropship_hints": int((supply_info or {}).get("dropshipHintCount") or 0),
         "median_price": (supply_info or {}).get("medianPrice"),
         "sane_median": sane_median,
         "cost_max": cost_max,
@@ -1197,7 +1232,7 @@ def build_delta_prompt(compact_signals: str, existing: dict[str, Any], raw_signa
 1. `seasonTheme`（<=20字）、`dailyDigest`（2句干练导读，80-110字）。
 2. `radarHighlights`（4 条：2 domestic + 2 global，仅提炼消费选品动向，每条带 `sourceLinks`: 2-3 个真实 `https://` 链接，`label` 2-8 字）。
 3. `heatUpdates`: 字典，仅更新保留商品的新热度（60-99 整数）。
-4. `replaceProducts`: 输出 **3-6 款**高潜力轻小普货（无液体无电池<=250g优先，沿用被替换槽位 `id` 保持每类 8 款，优先补齐节日空缺并避开已扎堆细分），每款含完整字段（含 `sourceLinks`、`overseasBuzz`、台湾繁体 `titleTw`、`titleEn` 与逐词中文解释 `titleZhExplain` 及 `copyDrafts`）。非季节刚需款若评分无明显提升会被程序退回。
+4. `replaceProducts`: 输出 **3-6 款**高潜力轻小普货（无液体无电池<=250g优先，**支持一件代发先测款，禁囤货/备货诱导**；沿用被替换槽位 `id` 保持每类 8 款，优先补齐节日空缺并避开已扎堆细分），每款含完整字段（含 `coreNoun` 2-6字精准核心词、`mustRejectNouns` 0-3个易混淆排除词、`sourceLinks`、`overseasBuzz`、台湾繁体 `titleTw`、`titleEn` 与逐词中文解释 `titleZhExplain` 及 `copyDrafts`）。非季节刚需款若评分无明显提升会被程序退回。
 5. `newMicroLesson`: 新增 **1 篇**3 分钟微课（3 条实用干货 + 1 件今天能做的小事）。
 
 `copyDrafts` 规范：
@@ -1240,6 +1275,8 @@ JSON 结构：
       "costMin": 4.0, "costMax": 7.5, "suggestedPrice": 24.9,
       "profitMin": 12.0, "profitMax": 16.0, "marginPercent": 58,
       "weightGrams": 120, "dropshipFriendly": true,
+      "coreNoun": "2-6字核心品名",
+      "mustRejectNouns": ["易混词1"],
       "sourcingKeywords": ["关键词1","关键词2","关键词3"],
       "inspectionTip": "验货要点",
       "pitfallTip": "避坑提醒",

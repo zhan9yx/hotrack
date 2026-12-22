@@ -1,5 +1,6 @@
 import type {
   BasketStatus,
+  FulfillmentMode,
   PlatformTarget,
   ProductCategory,
   ShopeeMarketCode,
@@ -26,9 +27,11 @@ export const STAGE_LABELS: Record<TrendStage, string> = {
 
 export const BASKET_STATUS_LABELS: Record<BasketStatus, string> = {
   watching: '先收藏看看',
-  sourced: '已联系货源',
-  calculated: '已算好利润',
-  listed: '已上架开卖',
+  calculated: '已算清代发利润',
+  sourced: '已对接主厂（待拿样）',
+  sampled: '已买样自拍',
+  listed: '已上架无痕代发',
+  paused: '缺货 / 切换备厂',
 };
 
 export interface ShopeeMarketConfig {
@@ -155,6 +158,7 @@ export const SHOPEE_MARKETS: Record<ShopeeMarketCode, ShopeeMarketConfig> = {
 
 export interface PrecisionProfitInput {
   platform: 'xiaohongshu' | 'shopee';
+  fulfillmentMode?: FulfillmentMode; // Default 'dropship'
   shopeeMarket: ShopeeMarketCode;
   exchangeRates?: Partial<Record<ShopeeMarketCode, number>>;
   costPrice: number;
@@ -168,6 +172,8 @@ export interface PrecisionProfitInput {
   xhsUseShippingInsurance: boolean;
   xhsInsuranceCost: number;
   // Shopee-specific
+  forwarderLabelFee?: number; // Shopee dropship mode only; default 2.5 CNY/order
+  shopeeReturnLossRatio?: number; // Default 1.0 in dropship low-ticket cross-border mode; 0.5 optional for self/high-ticket
   shopeeNewStoreExemption: boolean; // First 3 months <=500 orders base commission waiver
   shopeeJoinFss: boolean; // For TW optional 6.5% FSS
   shopeeWithdrawalFeePercent: number; // Default 0.7% (LianLian)
@@ -178,6 +184,7 @@ export interface PrecisionProfitResult {
   platformFee: number;
   platformFeeRatePercent: number;
   withdrawalFee: number;
+  forwarderFee: number;
   slsHiddenFee: number;
   shippingTotal: number;
   returnExpectedLoss: number;
@@ -192,6 +199,8 @@ export interface PrecisionProfitResult {
   localCurrencyCode?: string;
   fxRate?: number;
   bundle2UnitProfit: number;
+  twoItemTotalProfit: number;
+  twoItemProfitPerUnit: number;
   verdictLevel: 'good' | 'tight' | 'loss';
   verdictTitle: string;
   verdictAdvice: string;
@@ -209,6 +218,7 @@ function roundPsychologicalLocal(amount: number, currency: string): number {
 }
 
 export function calculatePrecisionProfit(input: PrecisionProfitInput): PrecisionProfitResult {
+  const fulfillmentMode: FulfillmentMode = input.fulfillmentMode ?? 'dropship';
   const cost = Math.max(0, input.costPrice);
   const sell = Math.max(0.01, input.sellPrice);
   const weight = Math.max(10, input.weightGrams);
@@ -234,15 +244,27 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
 
     // 2-item bundle comparison (domestic shipping + pack barely increases!)
     const bundleSell = sell * 1.9;
-    const bundleCost = cost * 2 + domShip + pack * 1.2 + insurance + retRate * (domShip + pack + cost * 0.3) + bundleSell * commRate;
-    const bundle2UnitProfit = bundleSell - bundleCost;
+    const bundleCost =
+      cost * 2 +
+      domShip +
+      pack * 1.2 +
+      insurance +
+      retRate * (domShip + pack + cost * 0.3) +
+      bundleSell * commRate;
+    const twoItemTotalProfit = bundleSell - bundleCost;
+    const twoItemProfitPerUnit = twoItemTotalProfit / 2;
 
-    const { verdictLevel, verdictTitle, verdictAdvice } = buildVerdict(netProfit, marginPercent, 'xiaohongshu');
+    const { verdictLevel, verdictTitle, verdictAdvice } = buildVerdict(
+      netProfit,
+      marginPercent,
+      'xiaohongshu',
+    );
 
     return {
       platformFee: round2(platformFee),
       platformFeeRatePercent: round1(commRate * 100),
       withdrawalFee: 0,
+      forwarderFee: 0,
       slsHiddenFee: 0,
       shippingTotal: round2(shippingTotal),
       returnExpectedLoss: round2(returnExpectedLoss),
@@ -251,7 +273,9 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
       marginPercent: round1(marginPercent),
       breakEvenPrice: round2(breakEvenPrice),
       recommendedPriceFor10Profit: round2(recommendedPriceFor10Profit),
-      bundle2UnitProfit: round2(bundle2UnitProfit),
+      bundle2UnitProfit: round2(twoItemTotalProfit),
+      twoItemTotalProfit: round2(twoItemTotalProfit),
+      twoItemProfitPerUnit: round2(twoItemProfitPerUnit),
       verdictLevel,
       verdictTitle,
       verdictAdvice,
@@ -270,7 +294,8 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
       : 0;
   const withdrawalRate = Math.max(0, input.shopeeWithdrawalFeePercent / 100);
 
-  const percentFeeTotalRate = activeCommRate + market.transactionFeeRate + market.techSupportFeeRate + activeFssRate;
+  const percentFeeTotalRate =
+    activeCommRate + market.transactionFeeRate + market.techSupportFeeRate + activeFssRate;
   const fixedInfraCny = market.fixedFeeLocal / fxRate;
 
   const autoSlsCny = market.estimateSlsHiddenCny(weight, fxRate);
@@ -279,10 +304,17 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
       ? Math.max(0, input.shopeeManualSlsOverride)
       : autoSlsCny;
 
+  const forwarderFee =
+    fulfillmentMode === 'dropship' ? Math.max(0, input.forwarderLabelFee ?? 2.5) : 0;
+  const lossRatio = Math.min(
+    1,
+    Math.max(0, input.shopeeReturnLossRatio ?? (fulfillmentMode === 'dropship' ? 1.0 : 0.5)),
+  );
+
   const platformFee = sell * percentFeeTotalRate + fixedInfraCny;
   const withdrawalFee = sell * (1 - percentFeeTotalRate) * withdrawalRate;
-  const shippingTotal = domShip + pack + slsHiddenFee;
-  const returnExpectedLoss = retRate * (cost * 0.5 + domShip + pack);
+  const shippingTotal = domShip + forwarderFee + pack + slsHiddenFee;
+  const returnExpectedLoss = retRate * (cost * lossRatio + domShip + forwarderFee + pack);
   const fixedCosts = cost + shippingTotal + fixedInfraCny + returnExpectedLoss;
   const totalCost = cost + shippingTotal + platformFee + withdrawalFee + returnExpectedLoss;
   const netProfit = sell - totalCost;
@@ -292,14 +324,25 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
   const breakEvenPrice = fixedCosts / effectiveKeepRatio;
   const recommendedPriceFor10Profit = (fixedCosts + 10) / effectiveKeepRatio;
 
-  // 2-item bundle comparison (domestic forwarder fee & fixed infra fee shared across 2 pieces!)
+  // 2-item bundle comparison (same factory shares 1x domesticShipping + 1x forwarderLabelFee + fixed infra!)
   const bundleSell = sell * 1.92;
   const bundleSls = market.estimateSlsHiddenCny(weight * 1.9, fxRate);
-  const bundleFixed = cost * 2 + domShip + pack * 1.2 + bundleSls + fixedInfraCny + retRate * (cost + domShip);
-  const bundle2UnitProfit = bundleSell * effectiveKeepRatio - bundleFixed;
+  const bundleFixed =
+    cost * 2 +
+    domShip +
+    forwarderFee +
+    pack * 1.2 +
+    bundleSls +
+    fixedInfraCny +
+    retRate * (cost * 2 * lossRatio + domShip + forwarderFee + pack * 1.2);
+  const twoItemTotalProfit = bundleSell * effectiveKeepRatio - bundleFixed;
+  const twoItemProfitPerUnit = twoItemTotalProfit / 2;
 
   const localSellPrice = round2(sell * fxRate);
-  const localRecommendedPrice = roundPsychologicalLocal(recommendedPriceFor10Profit * fxRate, market.currency);
+  const localRecommendedPrice = roundPsychologicalLocal(
+    recommendedPriceFor10Profit * fxRate,
+    market.currency,
+  );
 
   const { verdictLevel, verdictTitle, verdictAdvice } = buildVerdict(
     netProfit,
@@ -312,6 +355,7 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
     platformFee: round2(platformFee),
     platformFeeRatePercent: round1(percentFeeTotalRate * 100),
     withdrawalFee: round2(withdrawalFee),
+    forwarderFee: round2(forwarderFee),
     slsHiddenFee: round2(slsHiddenFee),
     shippingTotal: round2(shippingTotal),
     returnExpectedLoss: round2(returnExpectedLoss),
@@ -325,7 +369,9 @@ export function calculatePrecisionProfit(input: PrecisionProfitInput): Precision
     localCurrencySymbol: market.currencySymbol,
     localCurrencyCode: market.currency,
     fxRate: round2(fxRate),
-    bundle2UnitProfit: round2(bundle2UnitProfit),
+    bundle2UnitProfit: round2(twoItemTotalProfit),
+    twoItemTotalProfit: round2(twoItemTotalProfit),
+    twoItemProfitPerUnit: round2(twoItemProfitPerUnit),
     verdictLevel,
     verdictTitle,
     verdictAdvice,
@@ -360,7 +406,7 @@ function buildVerdict(
     verdictLevel: 'good' as const,
     verdictTitle: '利润健康，适合新手上架',
     verdictAdvice:
-      '已经把最新平台抽成、运费和偶发退货都扣干净了，这笔净利润能稳稳落袋，可以先拿样试卖。',
+      '已经把最新平台抽成、运费和偶发退货都扣干净了，这笔净利润能稳稳落袋，先核对无痕代发与 24h 发货，买 1 件样品自拍后再上架测款。',
   };
 }
 

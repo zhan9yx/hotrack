@@ -265,7 +265,7 @@ export function ProductDetailDialog({
               <div>
                 <dt>单件克重与代发</dt>
                 <dd>
-                  约 {product.weightGrams} 克 · {product.dropshipFriendly ? '支持一件代发' : '建议小批拿货'}
+                  约 {product.weightGrams} 克 · {product.dropshipFriendly ? '支持一件代发' : '需先确认支持 1 件代发'}
                 </dd>
               </div>
             </dl>

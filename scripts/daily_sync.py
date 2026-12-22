@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = ROOT / "scripts"
 TRENDS_PATH = ROOT / "public" / "data" / "trends.json"
+IMG_DIR = ROOT / "public" / "images" / "products"
+SIDECAR_PATH = IMG_DIR / ".image_sources.json"
 CN_TZ = timezone(timedelta(hours=8))
 
 sys.path.insert(0, str(SCRIPTS_DIR))
@@ -39,6 +41,40 @@ def log(msg: str) -> None:
 
 def run_step(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=ROOT, check=check)
+
+
+def verify_photo_integrity(
+    trends_path: Path = TRENDS_PATH,
+    img_dir: Path = IMG_DIR,
+    sidecar_path: Path = SIDECAR_PATH,
+) -> list[str]:
+    """Verify every product in trends.json has an existing .jpg and matching sidecar verifiedName."""
+    errors: list[str] = []
+    if not trends_path.exists():
+        return [f"missing trends file: {trends_path}"]
+    payload = json.loads(trends_path.read_text(encoding="utf-8"))
+    sidecar: dict[str, dict] = (
+        json.loads(sidecar_path.read_text(encoding="utf-8"))
+        if sidecar_path.exists()
+        else {}
+    )
+    for prod in payload.get("products", []):
+        pid = str(prod.get("id") or "")
+        pname = str(prod.get("name") or "")
+        if not pid or not pname:
+            errors.append(f"product missing id/name: {prod}")
+            continue
+        img_path = img_dir / f"{pid}.jpg"
+        entry = sidecar.get(pid) or {}
+        if not img_path.exists() or img_path.stat().st_size < 6000:
+            errors.append(f"{pid}: missing or tiny image ({img_path.name})")
+        if entry.get("verifiedName") != pname:
+            errors.append(
+                f"{pid}: sidecar verifiedName mismatch (got {entry.get('verifiedName')!r}, expected {pname!r})"
+            )
+        if entry.get("imageConfidence") == "flagged":
+            errors.append(f"{pid}: photo flagged as low-confidence/unmatched ({pname})")
+    return errors
 
 
 def main() -> None:
@@ -63,14 +99,27 @@ def main() -> None:
             log("[warn] Helium Delta 调用异常，降级为 --signals-only 同步最新汇率与节令...")
             run_step([sys.executable, str(SCRIPTS_DIR / "helium_enrich.py"), "--signals-only"])
 
-    log("3/5 为新增/更名商品抓取 0-Token 1688 真实参考图（跳过已有图片）...")
+    log("3/5 为新增/更名商品抓取 0-Token 1688 真实参考图（仅 trends.json，跳过已有验证图片）...")
     before_mtime = TRENDS_PATH.stat().st_mtime if TRENDS_PATH.exists() else 0
-    run_step([sys.executable, str(SCRIPTS_DIR / "fetch_real_photos.py")], check=False)
+    fetch_res = run_step(
+        [sys.executable, str(SCRIPTS_DIR / "fetch_real_photos.py"), "--no-archive"],
+        check=False,
+    )
+    if fetch_res.returncode != 0:
+        log(f"[warn] fetch_real_photos.py 返回码={fetch_res.returncode}，存在待人工复核的标记图片。")
     after_mtime = TRENDS_PATH.stat().st_mtime if TRENDS_PATH.exists() else 0
     if after_mtime > before_mtime and TRENDS_PATH.exists():
         # Re-save today's archive snapshot so updated image / imageSourceUrl match exactly
         payload = json.loads(TRENDS_PATH.read_text(encoding="utf-8"))
         update_archive(payload)
+
+    integrity_errors = verify_photo_integrity()
+    if integrity_errors:
+        log(f"[ALERT] 图片完整性校验未通过（{len(integrity_errors)} 项）：")
+        for err in integrity_errors:
+            log(f"  - {err}")
+        raise SystemExit(1)
+    log("[ok] 图片完整性校验通过：24 款商品图片均存在且 sidecar verifiedName 与商品名称一致。")
 
     log("4/5 免重建镜像同步 public/data 与 public/images/products 到 docs/...")
     sync_public_to_docs()

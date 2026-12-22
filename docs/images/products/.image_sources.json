@@ -11,35 +11,52 @@
     "score": 21.5,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "免打孔壁挂式锅盖调料窄缝收纳架（碳钢粘贴款）",
+    "sha256": "11d8c3ecdf17ec9bae43cae1fb3c7db8ce8e3e41122cdd5d2744d58fba7d4915",
+    "imageConfidence": "high"
   },
   "home-7": {
     "name": "多功能V型硬毛缝隙清洁刷（3支组合装·浴室窗槽）",
+    "verifiedName": "多功能V型硬毛缝隙清洁刷（3支组合装·浴室窗槽）",
+    "coreNoun": "V型缝隙清洁刷",
     "image": "./images/products/home-7.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01cCunkK1dPTaJ9pwtH_!!2218620533728-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/917131012304.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01XFnFJs1sdsLsjTyDW_!!2219408625790-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/1037256470125.html",
     "provider": "1688",
-    "offerTitle": "◇长条清洁缝隙刷地刷子浴室卫生间瓷砖死角灰尘清洁凹槽小刷硬毛",
-    "offerPrice": "0.2",
-    "query": "V型硬毛 缝隙清洁刷 3支装",
-    "score": 10.1,
+    "imageMatchTitle": "V型缝隙刷家用多功能死角清洁刷卫生间瓷砖地缝刷厨房水槽硬毛刷",
+    "offerTitle": "V型缝隙刷家用多功能死角清洁刷卫生间瓷砖地缝刷厨房水槽硬毛刷",
+    "offerPrice": "3.1",
+    "query": "V型缝隙清洁刷",
+    "textScore": 30.0,
+    "qualityBonus": 2.5,
+    "score": 32.5,
+    "imageConfidence": "high",
+    "sha256": "5d397055a7bcd4a644c2181e324926649444b8862a32142e8b83901c71c36ae7",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:28"
+    "updatedAt": "2026-12-22 10:18"
   },
   "home-8": {
-    "name": "冬季加厚铝箔手提保温饭盒袋（防水牛津布款）",
+    "name": "PP双槽花边包饺子压模夹（免手捏·2只装）",
+    "verifiedName": "PP双槽花边包饺子压模夹（免手捏·2只装）",
+    "coreNoun": "包饺子器 压模",
     "image": "./images/products/home-8.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01gik2601vIkr04iM2f_!!2216518066150-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/913694110367.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01H7YVzU2CfVqYetjXZ_!!1037868501-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/744876034939.html",
     "provider": "1688",
-    "offerTitle": "保温饭盒袋便当手提包学生带饭防水防油上班族装餐包加厚铝箔袋子",
-    "offerPrice": "2.5",
-    "query": "加厚铝箔 保温饭盒袋 手提",
-    "score": 23.5,
+    "imageMatchTitle": "创意手动包饺子器 家用厨房快速包饺子塑料模具 三个装套餐批发",
+    "offerTitle": "创意手动包饺子器 家用厨房快速包饺子塑料模具 三个装套餐批发",
+    "offerPrice": "1.6",
+    "query": "包饺子器 压模",
+    "textScore": 16.0,
+    "qualityBonus": 2.5,
+    "score": 18.5,
+    "imageConfidence": "high",
+    "sha256": "ad4a5f44dbd1a7d4b8d61dc8fe7ac8d43120aa6d315d20b261f80b9367a5ef36",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 19:03"
+    "updatedAt": "2026-12-22 10:16"
   },
   "xiaohongshu-6": {
     "name": "小红书同款云朵分隔手提化妆包（防泼水PU通勤款）",
@@ -53,7 +70,10 @@
     "score": 25.9,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "小红书同款云朵分隔手提化妆包（防泼水PU通勤款）",
+    "sha256": "f38aa55bc75fc9f2176b797dabf031c9947f77f81482deb57a99f6be8da517ff",
+    "imageConfidence": "high"
   },
   "xiaohongshu-7": {
     "name": "小红书同款多格透明窗口大容量笔袋（奶油布艺收纳款）",
@@ -67,21 +87,31 @@
     "score": 17.6,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "小红书同款多格透明窗口大容量笔袋（奶油布艺收纳款）",
+    "sha256": "84adc71696931dbb6f735634e1e83eb0a0b902a3c3435bf99a6ea21ccd6ef4cf",
+    "imageConfidence": "high"
   },
   "xiaohongshu-8": {
-    "name": "冬季毛绒记忆棉鼠标腕托（奶油治愈护腕款）",
+    "name": "复古胶卷风PU挂绳零钱卡包（多卡位拉链款）",
+    "verifiedName": "复古胶卷风PU挂绳零钱卡包（多卡位拉链款）",
+    "coreNoun": "复古零钱卡包",
     "image": "./images/products/xiaohongshu-8.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01i6uCkvuoGFG2R3rs_!!1002348468-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/1073716064043.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01zHz5PW1fxUHK1JDQL_!!2216965174073-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/991412050614.html",
     "provider": "1688",
-    "offerTitle": "磁吸护腕垫记忆棉鼠标垫皮革鼠标垫办公麂皮绒底舒适办公跨境热卖",
-    "offerPrice": "27",
-    "query": "毛绒记忆棉 鼠标腕托 护腕垫",
-    "score": 15.6,
+    "imageMatchTitle": "外贸男士复古挂脖收纳包零钱卡包带钥匙圈新款软皮零钱包现货批发",
+    "offerTitle": "外贸男士复古挂脖收纳包零钱卡包带钥匙圈新款软皮零钱包现货批发",
+    "offerPrice": "5.4",
+    "query": "复古零钱卡包",
+    "textScore": 26.5,
+    "qualityBonus": 2.5,
+    "score": 29.0,
+    "imageConfidence": "high",
+    "sha256": "72625d4328ca410dbfac1039c04e671dea9b4f6c3dad9372597bad1d92b008d9",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 19:03"
+    "updatedAt": "2026-12-22 10:16"
   },
   "shopee-6": {
     "name": "不锈钢省力手动开罐器（圆润防割手旋钮款）",
@@ -95,7 +125,10 @@
     "score": 11.3,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "不锈钢省力手动开罐器（圆润防割手旋钮款）",
+    "sha256": "fdf696b4723825af7d65189c101bc390f9b1294f2ab534baac4e97a98ebd244e",
+    "imageConfidence": "high"
   },
   "shopee-7": {
     "name": "可裁剪抽屉自由分隔收纳格（PP卡扣组合·6片装）",
@@ -109,7 +142,10 @@
     "score": 15.3,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "可裁剪抽屉自由分隔收纳格（PP卡扣组合·6片装）",
+    "sha256": "eacf5cded3eb18f75d42e8bc158d4bb10494896a259e2601af4cc0cf912fe47c",
+    "imageConfidence": "high"
   },
   "shopee-8": {
     "name": "免洗剂纳米去污魔力擦套装（高密度干态海绵·20片装）",
@@ -123,21 +159,31 @@
     "score": 23.5,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "免洗剂纳米去污魔力擦套装（高密度干态海绵·20片装）",
+    "sha256": "6e51df5479b660c71dc4275988cc74b9ae22dbffef193bca1b379bbd6ac8a381",
+    "imageConfidence": "high"
   },
   "home-1": {
-    "name": "门缝挡风密封条（皮革发泡棉·2根装）",
+    "name": "可折叠镂空桌面橱柜收纳筐（PP卡扣·2个装）",
+    "verifiedName": "可折叠镂空桌面橱柜收纳筐（PP卡扣·2个装）",
+    "coreNoun": "折叠收纳筐",
     "image": "./images/products/home-1.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01QSbUBA1W3IoOfJFRQ_!!2211899562732-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/677853795787.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01wSJLB61xaH1M3EXMH_!!2215701836459-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/1046569996316.html",
     "provider": "1688",
-    "offerTitle": "门缝密封条门底缝隙密封条房门隔音挡风免粘贴门底条防水防风门贴",
-    "offerPrice": "3.6",
-    "query": "门缝挡风密封条 免粘贴",
-    "score": 20.8,
+    "imageMatchTitle": "卧室衣柜收纳筐衣服裤子折叠收纳篮塑料白色分隔式衣橱收纳箱批发",
+    "offerTitle": "卧室衣柜收纳筐衣服裤子折叠收纳篮塑料白色分隔式衣橱收纳箱批发",
+    "offerPrice": "8",
+    "query": "折叠收纳筐",
+    "textScore": 27.5,
+    "qualityBonus": 2.5,
+    "score": 30.0,
+    "imageConfidence": "high",
+    "sha256": "9fba8addc79c269527a64e80fd6a58bb3694841c45529d97a20ae5646b631ab4",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 19:03"
+    "updatedAt": "2026-12-22 10:16"
   },
   "home-2": {
     "name": "加厚PET透明冰箱分类收纳盒（带沥水篮·2个中号装）",
@@ -151,7 +197,10 @@
     "score": 16.8,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "加厚PET透明冰箱分类收纳盒（带沥水篮·2个中号装）",
+    "sha256": "331308a05c857f33553177a793c108e7968528098b3c389aca562a7b9ce3de1e",
+    "imageConfidence": "high"
   },
   "home-3": {
     "name": "2027羊年植绒立体福字静电窗花套装（免胶款）",
@@ -165,7 +214,10 @@
     "score": 30.5,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "2027羊年植绒立体福字静电窗花套装（免胶款）",
+    "sha256": "edc0160d1d8ee76790a8bf40eaf414d7dabe22178c7c67500aa350c87b979105",
+    "imageConfidence": "high"
   },
   "home-4": {
     "name": "硅胶防滑窄缝锅盖收纳垫（台面沥水防油款）",
@@ -179,7 +231,10 @@
     "score": 21.2,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "硅胶防滑窄缝锅盖收纳垫（台面沥水防油款）",
+    "sha256": "2d53ecc020443d5f6926dd88f1eabf04bf98cbdcd0dec9d579e4f8c1bdcf1f0c",
+    "imageConfidence": "high"
   },
   "home-5": {
     "name": "加厚防滑羊羔绒保暖护膝（弹性均码·1双装）",
@@ -193,49 +248,73 @@
     "score": 20.4,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "加厚防滑羊羔绒保暖护膝（弹性均码·1双装）",
+    "sha256": "948a511c615b72d4e85b046c34b2ab95be796f627a7bf8e0c4fd8a22eed713df",
+    "imageConfidence": "high"
   },
   "xiaohongshu-1": {
     "name": "2027羊年原创风桌面撕撕乐日历（木座金句款）",
+    "verifiedName": "2027羊年原创风桌面撕撕乐日历（木座金句款）",
+    "coreNoun": "桌面手撕日历",
     "image": "./images/products/xiaohongshu-1.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN019S3bH61bu2s52fjJm_!!2856343524-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/982423756554.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN019ISaUTgFM2H1chua_!!2215513580805-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/1078093870178.html",
     "provider": "1688",
-    "offerTitle": "月历桌面摆件木架底座创意时尚封面卡通元素羊年2027台历定制礼品",
-    "offerPrice": "0.98",
-    "query": "2027羊年 手撕日历 木座",
-    "score": 12.6,
+    "imageMatchTitle": "2027夸夸鸭桌面台历一天一页治愈解压励志手撕日历365天礼品摆件",
+    "offerTitle": "2027夸夸鸭桌面台历一天一页治愈解压励志手撕日历365天礼品摆件",
+    "offerPrice": "19.8",
+    "query": "桌面手撕日历",
+    "textScore": 35.5,
+    "qualityBonus": 2.5,
+    "score": 38.0,
+    "imageConfidence": "high",
+    "sha256": "d3058ab47b65dd5a3836d5ce0278a9c11f30fb6eddd3cfac82ed22cbb916908f",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-22 10:19"
   },
   "xiaohongshu-2": {
     "name": "2027羊年软萌毛绒挂件钥匙扣（福袋新年款）",
+    "verifiedName": "2027羊年软萌毛绒挂件钥匙扣（福袋新年款）",
+    "coreNoun": "2027羊年毛绒挂件",
     "image": "./images/products/xiaohongshu-2.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01rSoqvl29XmD3vm7dS_!!2206957168078-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/898352373722.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01WLt4Y39IeOE1chua_!!4070461154-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/1087710412790.html",
     "provider": "1688",
-    "offerTitle": "2027羊年吉祥物毛绒挂件羊了个羊肖恩羊公仔钥匙扣书包挂饰礼品",
-    "offerPrice": "3.2",
-    "query": "2027羊年 毛绒挂件 钥匙扣",
-    "score": 31.5,
+    "imageMatchTitle": "毛绒小羊挂件钥匙扣2027羊年成品钩织冰淇淋公仔包包挂饰年会礼品",
+    "offerTitle": "毛绒小羊挂件钥匙扣2027羊年成品钩织冰淇淋公仔包包挂饰年会礼品",
+    "offerPrice": "6.95",
+    "query": "2027羊年毛绒挂件",
+    "textScore": 42.5,
+    "qualityBonus": 2.5,
+    "score": 45.0,
+    "imageConfidence": "high",
+    "sha256": "1a213878a15e60f8c8ca949b12c832ef8bb56d586c2f66d7deadc7e6da580a24",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-22 10:27"
   },
   "xiaohongshu-3": {
     "name": "年末聚会丝绒珍珠抓夹发饰套装（酒红/奶白2件装）",
+    "verifiedName": "年末聚会丝绒珍珠抓夹发饰套装（酒红/奶白2件装）",
+    "coreNoun": "丝绒抓夹",
     "image": "./images/products/xiaohongshu-3.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01kkDVNI1slCf4ptwDr_!!2211278465806-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/992059311625.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN0159PaGb1VvypSh7aVj_!!2218838272716-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/1008409449216.html",
     "provider": "1688",
-    "offerTitle": "法式复古珍珠丝绒蝴蝶结发夹少女酒红色高级感宴会头饰发饰套装",
-    "offerPrice": "2.5",
-    "query": "丝绒珍珠抓夹 发饰套装",
-    "score": 12.1,
+    "imageMatchTitle": "秋冬复古丝绒褶皱丸子头抓夹蓬松马尾夹发饰后脑勺百搭半扎发发夹",
+    "offerTitle": "秋冬复古丝绒褶皱丸子头抓夹蓬松马尾夹发饰后脑勺百搭半扎发发夹",
+    "offerPrice": "9.57",
+    "query": "丝绒抓夹",
+    "textScore": 22.0,
+    "qualityBonus": 2.5,
+    "score": 24.5,
+    "imageConfidence": "high",
+    "sha256": "d65bf220567d18c117533c4ecf340d43b17f464f24d616170fe2917e7f562efc",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-22 10:19"
   },
   "xiaohongshu-4": {
     "name": "羊羔绒迷你手提奶茶收纳包（防泼水通勤款）",
@@ -249,21 +328,31 @@
     "score": 16.4,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "羊羔绒迷你手提奶茶收纳包（防泼水通勤款）",
+    "sha256": "fe54ea6c2ef0a77a381adf909b967efaf8ff8351df10ff04d8c812fbd538cbfb",
+    "imageConfidence": "high"
   },
   "xiaohongshu-5": {
     "name": "猫咪小型犬羊羔绒保暖斗篷披风（新年红/奶白魔术贴款）",
+    "verifiedName": "猫咪小型犬羊羔绒保暖斗篷披风（新年红/奶白魔术贴款）",
+    "coreNoun": "猫咪保暖斗篷",
     "image": "./images/products/xiaohongshu-5.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01txXDI92935nZoma6A_!!3497618011-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/761833726746.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN016oBypb1ODMi6oZK01_!!2745801671-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/741651024468.html",
     "provider": "1688",
-    "offerTitle": "宠物冬天衣服中大型犬帅气狗披风加厚羊羔绒防寒保暖狗狗衣服现货",
-    "offerPrice": "31",
-    "query": "宠物保暖斗篷 羊羔绒",
-    "score": 16.8,
+    "imageMatchTitle": "三个月布偶猫毛毯冬天宠物斗篷披风可爱草莓图案猫咪保暖睡袍睡衣",
+    "offerTitle": "三个月布偶猫毛毯冬天宠物斗篷披风可爱草莓图案猫咪保暖睡袍睡衣",
+    "offerPrice": "13",
+    "query": "猫咪保暖斗篷",
+    "textScore": 33.0,
+    "qualityBonus": 2.5,
+    "score": 35.5,
+    "imageConfidence": "high",
+    "sha256": "de46515d6c6aa2662fd398652e9a31e5bfaf3de4049c1b730170f250a72d6016",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-22 10:16"
   },
   "shopee-1": {
     "name": "不锈钢旋转蔬果削皮器（带护手挖芽口·2色可选）",
@@ -277,7 +366,10 @@
     "score": 18.8,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "不锈钢旋转蔬果削皮器（带护手挖芽口·2色可选）",
+    "sha256": "94235c0839eafeb14a23a52f07acf53294439b8ae12401505fe9671ce57a43fc",
+    "imageConfidence": "high"
   },
   "shopee-2": {
     "name": "空气炸锅耐高温立体硅胶烤盘（20cm标准碗形）",
@@ -291,7 +383,10 @@
     "score": 23.5,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "空气炸锅耐高温立体硅胶烤盘（20cm标准碗形）",
+    "sha256": "8c4c490f935d9916ab1a65349c8d5bf816452f48602546ffa5af356d53bce559",
+    "imageConfidence": "high"
   },
   "shopee-3": {
     "name": "非乳胶亲水气垫粉扑套装（6枚装带便携收纳盒）",
@@ -305,21 +400,31 @@
     "score": 23.3,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:25"
+    "updatedAt": "2026-12-21 18:25",
+    "verifiedName": "非乳胶亲水气垫粉扑套装（6枚装带便携收纳盒）",
+    "sha256": "79239674e8ad374064fa4cfd2a9846f8b1171755d07274e21991f401086dd7be",
+    "imageConfidence": "high"
   },
   "shopee-4": {
-    "name": "自粘式空气刘海卷发筒组合（6个装+无痕鸭嘴夹）",
+    "name": "超细纤维双扣速干干发帽（细软发友好·2条装）",
+    "verifiedName": "超细纤维双扣速干干发帽（细软发友好·2条装）",
+    "coreNoun": "双扣干发帽",
     "image": "./images/products/shopee-4.jpg",
-    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN014eAaT21XuGGSJeUDF_!!2212639912983-0-cib.jpg",
-    "imageSourceUrl": "https://detail.1688.com/offer/695304451594.html",
+    "imageUrl": "https://cbu01.alicdn.com/img/ibank/O1CN01870mr41V4O3iCN8AW_!!3264012599-0-cib.jpg",
+    "imageSourceUrl": "https://detail.1688.com/offer/646513217702.html",
     "provider": "1688",
-    "offerTitle": "6个装空气刘海卷发筒固定神器塑料卷自粘卷发夹懒人定型夹卷发筒",
-    "offerPrice": "4.8",
-    "query": "自粘式 刘海卷发筒 6个装",
-    "score": 21.5,
+    "imageMatchTitle": "珊瑚绒浴帽双层加厚吸水干发帽双扣儿童洗头柔软成人长发擦头巾",
+    "offerTitle": "珊瑚绒浴帽双层加厚吸水干发帽双扣儿童洗头柔软成人长发擦头巾",
+    "offerPrice": "6",
+    "query": "双扣干发帽",
+    "textScore": 35.5,
+    "qualityBonus": 2.5,
+    "score": 38.0,
+    "imageConfidence": "high",
+    "sha256": "2e459017678f946520c7b4e15d897363562bfc32003a353df42ac0ba4cb9f746",
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 19:03"
+    "updatedAt": "2026-12-22 10:19"
   },
   "shopee-5": {
     "name": "2027羊年烫金立体红包封套装（12个装/2包组合）",
@@ -333,6 +438,9 @@
     "score": 23.6,
     "width": 800,
     "height": 800,
-    "updatedAt": "2026-12-21 18:28"
+    "updatedAt": "2026-12-21 18:28",
+    "verifiedName": "2027羊年烫金立体红包封套装（12个装/2包组合）",
+    "sha256": "d1d0d6f614e16d2dedfe2b3561dff1307631bded25f1d6f804fd7e08a726c799",
+    "imageConfidence": "high"
   }
 }

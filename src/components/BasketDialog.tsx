@@ -90,14 +90,19 @@ export function BasketDialog({
   const handleExportSummary = async () => {
     if (items.length === 0) return;
     const lines = [
-      '【好货风向标 · 选品篮清单】',
-      ...items.map(
-        (it, idx) =>
-          `${idx + 1}. ${it.productName}（进度：${BASKET_STATUS_LABELS[it.status]}）\n   进价 ¥${it.costPrice}，打算卖 ¥${it.sellPrice}，约 ${it.weightGrams} 克${it.note ? `\n   备注：${it.note}` : ''}`,
-      ),
+      '【好货风向标 · 选品与代发清单】',
+      ...items.map((it, idx) => {
+        const statusLabel = BASKET_STATUS_LABELS[it.status] ?? it.status;
+        const extras = [
+          it.mainSupplier?.trim() ? `\n   主供厂：${it.mainSupplier.trim()}` : '',
+          it.backupSupplier?.trim() ? `\n   备用厂：${it.backupSupplier.trim()}` : '',
+          it.note ? `\n   备注：${it.note}` : '',
+        ].join('');
+        return `${idx + 1}. ${it.productName}（进度：${statusLabel}）\n   进价 ¥${it.costPrice}，打算卖 ¥${it.sellPrice}，约 ${it.weightGrams} 克${extras}`;
+      }),
     ];
     const ok = await copyToClipboard(lines.join('\n'));
-    onNotify(ok ? '已复制整份选品清单，可直接粘贴到微信或备忘录' : '复制失败，请稍后重试');
+    onNotify(ok ? '已复制整份选品与代发清单，可直接粘贴到微信或备忘录' : '复制失败，请稍后重试');
   };
 
   const readJsonArray = <T,>(key: string, fallback: T): T => {
@@ -114,7 +119,7 @@ export function BasketDialog({
     const dailyCheck = readJsonArray<Record<string, string[]>>('hotrack_daily_check_v1', {});
     const backup = {
       app: 'hotrack',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       data: {
         hotrack_basket_v1: items,
@@ -158,13 +163,20 @@ export function BasketDialog({
       }
 
       const validBasket: BasketItem[] = Array.isArray(rawBasket)
-        ? rawBasket.filter(
-            (x): x is BasketItem =>
-              Boolean(x) &&
-              typeof x === 'object' &&
-              typeof (x as BasketItem).productId === 'string' &&
-              typeof (x as BasketItem).productName === 'string',
-          )
+        ? rawBasket
+            .filter(
+              (x): x is BasketItem =>
+                Boolean(x) &&
+                typeof x === 'object' &&
+                typeof (x as BasketItem).productId === 'string' &&
+                typeof (x as BasketItem).productName === 'string',
+            )
+            .map((x) => ({
+              ...x,
+              note: typeof x.note === 'string' ? x.note : '',
+              mainSupplier: typeof x.mainSupplier === 'string' ? x.mainSupplier : undefined,
+              backupSupplier: typeof x.backupSupplier === 'string' ? x.backupSupplier : undefined,
+            }))
         : items;
 
       const validLessons: string[] = Array.isArray(rawLessons)
@@ -187,7 +199,7 @@ export function BasketDialog({
         dailyCheck: validDaily,
       });
     } catch {
-      onNotify('备份文件格式无法识别，请选择由“导出备份”生成的 JSON 文件');
+      onNotify('备份文件格式无法识别，请选择由“导出备份”生成的备份文件');
     }
   };
 
@@ -200,13 +212,13 @@ export function BasketDialog({
     >
       <div className="dialog-header">
         <h1 id="basket-dialog-title" className="dialog-title">
-          我的选品篮（{items.length}）
+          选品与代发清单（{items.length}）
         </h1>
         <button
           type="button"
           className="utility-btn"
           onClick={() => dialogRef.current?.close()}
-          aria-label="关闭我的选品篮"
+          aria-label="关闭选品与代发清单"
           autoFocus
         >
           <X size={18} aria-hidden="true" />
@@ -225,80 +237,133 @@ export function BasketDialog({
         ) : (
           <>
             <button type="button" className="btn-primary" onClick={handleExportSummary}>
-              <Copy size={18} aria-hidden="true" />
-              复制选品清单（便于微信沟通 / 备忘）
+              <Copy size={17} aria-hidden="true" />
+              <span>复制清单（微信沟通 / 备忘）</span>
             </button>
 
             <ul className="sourcing-links-list" role="list">
-              {items.map((item) => (
-                <li key={item.productId} className="basket-item-row">
-                  <div className="basket-item-head">
-                    {item.image && (
-                      <img src={item.image} alt="" className="basket-thumb" width={64} height={48} />
-                    )}
-                    <div>
-                      <h2 className="card-title">{item.productName}</h2>
-                      <p className="field-hint tabular">
-                        {CATEGORY_LABELS[item.category]} · 进价 ¥{item.costPrice} · 售价 ¥
-                        {item.sellPrice}
-                      </p>
+              {items.map((item) => {
+                const hasSupplierMemo = Boolean(
+                  item.mainSupplier?.trim() || item.backupSupplier?.trim(),
+                );
+                return (
+                  <li key={item.productId} className="basket-item-row">
+                    <div className="basket-item-head">
+                      {item.image && (
+                        <img
+                          src={item.image}
+                          alt=""
+                          className="basket-thumb"
+                          width={64}
+                          height={48}
+                        />
+                      )}
+                      <div>
+                        <h2 className="card-title">{item.productName}</h2>
+                        <p className="field-hint tabular">
+                          {CATEGORY_LABELS[item.category]} · 进价 ¥{item.costPrice} · 售价 ¥
+                          {item.sellPrice}
+                        </p>
+                      </div>
                     </div>
-                  </div>
 
-                  <CustomSelect
-                    label="当前进度"
-                    value={item.status}
-                    options={STATUS_OPTIONS}
-                    onChange={(nextStatus) => onUpdateItem(item.productId, { status: nextStatus })}
-                  />
-
-                  <div className="field-group">
-                    <label htmlFor={`note-${item.productId}`}>我的小笔记（例如厂家报价）</label>
-                    <input
-                      id={`note-${item.productId}`}
-                      type="text"
-                      className="field-input"
-                      placeholder="比如：1688 义乌张老板报价 6.5 元包代发"
-                      value={item.note}
-                      onChange={(e) => onUpdateItem(item.productId, { note: e.target.value })}
+                    <CustomSelect
+                      label="当前进度"
+                      value={item.status}
+                      options={STATUS_OPTIONS}
+                      onChange={(nextStatus) =>
+                        onUpdateItem(item.productId, { status: nextStatus })
+                      }
                     />
-                  </div>
 
-                  <div className="sourcing-links-actions">
-                    <button
-                      type="button"
-                      className="inline-link-btn"
-                      onClick={() => {
-                        dialogRef.current?.close();
-                        onOpenCalculator(item);
-                      }}
-                    >
-                      <Calculator size={16} aria-hidden="true" />
-                      去算利润
-                    </button>
-                    <button
-                      type="button"
-                      className="inline-link-btn"
-                      onClick={() => {
-                        dialogRef.current?.close();
-                        onOpenCopywriting(item.productId);
-                      }}
-                    >
-                      <FileText size={16} aria-hidden="true" />
-                      去写文案
-                    </button>
-                    <button
-                      type="button"
-                      className="inline-link-btn"
-                      onClick={() => onRemoveItem(item.productId)}
-                      aria-label={`移出 ${item.productName}`}
-                    >
-                      <Trash2 size={16} aria-hidden="true" />
-                      移出
-                    </button>
-                  </div>
-                </li>
-              ))}
+                    <div className="field-group">
+                      <label htmlFor={`note-${item.productId}`}>我的小笔记（例如样品体感或定价）</label>
+                      <input
+                        id={`note-${item.productId}`}
+                        type="text"
+                        className="field-input"
+                        placeholder="例如：无痕发货，毛重约 115g"
+                        value={item.note}
+                        onChange={(e) => onUpdateItem(item.productId, { note: e.target.value })}
+                      />
+                    </div>
+
+                    <details className="basket-supplier-details">
+                      <summary className="basket-supplier-summary">
+                        <span>主备厂与货源备忘</span>
+                        {hasSupplierMemo ? (
+                          <span className="basket-supplier-tag">
+                            <span className="basket-supplier-dot" aria-hidden="true" />
+                            已填
+                          </span>
+                        ) : null}
+                      </summary>
+                      <div className="basket-supplier-fields">
+                        <div className="field-group">
+                          <label htmlFor={`main-sup-${item.productId}`}>主供厂备忘</label>
+                          <input
+                            id={`main-sup-${item.productId}`}
+                            type="text"
+                            className="field-input"
+                            placeholder="例如：义乌张厂 ¥4.5 包寄货代 24h发"
+                            value={item.mainSupplier ?? ''}
+                            onChange={(e) =>
+                              onUpdateItem(item.productId, { mainSupplier: e.target.value })
+                            }
+                          />
+                        </div>
+                        <div className="field-group">
+                          <label htmlFor={`bak-sup-${item.productId}`}>备用厂备忘</label>
+                          <input
+                            id={`bak-sup-${item.productId}`}
+                            type="text"
+                            className="field-input"
+                            placeholder="主厂缺货时立刻切换的备选厂"
+                            value={item.backupSupplier ?? ''}
+                            onChange={(e) =>
+                              onUpdateItem(item.productId, { backupSupplier: e.target.value })
+                            }
+                          />
+                        </div>
+                      </div>
+                    </details>
+
+                    <div className="sourcing-links-actions">
+                      <button
+                        type="button"
+                        className="inline-link-btn"
+                        onClick={() => {
+                          dialogRef.current?.close();
+                          onOpenCalculator(item);
+                        }}
+                      >
+                        <Calculator size={16} aria-hidden="true" />
+                        去算利润
+                      </button>
+                      <button
+                        type="button"
+                        className="inline-link-btn"
+                        onClick={() => {
+                          dialogRef.current?.close();
+                          onOpenCopywriting(item.productId);
+                        }}
+                      >
+                        <FileText size={16} aria-hidden="true" />
+                        去写文案
+                      </button>
+                      <button
+                        type="button"
+                        className="inline-link-btn"
+                        onClick={() => onRemoveItem(item.productId)}
+                        aria-label={`移出 ${item.productName}`}
+                      >
+                        <Trash2 size={16} aria-hidden="true" />
+                        移出
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </>
         )}
@@ -323,7 +388,7 @@ export function BasketDialog({
               accept="application/json,.json"
               className="visually-hidden"
               onChange={handleImportFile}
-              aria-label="选择要导入恢复的 JSON 备份文件"
+              aria-label="选择要导入恢复的备份文件"
             />
           </div>
           <p className="field-hint">

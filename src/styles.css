@@ -1707,13 +1707,167 @@ a:hover {
   border-block-start: 1px dashed var(--border-control);
 }
 
-.factory-checklist-grid {
+.lesson-steps-ol.factory-checklist-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2.25rem;
+  column-gap: 3.5rem;
+  row-gap: 0.7rem;
+  padding-inline-start: 1.65rem;
+}
+
+.lesson-steps-ol.factory-checklist-grid li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.compare-local {
+  display: block;
+  margin-block-start: 0.12rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .glossary-grid.factory-script-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dts-notice-bar {
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-blue-soft);
+  border: 1px solid rgb(0 113 227 / 0.14);
+  color: #0b4f9c;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.dts-notice-bar strong {
+  color: #093f7d;
+  font-weight: 700;
+}
+
+/* Native <details> 4-Step Dropship Fulfillment Playbook */
+.fulfillment-playbook-details {
+  margin-block-end: 1.25rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.fulfillment-playbook-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 54px;
+  padding: 0.9rem 1.4rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.fulfillment-playbook-summary::-webkit-details-marker {
+  display: none;
+}
+
+.fulfillment-playbook-summary:hover {
+  background-color: var(--bg-subtle);
+}
+
+.fulfillment-playbook-summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.fulfillment-playbook-summary::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  background-color: var(--text-secondary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.fulfillment-playbook-details[open] > .fulfillment-playbook-summary::before {
+  rotate: 0deg;
+}
+
+.fulfillment-playbook-details[open] > .fulfillment-playbook-summary {
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.fulfillment-playbook-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.fulfillment-playbook-details:not([open])::details-content {
+  block-size: 0;
+}
+
+.fulfillment-playbook-body {
+  padding: 1.25rem 1.4rem 1.45rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.fulfillment-playbook-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.fulfillment-steps-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.1rem;
+}
+
+.fulfillment-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.05rem;
+  background-color: var(--bg-page);
+  border-radius: var(--radius-md);
+  min-inline-size: 0;
+}
+
+.fulfillment-step-copy {
+  display: grid;
+  gap: 0.28rem;
+  min-inline-size: 0;
+}
+
+.fulfillment-step-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fulfillment-playbook-summary::before {
+    transition: rotate 0.2s var(--ease-out);
+  }
+
+  .fulfillment-playbook-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.24s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
 }
 
 /* InfoTip Toggletip (Native Popover + CSS Anchor Positioning) */
@@ -2698,6 +2852,113 @@ dialog.app-dialog.drawer-dialog {
   background-color: var(--bg-page);
 }
 
+/* Native <details> Supplier Memo Disclosure inside BasketDialog */
+.basket-supplier-details {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.basket-supplier-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0.6rem 0.9rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.basket-supplier-summary::-webkit-details-marker {
+  display: none;
+}
+
+.basket-supplier-summary:hover {
+  background-color: #e8e8ed;
+  color: var(--text-primary);
+}
+
+.basket-supplier-summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.basket-supplier-summary::before {
+  content: "";
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.basket-supplier-details[open] > .basket-supplier-summary::before {
+  rotate: 0deg;
+}
+
+.basket-supplier-details[open] > .basket-supplier-summary {
+  color: var(--text-primary);
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.basket-supplier-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.basket-supplier-details:not([open])::details-content {
+  block-size: 0;
+}
+
+.basket-supplier-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-inline-start: auto;
+  padding: 0.1rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-green-soft);
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.basket-supplier-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background-color: var(--green);
+}
+
+.basket-supplier-fields {
+  padding: 0.85rem 0.9rem 0.95rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .basket-supplier-summary::before {
+    transition: rotate 0.2s var(--ease-out);
+  }
+
+  .basket-supplier-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.22s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
 .basket-backup-footer {
   margin-block-start: auto;
   padding-block-start: 1.15rem;
@@ -2874,10 +3135,24 @@ dialog.app-dialog.drawer-dialog {
   .detail-metrics,
   .compare-strip,
   .radar-grid,
-  .factory-checklist-grid,
+  .lesson-steps-ol.factory-checklist-grid,
   .glossary-grid.factory-script-grid,
+  .fulfillment-steps-grid,
   .reading-safety-list {
     grid-template-columns: 1fr;
+  }
+
+  .lesson-steps-ol.factory-checklist-grid {
+    column-gap: 0;
+    padding-inline-start: 1.35rem;
+  }
+
+  .fulfillment-playbook-summary {
+    padding: 0.85rem 1.05rem;
+  }
+
+  .fulfillment-playbook-body {
+    padding: 1rem 1.05rem 1.15rem;
   }
 
   .season-peaks-bar {
@@ -2989,6 +3264,21 @@ dialog.app-dialog.drawer-dialog {
 
   .dialog-header .header-actions {
     justify-content: flex-end;
+  }
+
+  dialog.app-dialog.drawer-dialog .dialog-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  dialog.app-dialog.drawer-dialog .dialog-header .utility-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .btn-primary svg {
+    flex-shrink: 0;
   }
 
   .infotip-popover {

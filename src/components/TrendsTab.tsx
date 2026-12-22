@@ -88,7 +88,7 @@ const DEFAULT_RADAR: ChannelRadarItem[] = [
     id: 'radar-global-x',
     region: 'global' as const,
     sourceName: '海外社媒与热搜 · X 趋势 / 新马台搜索风向',
-    categoryLabel: '东南亚华人圈提前开启农历羊年备货',
+    categoryLabel: '东南亚华人圈提前开启农历羊年上新测款',
     summary: '马来西亚、新加坡与中国台湾地区已开始搜索 2027 农历新年装饰与烫金红包封，同时美妆气垫粉扑与空气刘海卷发筒稳居日常轻小件热销榜。',
     hotKeywords: ['2027羊年烫金红包', '静电免胶窗花', '亲水气垫粉扑', '空气刘海卷发筒'],
   },
@@ -307,10 +307,10 @@ export function TrendsTab({
         </div>
       </search>
 
-      <div className="season-peaks-bar" aria-label="近期备货节点与推荐分说明">
+      <div className="season-peaks-bar" aria-label="近期上新测款窗口与推荐分说明">
         {seasonPeaks.length > 0 && (
           <div className="season-peaks-list">
-            <span className="season-peaks-label">近期备货窗口：</span>
+            <span className="season-peaks-label">近期上新测款窗口：</span>
             {seasonPeaks.map((peak) => (
               <span
                 key={`${peak.name}-${peak.daysUntil}`}

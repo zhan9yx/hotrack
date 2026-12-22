@@ -4,7 +4,15 @@ export type PlatformTarget = 'xiaohongshu' | 'shopee' | 'both';
 
 export type TrendStage = 'rising' | 'hot' | 'early';
 
-export type BasketStatus = 'watching' | 'sourced' | 'calculated' | 'listed';
+export type FulfillmentMode = 'dropship' | 'self';
+
+export type BasketStatus =
+  | 'watching'
+  | 'calculated'
+  | 'sourced'
+  | 'sampled'
+  | 'listed'
+  | 'paused';
 
 export type ShopeeMarketCode = 'TW' | 'MY' | 'SG' | 'PH' | 'TH';
 
@@ -161,6 +169,8 @@ export interface BasketItem {
   weightGrams: number;
   status: BasketStatus;
   note: string;
+  mainSupplier?: string;
+  backupSupplier?: string;
   addedAt: string;
 }
 
