@@ -1,9 +1,16 @@
 {
-  "latestDate": "2026-12-22",
+  "latestDate": "2026-12-23",
   "entries": [
     {
+      "date": "2026-12-23",
+      "label": "2026-12-23（今日）",
+      "seasonTheme": "年关收纳测款，双节轻小件提速",
+      "productCount": 24,
+      "file": "./data/archive/2026-12-23.json"
+    },
+    {
       "date": "2026-12-22",
-      "label": "2026-12-22（今日）",
+      "label": "2026-12-22",
       "seasonTheme": "羊年测款叠加斋月预热，轻小干货先跑通",
       "productCount": 24,
       "file": "./data/archive/2026-12-22.json"

@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-22 19:01",
-  "seasonTheme": "羊年测款叠加斋月预热，轻小干货先跑通",
-  "dailyDigest": "今日国内外信号集中在灶台缝隙防护、平价收纳、宠物梳毛及斋月布置，离羊年春节46天、斋月48天，圣诞跨年仅剩3天已入尾声。优先替换低毛利、偏重与扎堆槽位，补齐6款轻小无液无电普货，建议先走一件代发测款再小步放大。",
+  "updatedAt": "2026-12-23 19:01",
+  "seasonTheme": "年关收纳测款，双节轻小件提速",
+  "dailyDigest": "羊年春节剩45天、斋月剩47天，海内外同步涌向厨房收纳、分格糖果盒、年前大扫除与出行分装。圣诞与元旦进入尾声，本期调出扎堆的厨具与节庆挂件，补进5款无液无电轻小普货，先用一件代发测点击。",
   "exchangeRates": {
-    "TW": 4.9358,
-    "MY": 0.6238,
-    "SG": 0.1938,
-    "PH": 9.5694,
-    "TH": 5.0927
+    "TW": 4.9261,
+    "MY": 0.6242,
+    "SG": 0.1936,
+    "PH": 9.5785,
+    "TH": 5.0759
   },
   "activeSeasonPeaks": [
     {
       "name": "羊年春节",
-      "daysUntil": 46,
+      "daysUntil": 45,
       "markets": [
         "CN",
         "TW",
@@ -23,7 +23,7 @@
     },
     {
       "name": "斋月 Ramadan",
-      "daysUntil": 48,
+      "daysUntil": 47,
       "markets": [
         "MY",
         "SG",
@@ -33,7 +33,7 @@
     },
     {
       "name": "圣诞与跨年",
-      "daysUntil": 3,
+      "daysUntil": 2,
       "markets": [
         "TW",
         "SG",
@@ -44,7 +44,7 @@
     },
     {
       "name": "元旦/跨年",
-      "daysUntil": 10,
+      "daysUntil": 9,
       "markets": [
         "CN",
         "TW"
@@ -57,14 +57,14 @@
     {
       "id": "radar-domestic-ec",
       "region": "domestic",
-      "sourceName": "淘宝热搜",
-      "categoryLabel": "居家防护与轻出行",
-      "summary": "灶台缝隙胶带、旅行分装瓶、宠物梳毛刷与挂件红包同步上榜，买家偏向低单价、易上手的日常小物；除湿袋含水易漏，优先选干态替代款。",
+      "sourceName": "国内电商搜索",
+      "categoryLabel": "厨房收纳与防潮",
+      "summary": "1688厨房收纳置物架热度达37.1万，淘宝同步热搜灶台防水胶、折叠收纳箱与宿舍床上收纳。跨境选品优先避开产水除湿盒，改抓干态竹炭挂包与免打孔轻小收纳件更稳妥。",
       "hotKeywords": [
-        "灶台缝隙胶",
-        "旅行分装瓶",
-        "宠物梳毛刷",
-        "挂件红包"
+        "厨房收纳置物架",
+        "折叠收纳箱",
+        "宿舍床上收纳",
+        "旅行分装瓶"
       ],
       "sourceLinks": [
         {
@@ -80,27 +80,27 @@
     {
       "id": "radar-domestic-intent",
       "region": "domestic",
-      "sourceName": "百度需求搜索",
-      "categoryLabel": "平价收纳与厨房件",
-      "summary": "主动搜索集中在平价收纳好物与家庭实用厨房小工具，决策门槛低、场景直观，选品优先挑150克内扁平包装、可做组合装的常规款。",
+      "sourceName": "百度搜索意图",
+      "categoryLabel": "平价实用收纳",
+      "summary": "搜索词集中落在平价收纳好物与家庭实用厨房小工具，买家决策更重性价比、好清洗和少占地方。小红书图文建议直拍具体尺寸与装入前后对比，减少夸大修辞。",
       "hotKeywords": [
-        "平价收纳",
-        "厨房小工具",
-        "桌面置物架",
-        "餐桌摆件"
+        "平价收纳好物",
+        "厨房实用小工具",
+        "餐桌摆件",
+        "挂件红包"
       ],
       "sourceLinks": [
         {
-          "label": "百度搜索",
+          "label": "百度意图",
           "url": "https://www.baidu.com/"
+        },
+        {
+          "label": "淘宝热搜",
+          "url": "https://www.taobao.com/"
         },
         {
           "label": "1688货源",
           "url": "https://www.1688.com/"
-        },
-        {
-          "label": "义乌购",
-          "url": "https://www.yiwugo.com/"
         }
       ]
     },
@@ -108,11 +108,11 @@
       "id": "radar-global-shopee",
       "region": "global",
       "sourceName": "Shopee多站搜索",
-      "categoryLabel": "斋月布置与收纳盒",
-      "summary": "马来站集中搜斋月装饰灵感与橱柜收纳，台湾站聚焦過年糖果收納盒，菲律宾站热搜organizer，建议用平铺餐垫与空礼盒承接多站双节需求。",
+      "categoryLabel": "双节收纳与待客",
+      "summary": "台湾站集中检索過年糖果收納盒與收納櫃，马来站同步起量ramadan decorations与kitchen organizer，菲律宾站收纳词走稳。轻巧耐摔的PP分格盒可同时承接春节糖果与开斋节饼干。",
       "hotKeywords": [
-        "ramadan decor",
-        "過年糖果盒",
+        "過年糖果收納盒",
+        "ramadan decorations",
         "kitchen organizer",
         "shopee organizer"
       ],
@@ -122,40 +122,48 @@
           "url": "https://shopee.tw/"
         },
         {
-          "label": "虾皮马来",
-          "url": "https://shopee.com.my/"
-        },
-        {
-          "label": "虾皮菲律宾",
-          "url": "https://shopee.ph/"
+          "label": "1688货源",
+          "url": "https://www.1688.com/"
         }
       ]
     },
     {
       "id": "radar-global-trends",
       "region": "global",
-      "sourceName": "社媒与谷歌热点",
-      "categoryLabel": "冬至尾声转双节测款",
-      "summary": "新加坡热搜聚焦平安夜，国内社媒讨论冬至水饺花样，圣诞跨年仅剩3天不宜新投，流量正切向46天后的羊年春节与48天后的斋月测款期。",
+      "sourceName": "海外热点风向",
+      "categoryLabel": "跨年尾声切换",
+      "summary": "圣诞跨年仅剩尾声窗口，泰国站仍在消化christmas尾流，羊年相关话题已开始提前升温。现阶段不宜新上强时效摆件，适合把坑位切向年关大扫除、返乡分装和双节通用日用品。",
       "hotKeywords": [
-        "christmas eve",
-        "冬至水饺",
-        "羊年测款",
-        "斋月预热"
+        "羊年话题",
+        "christmas尾声",
+        "返乡分装",
+        "年前大扫除"
       ],
       "sourceLinks": [
         {
-          "label": "谷歌趋势TW",
+          "label": "谷歌热搜",
           "url": "https://trends.google.com/trending?geo=TW"
         },
         {
-          "label": "谷歌趋势SG",
-          "url": "https://trends.google.com/trending?geo=SG"
+          "label": "虾皮台湾",
+          "url": "https://shopee.tw/"
         }
       ]
     }
   ],
   "dailyMicroLessons": [
+    {
+      "id": "micro-20261223",
+      "title": "旺季尾声换品：三招避免断流",
+      "stage": "准备上架",
+      "readTime": "3 分钟",
+      "points": [
+        "圣诞和跨年只剩几天，别再新上强时效摆件，把流量留给能跨过年关继续卖的收纳、清洁和分装款。",
+        "先在详情图里把尺寸、克重和装不下什么写清楚，既能压低退货率，也省去客服反复解释的时间。",
+        "双节选品优先挑一货两用的常规造型，比如分格干果盒既能装台湾年糖，也能承接马来开斋节饼干。"
+      ],
+      "todayAction": "把店里近7天零点击的强节日尾声款先下架或换图，挑1款收纳或清洁普货核对代发运费后做首批测款。"
+    },
     {
       "id": "micro-20261222",
       "title": "斋月与春节双线测款四步法",
@@ -203,18 +211,6 @@
         "每单净赚 8 元以上且退货率低，比压低地板价冲虚高销量稳得多。"
       ],
       "todayAction": "打开找货算账页签，核对 1 件主推商品在台湾站与马来站的保本售价。"
-    },
-    {
-      "id": "micro-03-anti-scam",
-      "title": "警惕私信引导转账与仿冒钓鱼链接",
-      "stage": "防坑必看",
-      "readTime": "2 分钟",
-      "points": [
-        "凡是宣称高额代运营保底月入过万、发陌生链接解冻保证金或要求脱离平台私下转账的，均属常见电诈套路。",
-        "小红书千帆、官方学习中心和虾皮卖家后台均免费使用，官方客服不会通过私人微信索要验证码。",
-        "遇到异常催款来电或二维码，直接挂断并通过官方后台核实，必要时拨打 96110 确认。"
-      ],
-      "todayAction": "核对常用商家后台已加入浏览器书签，不从陌生私信链接登录店铺。"
     }
   ],
   "products": [
@@ -226,7 +222,7 @@
       "subCategory": "厨房与桌面收纳",
       "platform": "both",
       "rating": 5,
-      "heatScore": 84,
+      "heatScore": 80,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝热搜",
@@ -309,7 +305,7 @@
         "seaNoteZh": "2个装轻巧PP折叠筐，收零食和瓶罐好用，别塞太重的铁器。"
       },
       "imageSourceUrl": "https://detail.1688.com/offer/1046569996316.html",
-      "selectionScore": 84,
+      "selectionScore": 80,
       "hitAngle": "海外共振 · 高凑单",
       "selectionReasons": [
         "命中2个渠道，国内海外共振",
@@ -518,7 +514,7 @@
       "selectionScore": 84,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距羊年春节46天，正处上新测款期",
+        "距羊年春节45天，正处上新测款期",
         "1688中位价¥9.9，倍率2.0x",
         "110g轻普货组合装，易摊薄运费"
       ]
@@ -530,7 +526,7 @@
       "subCategory": "厨房神器",
       "platform": "both",
       "rating": 5,
-      "heatScore": 81,
+      "heatScore": 90,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -614,10 +610,10 @@
         "seaNote": "Thick flexible silicone pot lid and spoon mat (135g) with raised drip rim. Rinses clean in seconds. Ships cross-border; keep away from direct open flame.",
         "seaNoteZh": "135克加厚硅胶锅盖汤勺垫，带高边防滴水，水冲即净；跨境发货，使用时远离明火。"
       },
-      "selectionScore": 81,
-      "hitAngle": "利润充足 · 常青刚需",
+      "selectionScore": 90,
+      "hitAngle": "海外共振 · 利润充足",
       "selectionReasons": [
-        "匹配Shopee搜索真实搜索词",
+        "命中2个渠道，国内海外共振",
         "1688中位价¥2.5，倍率7.6x",
         "135g纯普货免尺码，低退货好发"
       ]
@@ -629,7 +625,7 @@
       "subCategory": "冬季保暖",
       "platform": "xiaohongshu",
       "rating": 5,
-      "heatScore": 83,
+      "heatScore": 76,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -712,10 +708,10 @@
         "seaNote": "1 pair thick fleece thermal knee warmers (160g), stretchy one-size fit with anti-slip cuff. Ships cross-border. Basic warmth only; use a laundry bag to wash.",
         "seaNoteZh": "1双加厚羊羔绒保暖护膝共160克，弹性均码防滑口；跨境发货，纯保暖无发热，建议洗衣袋洗。"
       },
-      "selectionScore": 83,
+      "selectionScore": 76,
       "hitAngle": "利润充足 · 高凑单",
       "selectionReasons": [
-        "匹配X趋势消费讨论词，需求较稳",
+        "常青居家刚需，非节令更稳卖",
         "1688中位价¥8.8，倍率3.4x",
         "160g普货免尺码，凑单低退货"
       ]
@@ -728,7 +724,7 @@
       "subCategory": "厨房收纳",
       "platform": "both",
       "rating": 5,
-      "heatScore": 87,
+      "heatScore": 83,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜",
@@ -811,10 +807,10 @@
         "seaNote": "Powder-coated carbon steel wall rack (270g) with no-drill adhesive strip and drain base. Ships cross-border. Smooth tile or glass only; wait 24h before loading.",
         "seaNoteZh": "270克碳钢免打孔壁挂架带沥水底，跨境发货；仅贴光滑瓷砖或玻璃，静置24小时后放物。"
       },
-      "selectionScore": 87,
+      "selectionScore": 83,
       "hitAngle": "海外共振 · 利润充足",
       "selectionReasons": [
-        "命中2个渠道，国内海外共振",
+        "命中3个渠道，国内海外共振",
         "1688中位价¥4.9，倍率6.1x",
         "270g普货免尺码，建议控包材体积"
       ]
@@ -827,7 +823,7 @@
       "subCategory": "清洁耗材",
       "platform": "both",
       "rating": 5,
-      "heatScore": 74,
+      "heatScore": 79,
       "trendStage": "hot",
       "sourceChannels": [
         "Reddit清洁社区",
@@ -912,10 +908,10 @@
         "seaNote": "3pcs slim V-shape stiff-bristle crevice brushes (95g total), dry tool with no liquid included. Ships cross-border. Great for grout and window tracks; avoid glossy lacquer.",
         "seaNoteZh": "3支装V型硬毛缝隙刷共95克，干态无液体，跨境发货；适合砖缝窗槽，避开烤漆面防刮花。"
       },
-      "selectionScore": 74,
-      "hitAngle": "利润充足 · 轻普货",
+      "selectionScore": 79,
+      "hitAngle": "利润充足 · 多源验证",
       "selectionReasons": [
-        "匹配淘宝搜索真实搜索词，需求较稳",
+        "命中2个高意图搜索渠道，需求较稳",
         "1688均价¥8.7偏高，须先比价",
         "95g轻普货组合装，易摊薄运费"
       ]
@@ -1120,7 +1116,7 @@
       "selectionScore": 89,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距斋月48天，正处上新测款期",
+        "距斋月47天，正处上新测款期",
         "成本均价¥5.6，倍率5.2x毛利58%",
         "145g纯普货免尺码，低退货好发"
       ],
@@ -1128,46 +1124,65 @@
     },
     {
       "id": "xiaohongshu-2",
-      "name": "2027羊年软萌毛绒挂件钥匙扣（福袋新年款）",
+      "name": "加厚帆布免打孔床边多格挂袋（双挂钩·租房宿舍款）",
+      "image": "./images/products/xiaohongshu-2.jpg",
       "category": "xiaohongshu",
-      "subCategory": "新年挂饰",
-      "platform": "both",
-      "rating": 4,
-      "heatScore": 78,
-      "trendStage": "rising",
+      "subCategory": "日用杂货",
+      "platform": "xiaohongshu",
+      "rating": 5,
+      "heatScore": 81,
+      "trendStage": "hot",
       "sourceChannels": [
-        "抖音全站热榜",
-        "B站热搜与热门"
+        "淘宝热搜",
+        "百度意图",
+        "1688货源"
       ],
-      "reason": "年末聚会穿搭都在讲究小细节，年轻人特别爱在包包上挂个软萌小挂件讨好彩头。这款才五十多克，快递便宜不怕摔，小红书随手挂包上拍一张就很有互动感。",
-      "costMin": 3.5,
-      "costMax": 6.5,
-      "suggestedPrice": 19.9,
-      "profitMin": 10.5,
-      "profitMax": 14.5,
-      "marginPercent": 63,
-      "weightGrams": 55,
+      "sourceLinks": [
+        {
+          "label": "淘宝热搜",
+          "url": "https://www.taobao.com/"
+        },
+        {
+          "label": "百度意图",
+          "url": "https://www.baidu.com/"
+        }
+      ],
+      "overseasBuzz": "租屋与小户型垂直收纳持续走热，免打孔床边与桌边多格挂袋搜索词保持稳定。",
+      "reason": "直接踩中淘宝热词宿舍床上收纳与百度平价收纳好物，同时压低站内节庆装饰的扎堆占比。布艺平铺仅165克不易压损，没有节令过期风险，适合小红书实拍场景先用一件代发测款。",
+      "costMin": 5.5,
+      "costMax": 8.8,
+      "suggestedPrice": 26.9,
+      "profitMin": 12.2,
+      "profitMax": 15.5,
+      "marginPercent": 51,
+      "weightGrams": 165,
       "dropshipFriendly": true,
-      "sourcingKeywords": [
-        "2027羊年 毛绒挂件 钥匙扣",
-        "新年福袋 小羊公仔包挂",
-        "可爱卡通 羊年书包挂饰"
+      "coreNoun": "床边挂袋",
+      "mustRejectNouns": [
+        "铁艺篮",
+        "吸盘",
+        "大号箱"
       ],
-      "inspectionTip": "看看小羊眼睛鼻子是不是缝歪了，金属挂扣按压顺不顺手、毛绒搓一搓掉不掉毛。",
-      "pitfallTip": "千万别选眼睛只是胶水粘的廉价货，收到容易掉珠子招差评；优先选绣花五官更安全耐用。",
+      "sourcingKeywords": [
+        "加厚帆布床边挂袋",
+        "宿舍床头免打孔置物袋",
+        "带挂钩多格布艺收纳袋"
+      ],
+      "inspectionTip": "查看底板是否平整挺括、挂钩保护套是否套牢，轻抖袋身检查侧袋车线有无开裂。",
+      "pitfallTip": "避开带大体积铁艺篮的款式，容易折弯变形增加售后；标价前务必在图文里写清适用床沿厚度。",
       "xhsTemplate": {
-        "title": "包上挂了这只2027福袋小羊，摸着软软的也不沉",
+        "title": "租房床头放不下柜子，挂一只帆布多格袋顺手多了",
         "points": [
-          "毛绒绒捏着手感松软，绣花笑脸可爱还不怕掉珠子",
-          "红红火火的小福袋造型，寓意新年顺顺利利",
-          "挂钥匙、帆布包和通勤包都百搭，轻巧不沉"
+          "前兜、网兜加侧挂钩分格，眼镜、耳机和充电线各归其位",
+          "配保护胶套双金属挂钩，挂上床沿不伤漆面免钻孔",
+          "内衬带轻量防泼水层，不小心溅到水渍擦干就行"
         ],
         "hashtags": [
-          "#包包挂件",
-          "#2027羊年",
-          "#毛绒钥匙扣",
-          "#新年好运",
-          "#可爱小物"
+          "#宿舍床上收纳",
+          "#租房收纳",
+          "#床边挂袋",
+          "#平价收纳好物",
+          "#小户型整理"
         ]
       },
       "shopeeTemplate": {
@@ -1176,54 +1191,43 @@
           "马来西亚",
           "新加坡"
         ],
-        "titleTw": "2027羊年軟萌毛絨掛件鑰匙圈 新年福袋包包吊飾",
-        "titleEn": "2027 Cute Plush Goat Keychain Fortune Bag Charm New Year Pendant Gift",
-        "titleZhExplain": "整句意思：2027可爱毛绒小羊福袋钥匙扣包包挂件新年礼物；逐词解释：2027=2027年，Cute=可爱，Plush=毛绒，Goat=小羊，Keychain=钥匙扣，Fortune=福气好运，Bag=包包，Charm=挂饰，New Year=新年，Pendant=吊坠，Gift=礼物",
+        "titleTw": "免打孔加厚帆布床邊掛袋 附雙掛鉤多格儲物 租屋宿舍收納袋",
+        "titleEn": "Thickened Canvas Bedside Hanging Caddy 2 Metal Hooks Multi-Pocket Dorm Organizer",
+        "titleZhExplain": "整句意思：加厚帆布床边悬挂收纳袋，附双金属挂钩多格宿舍整理袋；逐词解释：Thickened加厚，Canvas帆布，Bedside床边，Hanging悬挂，Caddy杂物篮袋，2 Metal Hooks双金属挂钩，Multi-Pocket多口袋，Dorm宿舍，Organizer整理袋。",
         "bullets": [
           {
-            "en": "Soft plush goat holding a lucky pouch brings festive joy wherever you go",
-            "zh": "柔软毛绒小羊捧着小福袋，走到哪里都带点喜庆福气"
+            "en": "165g thickened canvas with coated inner lining holds daily bedside items neatly.",
+            "zh": "165克加厚帆布配防泼水内衬，日常床头小物收纳更整齐。"
           },
           {
-            "en": "Stitched face details stay neat and durable without loose glue pieces",
-            "zh": "绣花五官结实整齐，没有容易脱落的胶粘小配件"
+            "en": "Dual padded metal hooks clip onto bed rails or desk edges without drilling.",
+            "zh": "双防刮胶套金属挂钩，直接挂床沿或桌边免打孔。"
           },
           {
-            "en": "Easy metal clasp clips securely onto handbags, backpacks, or house keys",
-            "zh": "顺手金属挂扣，稳稳扣在手提包、双肩包或家门钥匙上"
+            "en": "Multiple pockets organize glasses, cables, remote controls, and lip balm.",
+            "zh": "多格口袋方便归类眼镜、数据线、遥控器和润唇膏。"
           }
         ]
       },
-      "image": "./images/products/xiaohongshu-2.jpg",
-      "overseasBuzz": "泰国与东南亚年轻人极爱软萌包挂，叠加 2027 红福袋寓意更容易冲动下单。",
-      "sourceLinks": [
-        {
-          "label": "抖音热榜",
-          "url": "https://www.douyin.com/hot"
-        },
-        {
-          "label": "义乌购榜单",
-          "url": "https://www.yiwugo.com/"
-        }
-      ],
-      "imageSourceUrl": "https://detail.1688.com/offer/1087710412790.html",
       "copyDrafts": {
         "xhsHooks": {
-          "unbox": "小羊眼睛鼻子是绣上去的，捏着软软一团，没掉什么浮毛。金属扣按下去回弹紧，才五十来克挂包上基本无感。",
-          "pain": "以前买过胶粘眼睛的小挂件，挤两趟地铁就掉了一颗珠子看着别扭。这种纯绣线五官耐蹭些，日常跟钥匙丢一起也不怕。",
-          "caveat": "金属挂扣仅适合钥匙或轻便包袋装饰，别用力拉扯；弄脏局部擦洗阴干即可。"
+          "unbox": "帆布手感挺厚实，内衬还带一层哑光防泼水涂层。铁挂钩套了保护胶套，挂床沿晃动时不会刮响漆面。",
+          "pain": "睡前眼镜、充电线和润唇膏总滚进床缝，摸半天找不着。床边挂上这只多格袋，伸手一探就能精准拿稳。",
+          "caveat": "挂钩适配厚度3.5厘米以内的床沿或栏杆，承重建议控制在2公斤内。"
         },
-        "twNote": "海外跨境出貨約5至10天，下單請留意EZ WAY實名認證。五官為刺繡工藝更耐蹭，鑰匙圈屬裝飾小件勿重拉，髒污建議局部擦拭陰乾。",
-        "seaNote": "2027 plush goat keychain (55g) with embroidered face and metal clasp. Ships cross-border. Decorative light use only; spot-clean and air dry instead of machine washing.",
-        "seaNoteZh": "2027羊年刺绣毛绒钥匙扣55克，跨境发货；仅作轻便装饰挂件，脏了局部擦洗阴干。"
+        "twNote": "海外跨境出貨約5至10天，請先備妥EZ WAY實名認證。帆布掛袋免鑽牆即掛即用，出貨前核對車縫品質，適用欄杆尺寸歡迎聊聊。",
+        "seaNote": "165g thickened canvas bedside caddy with coated lining and two padded metal hooks. Fits rails under 3.5cm; keep total load below 2kg.",
+        "seaNoteZh": "165克加厚帆布挂袋配防刮双钩，限3.5厘米内床沿，承重2公斤内。"
       },
-      "selectionScore": 78,
-      "hitAngle": "提前卡位 · 轻普货",
+      "addedAt": "2026-12-23",
+      "selectionScore": 81,
+      "hitAngle": "海外共振 · 常青刚需",
       "selectionReasons": [
-        "距羊年春节46天，正处上新测款期",
-        "1688中位价¥6.8，倍率2.9x",
-        "55g纯普货免尺码，低退货好发"
-      ]
+        "命中4个渠道，国内海外共振",
+        "1688中位价¥8.5，倍率3.2x",
+        "165g纯普货免尺码，低退货好发"
+      ],
+      "imageSourceUrl": "https://detail.1688.com/offer/1080747625913.html"
     },
     {
       "id": "xiaohongshu-3",
@@ -1319,7 +1323,7 @@
       "selectionScore": 84,
       "hitAngle": "提前卡位 · 利润充足",
       "selectionReasons": [
-        "距羊年春节46天，正处上新测款期",
+        "距羊年春节45天，正处上新测款期",
         "1688中位价¥2.2，倍率9.0x",
         "50g轻普货组合装，易摊薄运费"
       ]
@@ -1522,7 +1526,7 @@
       "selectionScore": 72,
       "hitAngle": "提前卡位 · 轻普货",
       "selectionReasons": [
-        "距羊年春节46天，正处上新测款期",
+        "距羊年春节45天，正处上新测款期",
         "1688中位价¥14.8，倍率2.2x",
         "120g纯普货免尺码，低退货好发"
       ]
@@ -2244,7 +2248,7 @@
       "selectionScore": 85,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距斋月48天，正处上新测款期",
+        "距斋月47天，正处上新测款期",
         "成本均价¥5.4，倍率6.5x毛利51%",
         "160g纯普货免尺码，低退货好发"
       ],
@@ -2344,7 +2348,7 @@
       "selectionScore": 86,
       "hitAngle": "提前卡位 · 利润充足",
       "selectionReasons": [
-        "距羊年春节46天，正处上新测款期",
+        "距羊年春节45天，正处上新测款期",
         "1688中位价¥1.7，倍率10.5x",
         "68g轻普货组合装，易摊薄运费"
       ]
