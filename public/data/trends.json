@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-24 19:00",
-  "seasonTheme": "春节斋月双线测款·干态轻品补位",
-  "dailyDigest": "羊年春节剩44天、斋月剩46天，圣诞跨年进入尾声，台湾热搜过年糖果盒，马来关注斋月布置与厨房整理。今日换掉4款扎堆基础款，补进糖果盘、桌旗、除毛刷与红雪松挂片，全程轻小干态无电，先拿样自拍再一件代发测款。",
+  "updatedAt": "2026-12-25 19:01",
+  "seasonTheme": "双节测款加防潮保暖，轻小无液稳节奏",
+  "dailyDigest": "羊年春节剩43天，斋月剩45天，圣诞跨年进入收尾，继续一件代发轻测款。今日压缩扎堆节庆款，补上干态竹炭除湿包、触控保暖手套和挂钩洗漱包，均在180g内且无液无电，紧跟降温与返乡需求。",
   "exchangeRates": {
     "TW": 4.931,
-    "MY": 0.6226,
-    "SG": 0.1938,
-    "PH": 9.5694,
-    "TH": 5.0722
+    "MY": 0.622,
+    "SG": 0.1942,
+    "PH": 9.5602,
+    "TH": 5.0717
   },
   "activeSeasonPeaks": [
     {
       "name": "羊年春节",
-      "daysUntil": 44,
+      "daysUntil": 43,
       "markets": [
         "CN",
         "TW",
@@ -23,7 +23,7 @@
     },
     {
       "name": "斋月 Ramadan",
-      "daysUntil": 46,
+      "daysUntil": 45,
       "markets": [
         "MY",
         "SG",
@@ -33,7 +33,7 @@
     },
     {
       "name": "圣诞与跨年",
-      "daysUntil": 1,
+      "daysUntil": 0,
       "markets": [
         "TW",
         "SG",
@@ -44,7 +44,7 @@
     },
     {
       "name": "元旦/跨年",
-      "daysUntil": 8,
+      "daysUntil": 7,
       "markets": [
         "CN",
         "TW"
@@ -58,13 +58,13 @@
       "id": "radar-domestic-ec",
       "region": "domestic",
       "sourceName": "国内电商搜索",
-      "categoryLabel": "春节防潮与桌面刚需",
-      "summary": "淘宝热搜集中在防潮除湿、灶台防霉胶、挂件红包与餐桌摆件，宿舍床边收纳和抓夹梳毛热度稳步走高，轻小干态款更容易跑出利润。",
+      "categoryLabel": "防潮与居家收纳",
+      "summary": "淘宝端防潮除湿、灶台防水贴与折叠收纳热度靠前，挂件红包、桌面架与旅行分装瓶也有稳定搜索，适合轻小无液件切入。",
       "hotKeywords": [
-        "防潮防霉",
-        "餐桌摆件",
-        "挂件红包",
-        "灶台防霉胶"
+        "除湿袋防潮防霉",
+        "折叠收纳箱",
+        "旅行分装瓶",
+        "挂件红包"
       ],
       "sourceLinks": [
         {
@@ -80,14 +80,14 @@
     {
       "id": "radar-domestic-intent",
       "region": "domestic",
-      "sourceName": "国内意图搜索",
-      "categoryLabel": "平价厨房与实用小件",
-      "summary": "百度搜索持续围绕厨房实用小工具和平价收纳清单，买家偏好客单价亲民、免安装、一眼看懂用途的日常升级款。",
+      "sourceName": "国内搜索意图",
+      "categoryLabel": "平价厨房小工具",
+      "summary": "百度检索集中指向平价收纳好物与家庭实用厨房小工具，叠加近期降温话题升温，高性价比免安装配件更易起量。",
       "hotKeywords": [
-        "厨房小工具",
-        "平价收纳",
-        "居家实用",
-        "免安装小物"
+        "厨房实用小工具",
+        "平价收纳好物",
+        "桌面置物架",
+        "降温保暖"
       ],
       "sourceLinks": [
         {
@@ -103,14 +103,14 @@
     {
       "id": "radar-global-shopee",
       "region": "global",
-      "sourceName": "Shopee跨站热搜",
-      "categoryLabel": "台湾年货盒与马来斋月",
-      "summary": "台湾站直搜过年糖果盒与收纳柜，马来站集中搜索斋月餐桌布置与厨房整理，菲律宾同步关注桌面与橱柜整理好物。",
+      "sourceName": "Shopee多站搜索",
+      "categoryLabel": "节庆收纳与斋月",
+      "summary": "台湾站聚焦过年糖果盒与收纳柜，马来西亚站斋月装饰与厨柜整理双线走高，菲律宾站持续热搜桌面及居家收纳。",
       "hotKeywords": [
         "過年糖果盒",
-        "Ramadan布置",
-        "厨房整理",
-        "收纳盒"
+        "ramadan decorations",
+        "kitchen organizer",
+        "shopee organizer"
       ],
       "sourceLinks": [
         {
@@ -118,36 +118,52 @@
           "url": "https://shopee.tw/"
         },
         {
-          "label": "马来趋势",
-          "url": "https://trends.google.com/trending?geo=MY"
+          "label": "1688货源",
+          "url": "https://www.1688.com/"
         }
       ]
     },
     {
       "id": "radar-global-trends",
       "region": "global",
-      "sourceName": "海外消费趋势",
-      "categoryLabel": "冬季穿戴护理与跨年尾声",
-      "summary": "冬季外套穿搭体面与除毛护理受关注，泰国跨年词仍处尾声窗口，已过滤非零售社会热点，聚焦可跨季留存的轻小护理品。",
+      "sourceName": "跨境趋势热点",
+      "categoryLabel": "降温与返乡出行",
+      "summary": "大范围降温推高日常保暖配件关注度，同步叠加春节与斋月43至45天测款窗口，防风手套、洗漱包等轻小实用件适合提前试水。",
       "hotKeywords": [
-        "外套护理",
-        "除毛刷",
-        "冬季穿戴",
-        "跨年尾声"
+        "降温保暖配件",
+        "除湿防潮包",
+        "返乡洗漱收纳",
+        "春节斋月双线"
       ],
       "sourceLinks": [
         {
-          "label": "台湾趋势",
+          "label": "台湾热搜",
           "url": "https://trends.google.com/trending?geo=TW"
         },
         {
-          "label": "泰国趋势",
-          "url": "https://trends.google.com/trending?geo=TH"
+          "label": "虾皮台湾",
+          "url": "https://shopee.tw/"
+        },
+        {
+          "label": "1688货源",
+          "url": "https://www.1688.com/"
         }
       ]
     }
   ],
   "dailyMicroLessons": [
+    {
+      "id": "micro-20261225",
+      "title": "上架少退货：写清边界与规格",
+      "stage": "准备上架",
+      "readTime": "2 分钟",
+      "points": [
+        "把材质和物理状态写进前20字，比如纯干态、防泼水、弹性均码，买家一眼判断适不适合自己，减少拍错退单。",
+        "诚实标出使用边界，例如防泼水不等于整包泡水、触屏手套受厚钢化膜影响，提前沟通比售后解释省力得多。",
+        "繁体与英语标题分开写核心用途词，台湾站用流理台、出貨、聊聊等常用词，东南亚站直接交代尺寸、件数与用途。"
+      ],
+      "todayAction": "挑店里近7天退询集中的1款商品，在详情页首屏补一行诚实边界说明和单件实测重量，先挂着观察三天咨询变化。"
+    },
     {
       "id": "micro-20261224",
       "title": "干态防潮件怎么选，少踩漏液坑",
@@ -195,18 +211,6 @@
         "优先选能嵌套或折叠的轻小件做双件装，避免体积翻倍被按抛重计费。"
       ],
       "todayAction": "挑店里1款进价低于6元的轻小件，用利润计算器对比单卖与2件装的每单净赚。"
-    },
-    {
-      "id": "micro-20261221-delta",
-      "title": "冬至测款看三点：轻小、免打孔、无液体",
-      "stage": "准备上架",
-      "readTime": "2 分钟",
-      "points": [
-        "临近元旦与 2027 羊年春节，免打孔厨房架、窗轨清洁刷与干态魔力擦既贴合年终大扫除，又能无缝接棒新年布置。",
-        "跨境发往虾皮台湾、马来、新加坡站点时，干态海绵、纯塑料分隔板和手动金属开罐器都属零液体零电池普货，清关省心且运费低。",
-        "同款拿货前先查清 1688 与义乌购现货克重，留足 15 到 20 克包装余量，避免按 10 克进位跳档吃掉利润。"
-      ],
-      "todayAction": "从今日 24 款选品中挑 2 件克重低于 200 克的新增款，用找货算账测一遍实际到手毛利。"
     }
   ],
   "products": [
@@ -510,7 +514,7 @@
       "selectionScore": 84,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距羊年春节44天，正处上新测款期",
+        "距羊年春节43天，正处上新测款期",
         "1688中位价¥9.9，倍率2.0x",
         "110g轻普货组合装，易摊薄运费"
       ]
@@ -522,7 +526,7 @@
       "subCategory": "厨房神器",
       "platform": "both",
       "rating": 5,
-      "heatScore": 87,
+      "heatScore": 81,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -606,10 +610,10 @@
         "seaNote": "Thick flexible silicone pot lid and spoon mat (135g) with raised drip rim. Rinses clean in seconds. Ships cross-border; keep away from direct open flame.",
         "seaNoteZh": "135克加厚硅胶锅盖汤勺垫，带高边防滴水，水冲即净；跨境发货，使用时远离明火。"
       },
-      "selectionScore": 87,
-      "hitAngle": "利润充足 · 多源验证",
+      "selectionScore": 81,
+      "hitAngle": "利润充足 · 常青刚需",
       "selectionReasons": [
-        "命中2个高意图搜索渠道，需求较稳",
+        "匹配Shopee搜索真实搜索词",
         "1688中位价¥2.5，倍率7.6x",
         "135g纯普货免尺码，低退货好发"
       ]
@@ -621,7 +625,7 @@
       "subCategory": "冬季保暖",
       "platform": "xiaohongshu",
       "rating": 5,
-      "heatScore": 83,
+      "heatScore": 76,
       "trendStage": "rising",
       "sourceChannels": [
         "淘宝买家热搜联想",
@@ -704,10 +708,10 @@
         "seaNote": "1 pair thick fleece thermal knee warmers (160g), stretchy one-size fit with anti-slip cuff. Ships cross-border. Basic warmth only; use a laundry bag to wash.",
         "seaNoteZh": "1双加厚羊羔绒保暖护膝共160克，弹性均码防滑口；跨境发货，纯保暖无发热，建议洗衣袋洗。"
       },
-      "selectionScore": 83,
+      "selectionScore": 76,
       "hitAngle": "利润充足 · 高凑单",
       "selectionReasons": [
-        "匹配抖音热点消费讨论词，需求较稳",
+        "常青居家刚需，非节令更稳卖",
         "1688中位价¥8.8，倍率3.4x",
         "160g普货免尺码，凑单低退货"
       ]
@@ -806,7 +810,7 @@
       "selectionScore": 87,
       "hitAngle": "海外共振 · 利润充足",
       "selectionReasons": [
-        "命中3个渠道，国内海外共振",
+        "命中2个渠道，国内海外共振",
         "1688中位价¥4.9，倍率6.1x",
         "270g普货免尺码，建议控包材体积"
       ]
@@ -819,7 +823,7 @@
       "subCategory": "清洁耗材",
       "platform": "both",
       "rating": 5,
-      "heatScore": 80,
+      "heatScore": 74,
       "trendStage": "hot",
       "sourceChannels": [
         "Reddit清洁社区",
@@ -904,10 +908,10 @@
         "seaNote": "3pcs slim V-shape stiff-bristle crevice brushes (95g total), dry tool with no liquid included. Ships cross-border. Great for grout and window tracks; avoid glossy lacquer.",
         "seaNoteZh": "3支装V型硬毛缝隙刷共95克，干态无液体，跨境发货；适合砖缝窗槽，避开烤漆面防刮花。"
       },
-      "selectionScore": 80,
-      "hitAngle": "海外共振 · 利润充足",
+      "selectionScore": 74,
+      "hitAngle": "利润充足 · 轻普货",
       "selectionReasons": [
-        "命中2个渠道，国内海外共振",
+        "匹配淘宝搜索真实搜索词，需求较稳",
         "1688均价¥8.7偏高，须先比价",
         "95g轻普货组合装，易摊薄运费"
       ]
@@ -1112,7 +1116,7 @@
       "selectionScore": 89,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距斋月46天，正处上新测款期",
+        "距斋月45天，正处上新测款期",
         "成本均价¥5.6，倍率5.2x毛利58%",
         "145g纯普货免尺码，低退货好发"
       ],
@@ -1319,7 +1323,7 @@
       "selectionScore": 84,
       "hitAngle": "提前卡位 · 利润充足",
       "selectionReasons": [
-        "距羊年春节44天，正处上新测款期",
+        "距羊年春节43天，正处上新测款期",
         "1688中位价¥2.2，倍率9.0x",
         "50g轻普货组合装，易摊薄运费"
       ]
@@ -1437,7 +1441,7 @@
       "subCategory": "宠物保暖",
       "platform": "xiaohongshu",
       "rating": 4,
-      "heatScore": 78,
+      "heatScore": 72,
       "trendStage": "hot",
       "sourceChannels": [
         "腾讯新闻热榜",
@@ -1519,10 +1523,10 @@
         "seaNote": "Pet fleece Velcro cape (120g) in red or cream, easy slip-on without head pulling. Ships cross-border. Measure neck and chest first; supervise pets around trim pom-poms.",
         "seaNoteZh": "120克魔术贴羊羔绒宠物披风，跨境发货；下单前量好胸颈围，初次穿防啃咬装饰球。"
       },
-      "selectionScore": 78,
-      "hitAngle": "提前卡位 · 多源验证",
+      "selectionScore": 72,
+      "hitAngle": "提前卡位 · 轻普货",
       "selectionReasons": [
-        "距羊年春节44天，正处上新测款期",
+        "距羊年春节43天，正处上新测款期",
         "1688中位价¥14.8，倍率2.2x",
         "120g纯普货免尺码，低退货好发"
       ]
@@ -2044,46 +2048,65 @@
     },
     {
       "id": "shopee-3",
-      "name": "非乳胶亲水气垫粉扑套装（6枚装带便携收纳盒）",
+      "name": "可折叠挂钩式干湿分离洗漱包（防水尼龙网袋款）",
+      "image": "./images/products/shopee-3.jpg",
       "category": "shopee",
-      "subCategory": "美妆工具",
-      "platform": "both",
-      "rating": 5,
-      "heatScore": 69,
-      "trendStage": "hot",
+      "subCategory": "旅行分装",
+      "platform": "shopee",
+      "rating": 4,
+      "heatScore": 88,
+      "trendStage": "rising",
       "sourceChannels": [
-        "抖音全站热榜",
-        "淘宝买家热搜联想"
+        "Shopee搜索",
+        "淘宝热搜",
+        "1688货源"
       ],
-      "reason": "年底聚会化妆和出门补妆都要用到干粉扑，而且自带小收纳盒正好贴合收纳热潮。注意这是干态海绵粉扑加塑料盒，不含任何粉底液体或电池，在虾皮各站点都属于最省心的纯普货。",
-      "costMin": 3.2,
-      "costMax": 6.0,
-      "suggestedPrice": 18.9,
-      "profitMin": 10.0,
-      "profitMax": 13.5,
-      "marginPercent": 62,
-      "weightGrams": 65,
+      "sourceLinks": [
+        {
+          "label": "虾皮台湾",
+          "url": "https://shopee.tw/"
+        },
+        {
+          "label": "淘宝热搜",
+          "url": "https://www.taobao.com/"
+        }
+      ],
+      "overseasBuzz": "菲律宾与台湾站organizer收纳搜索持续活跃，叠加春节返乡与斋月出行周期，挂式旅行收纳关注度提升。",
+      "reason": "替换垫底的气垫粉扑款，将旅行分装扩充至两款并保持全站均衡。空包不含液体不带电，单只约120g压平寄送体积小，返乡过夜、出差和健身房均高频刚需，适合先通过一件代发验证转化。",
+      "costMin": 5.8,
+      "costMax": 9.8,
+      "suggestedPrice": 27.9,
+      "profitMin": 12.5,
+      "profitMax": 16.5,
+      "marginPercent": 52,
+      "weightGrams": 120,
       "dropshipFriendly": true,
-      "sourcingKeywords": [
-        "非乳胶 气垫粉扑 6枚装",
-        "带收纳盒 亲水干湿两用粉扑",
-        "棉花糖化妆海绵 套装"
+      "coreNoun": "旅行洗漱包",
+      "mustRejectNouns": [
+        "拉杆箱",
+        "分装空瓶",
+        "电动洗漱"
       ],
-      "inspectionTip": "捏一捏海绵回弹是不是绵密柔软、绑带缝线牢不牢固、收纳盒卡扣能不能盖严。",
-      "pitfallTip": "别去混搭粉底液或喷雾一起卖，一旦沾液体跨境就不能走普通件了；只卖纯干粉扑套装最安全。",
+      "sourcingKeywords": [
+        "挂钩洗漱包",
+        "折叠干湿分离化妆包",
+        "旅行防水尼龙网袋"
+      ],
+      "inspectionTip": "反复开合三层拉链测试是否咬布，检查塑料挂钩转轴顺畅度与内网包边是否开线。",
+      "pitfallTip": "面料仅防泼水，上架文案切忌写成可整包泡水密封袋，提醒买家搭配旋紧盖分装瓶使用。",
       "xhsTemplate": {
-        "title": "出门补妆带这一盒6枚粉扑，干湿两用不沾包里灰",
+        "title": "短途返乡不想翻乱行李？挂式三层洗漱包真省地",
         "points": [
-          "非乳胶软糯材质，拍上脸不卡粉也不怎么吃粉底",
-          "干湿两用很方便，沾水挤干后上妆清透自然",
-          "配透明小收纳盒，出门放包里干净卫生不沾灰"
+          "自带旋转挂钩，直接挂在浴室门后或毛巾杆上腾空台面。",
+          "三层隔袋含透气网层，干湿洗漱用品分开收纳拿取顺手。",
+          "空包折平轻薄省位，尼龙外层日常溅水一擦即可收拾。"
         ],
         "hashtags": [
-          "#气垫粉扑",
-          "#美妆工具",
-          "#化妆收纳",
-          "#底妆服帖",
-          "#平价好物"
+          "#旅行收纳",
+          "#返乡打包",
+          "#洗漱包",
+          "#干湿分离",
+          "#出行好物"
         ]
       },
       "shopeeTemplate": {
@@ -2091,57 +2114,45 @@
           "中国台湾",
           "马来西亚",
           "新加坡",
-          "泰国",
           "菲律宾"
         ],
-        "titleTw": "非乳膠親水氣墊粉撲套組 6枚入附便攜透明收納盒",
-        "titleEn": "6pcs Non Latex Hydrophilic Makeup Sponge Puff Set with Storage Case",
-        "titleZhExplain": "整句意思：6枚装带收纳盒非乳胶亲水化妆海绵粉扑套装；逐词解释：6pcs=6枚装，Non Latex=非乳胶温和材质，Hydrophilic=亲水遇水变大变软，Makeup=化妆，Sponge=海绵，Puff=粉扑，Set=套装，with=带有，Storage=收纳，Case=小盒子",
+        "titleTw": "可折疊掛鉤式旅行洗漱包 乾濕分離防潑水尼龍網袋 返鄉出差收納包 輕量便攜",
+        "titleEn": "Foldable Hanging Travel Toiletry Bag Wet Dry Separation Water-Resistant Mesh Organizer Pouch",
+        "titleZhExplain": "整句意思：可折叠挂钩式干湿分离防泼水尼龙网袋旅行洗漱收纳包；逐词解释：Foldable=可折叠，Hanging=挂钩式，Travel=旅行，Toiletry Bag=洗漱包，Wet Dry Separation=干湿分离，Water-Resistant=防泼水，Mesh=网袋，Organizer Pouch=收纳袋。",
         "bullets": [
           {
-            "en": "Soft non-latex cushion puffs blend liquid or powder base evenly without soaking waste",
-            "zh": "柔软非乳胶粉扑，涂抹底妆均匀服帖还不浪费化妆品"
+            "en": "Built-in swivel hook hangs on towel bars to save narrow counter space.",
+            "zh": "内置旋转挂钩可挂毛巾杆，省出窄台面空间。"
           },
           {
-            "en": "Dry and wet dual use expands gently with water for a smooth natural finish",
-            "zh": "干湿两用，打湿挤干后会变大变软，妆感更清透自然"
+            "en": "Three zip compartments with breathable mesh separate wet and dry items.",
+            "zh": "三层拉链隔仓加透气网袋，干湿用品分区收纳。"
           },
           {
-            "en": "Includes compact clear case to keep puffs clean inside handbags or travel kits",
-            "zh": "自带小巧透明收纳盒，放手提包或旅行袋里干净不沾灰"
+            "en": "Lightweight water-resistant nylon folds flat inside carry-on luggage.",
+            "zh": "轻量防泼水尼龙可折平塞入登机箱不占地方。"
           }
         ]
       },
-      "image": "./images/products/shopee-3.jpg",
-      "overseasBuzz": "Reddit 亚洲美妆板块与 Shopee 东南亚高复购耗材，轻巧耐压运费极低。",
-      "sourceLinks": [
-        {
-          "label": "Reddit美妆",
-          "url": "https://www.reddit.com/r/AsianBeauty/"
-        },
-        {
-          "label": "淘宝热搜",
-          "url": "https://www.taobao.com/"
-        }
-      ],
-      "imageSourceUrl": "https://detail.1688.com/offer/853487231203.html",
       "copyDrafts": {
         "xhsHooks": {
-          "unbox": "捏着软糯有弹性，背带车线也整齐，六枚都装在透明小硬盒里。纯干态海绵没气味，拆开就能按需要干湿切换。",
-          "pain": "以前用完粉扑随手扔化妆包里，一会儿就沾满眼影碎和灰尘。放在独立小盒里干净利索，脏了刚好换下一枚。",
-          "caveat": "水洗后一定要拿出来完全晾干再盖盒，闷着容易发潮；耗材建议一到两月换新。"
+          "unbox": "摊开三层隔袋拉动尼龙拉链，齿口顺滑不咬布边。塑料挂钩绕指转半圈无毛刺，透气网袋捏着软韧有弹性，折叠扣合后跟本子差不多薄。",
+          "pain": "返乡或短途出差瓶罐乱滚一箱，酒店台面窄湿毛巾没处搁。到地方打开直接挂毛巾杆上，干湿隔层分开取用顺手，退房一卷扣好就能装包。",
+          "caveat": "防泼水尼龙布不等于防水袋，拉链口不可整包泡水，装重瓶建议先扣紧底袢。"
         },
-        "twNote": "6枚乾態非乳膠氣墊粉撲附透明盒，不含液體彩妝，海外跨境出貨約5至10天，需EZ WAY認證。清洗後請完全陰乾再收盒，避免悶濕產生異味。",
-        "seaNote": "6pcs dry non-latex hydrophilic puffs (65g) in a clear travel case, zero liquid inside. Ships cross-border. Air-dry fully outside the case after washing to avoid damp odor.",
-        "seaNoteZh": "6枚干态非乳胶气垫粉扑带收纳盒共65克，不含液体；跨境发货，洗后晾干再盖盒防闷味。"
+        "twNote": "跨境直發約 5-10 天送達。平折厚度薄好塞登機箱，內建旋轉掛鉤與透氣網袋方便乾濕分區，拉鍊齒與車線出貨前皆會抽檢品質，歡迎聊聊。",
+        "seaNote": "Foldable hanging toiletry pouch keeps travel essentials dry and tidy. Three mesh pockets open flat on hotel hooks; water-resistant nylon wipes clean quickly after trips.",
+        "seaNoteZh": "可折叠挂钩式洗漱包让旅行日用品干湿分明，三层网袋展开挂门后拿取方便，防泼水尼龙布用后一擦即净。"
       },
-      "selectionScore": 69,
-      "hitAngle": "利润充足 · 轻普货",
+      "addedAt": "2026-12-25",
+      "selectionScore": 88,
+      "hitAngle": "海外共振 · 轻普货",
       "selectionReasons": [
-        "常青居家刚需，非节令更稳卖",
-        "成本均价¥4.6，倍率4.1x毛利62%",
-        "65g轻普货组合装，易摊薄运费"
-      ]
+        "命中2个渠道，国内海外共振",
+        "1688中位价¥7.2，倍率3.9x",
+        "120g纯普货免尺码，低退货好发"
+      ],
+      "imageSourceUrl": "https://detail.1688.com/offer/1042327845438.html"
     },
     {
       "id": "shopee-4",
@@ -2244,7 +2255,7 @@
       "selectionScore": 85,
       "hitAngle": "提前卡位 · 海外共振",
       "selectionReasons": [
-        "距斋月46天，正处上新测款期",
+        "距斋月45天，正处上新测款期",
         "成本均价¥5.4，倍率6.5x毛利51%",
         "160g纯普货免尺码，低退货好发"
       ],
@@ -2344,7 +2355,7 @@
       "selectionScore": 86,
       "hitAngle": "提前卡位 · 利润充足",
       "selectionReasons": [
-        "距羊年春节44天，正处上新测款期",
+        "距羊年春节43天，正处上新测款期",
         "1688中位价¥1.7，倍率10.5x",
         "68g轻普货组合装，易摊薄运费"
       ]
@@ -2557,7 +2568,7 @@
       "selectionScore": 78,
       "hitAngle": "提前卡位 · 低退货",
       "selectionReasons": [
-        "距羊年春节44天，正处上新测款期",
+        "距羊年春节43天，正处上新测款期",
         "1688中位价¥10.0，倍率3.3x",
         "220g纯普货免尺码，低退货好发"
       ],
